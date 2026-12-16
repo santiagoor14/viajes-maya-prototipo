@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tour en Bogotá | Viajes Maya</title>
+<link rel="icon" href="assets/logo/viajes-maya-isotipo.svg">
+<link rel="stylesheet" href="assets/css/maya.css">
+</head>
+<body data-page="co">
+<div data-header></div>
+<main id="main">
+  <section class="phero"><img data-hero-img src="" alt="">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Ruta"><a href="index.html" data-i18n="nav.home">Inicio</a> / <a href="colombia.html" data-i18n="nav.co">Descubre Colombia</a> / <span data-crumb></span></nav>
+      <h1 data-title style="max-width:18ch"></h1>
+      <p class="lead" data-short></p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:48px">
+    <div class="wrap detail">
+      <article>
+        <div class="facts" data-facts></div>
+        <div class="tipbox" data-tip hidden></div>
+        <div class="block"><h2 data-i18n="x.hl">Lo mejor del tour</h2><ul class="hl" data-hl></ul></div>
+        <div class="block" data-steps-wrap><h2 data-i18n="x.it">Así es el día</h2><ol class="timeline" data-steps></ol></div>
+        <div class="block"><div class="inc" data-inc></div></div>
+        <div class="block"><h2 data-i18n="x.faq">Preguntas frecuentes</h2>
+          <div class="timeline" style="padding-left:0" data-faq></div></div>
+      </article>
+
+      <aside class="book" id="cotizar" aria-label="Reservar">
+        <div class="book-head"><small data-i18n="x.total">Total estimado</small>
+          <div class="total" data-total>—</div><div class="sub" data-sub></div></div>
+        <div class="book-body" data-book></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="wrap"><div class="sec-head"><div><span class="eyebrow" data-i18n="x.more">Combínalo con</span><h2 data-i18n="x.moreh">Otros tours en Bogotá</h2></div></div>
+      <div class="grid" data-related></div></div>
+  </section>
+</main>
+<div data-footer></div>
+
+<dialog class="modal" data-pay>
+  <button class="modal-close" aria-label="Cerrar" data-close>×</button>
+  <div class="modal-in">
+    <h3 data-i18n="x.payh">Paga en línea con Wompi</h3>
+    <p style="margin:0;color:var(--muted)" data-pay-text></p>
+    <img src="https://viajesmaya.com.co/wp-content/uploads/2026/04/qr-wompi.jpeg" alt="Código QR de pago Wompi de Viajes Maya">
+    <a class="btn btn--block" href="#" data-pay-link><span data-i18n="x.paybtn">Ir al pago seguro</span></a>
+    <span class="secure">Wompi · Bancolombia · PCI DSS</span>
+    <small style="color:var(--muted)" data-i18n="x.paynote">En producción este botón abre el link de pago de Wompi con el monto exacto.</small>
+  </div>
+</dialog>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/maya.js"></script>
+<script>
+window.PAGE_EN = { "x.hl": "Tour highlights", "x.it": "How the day goes", "x.faq": "FAQ", "x.total": "Estimated total", "x.more": "Pair it with", "x.moreh": "More tours in Bogotá", "x.payh": "Pay online with Wompi", "x.paybtn": "Go to secure checkout", "x.paynote": "In production this button opens the Wompi payment link with the exact amount." };
+(() => {
+  const { $, $$, pick, money, wa, observe, t, ICON } = Maya;
+  const M = MAYA;
+  const id = new URLSearchParams(location.search).get("id") || "zipaquira";
+  const x = M.tours.find(t => t.id === id) || M.tours[1];
+  const L = () => Maya.lang, en = () => L() === "en";
+  let pax = 2, mode = x.modes[0]?.key, date = "";
+
+  const hrs = (h) => h >= 24 ? `${h / 24} ${en() ? "days" : "días"}` : `${h} ${en() ? "hours" : "horas"}`;
+  const perPax = () => { const m = x.modes.find(m => m.key === mode); return m && pax <= 4 ? m.prices[pax - 1] : null; };
+
+  function staticParts() {
+    document.title = `${pick(x.name)} | Viajes Maya`;
+    $("[data-hero-img]").src = `assets/img/${x.img}.jpg`; $("[data-hero-img]").alt = x.alt;
+    $("[data-title]").textContent = pick(x.name); $("[data-crumb]").textContent = pick(x.name); $("[data-short]").textContent = pick(x.short);
+    $("[data-facts]").innerHTML = [
+      [en() ? "Duration" : "Duración", hrs(x.hours)], [en() ? "Pick-up" : "Recogida", en() ? "At your hotel" : "En tu hotel"],
+      [en() ? "Transport" : "Transporte", en() ? "Private van" : "Van privada"], [en() ? "Language" : "Idioma", en() ? "Spanish · English" : "Español · Inglés"]
+    ].map(([k, v]) => `<div class="fact"><small>${k}</small><b>${v}</b></div>`).join("");
+    const tip = $("[data-tip]"); if (x.tip) { tip.hidden = false; tip.innerHTML = `<b>${en() ? "Tip" : "Consejo"}</b><span>${pick(x.tip)}</span>`; }
+    $("[data-hl]").innerHTML = pick(x.highlights).map(h => `<li>${ICON.check}<span>${h}</span></li>`).join("");
+    $("[data-steps-wrap]").hidden = !x.steps.length;
+    $("[data-steps]").innerHTML = x.steps.map(s => `<li class="rv"><span class="dot">${s.t}</span><div class="static"><b>${s[L()] || s.es}</b></div></li>`).join("");
+    $("[data-inc]").innerHTML = `<div><h3>${en() ? "Included" : "Incluye"}</h3><ul>${pick(x.includes).map(i => `<li>${i}</li>`).join("")}</ul></div>
+      <div class="no"><h3>${en() ? "Not included" : "No incluye"}</h3><ul>${pick(x.excludes).map(i => `<li>${i}</li>`).join("")}</ul></div>`;
+    const faq = en() ? [["Is it private?", "Yes. Only your group travels in the van."], ["What about groups of 5 or more?", "We give you a group rate and move you in a larger van. Write to us and we confirm it the same day."], ["How do I pay?", "Online with card, PSE or Wompi, in USD or COP. You can also pay a deposit to secure the date."], ["Can I cancel?", "Free cancellation up to 48 hours before the tour (policy to be confirmed by Viajes Maya)."]]
+      : [["¿El tour es privado?", "Sí. En la Van solo viaja tu grupo."], ["¿Y si somos 5 o más?", "Te damos una tarifa de grupo y viajas en una Van más grande. Escríbenos y la confirmamos el mismo día."], ["¿Cómo pago?", "En línea con tarjeta, PSE o Wompi, en dólares o pesos. También puedes separar la fecha con un anticipo."], ["¿Puedo cancelar?", "Cancelación sin costo hasta 48 horas antes (política por confirmar con Viajes Maya)."]];
+    $("[data-faq]").innerHTML = faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+    $("[data-related]").innerHTML = M.tours.filter(o => o.id !== x.id).slice(0, 3).map(o => {
+      const min = o.modes.length ? Math.min(...o.modes.flatMap(m => m.prices)) : null;
+      return `<a class="card rv" href="tour.html?id=${o.id}"><div class="card-media"><img src="assets/img/${o.img}.jpg" alt="${o.alt}" loading="lazy"></div>
+      <div class="card-body"><h3>${pick(o.name)}</h3><div class="card-foot"><div class="price">${min ? `<small>${t("from", "Desde")}</small><b data-usd="${min}">${money(min)}</b>` : `<b style="font-size:1rem">${en() ? "On request" : "A medida"}</b>`}</div><span class="go-dot">→</span></div></div></a>`;
+    }).join("");
+  }
+
+  function bookCard() {
+    const body = $("[data-book]");
+    if (x.quote) {
+      body.innerHTML = `<p style="margin:0">${en() ? "This tour is built around your tastes. Tell us your date and group and we send you a proposal." : "Este tour se arma a tu gusto. Cuéntanos fecha y grupo y te enviamos una propuesta."}</p>
+        <a class="btn btn--wa btn--block" target="_blank" rel="noopener" href="${wa((en() ? "Hi! I'd like a quote for: " : "¡Hola! Quiero cotizar: ") + pick(x.name))}">${ICON.wa}${en() ? "Ask on WhatsApp" : "Cotizar por WhatsApp"}</a>`;
+      $("[data-total]").textContent = en() ? "On request" : "A medida"; return;
+    }
+    body.innerHTML = `
+      ${x.modes.length > 1 ? `<div class="field"><span>${en() ? "Option" : "Modalidad"}</span><div class="modes">${x.modes.map(m => `<label><span><input type="radio" name="mode" value="${m.key}" ${m.key === mode ? "checked" : ""}> ${pick(m.label)}</span><span class="mono" data-usd="${m.prices[Math.min(pax, 4) - 1]}"></span></label>`).join("")}</div></div>` : ""}
+      <div class="field"><span>${en() ? "Travellers" : "Viajeros"}</span><div class="pax" role="group">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-pax="${n}" aria-pressed="${n === pax}">${n === 5 ? "5+" : n}</button>`).join("")}</div></div>
+      <div class="field"><label for="tdate">${en() ? "Date" : "Fecha"}</label><input id="tdate" type="date" min="${new Date().toISOString().slice(0, 10)}" value="${date}"></div>
+      <div class="breakdown" data-breakdown></div>
+      <a class="btn btn--wa btn--block" target="_blank" rel="noopener" data-book-wa>${ICON.wa}${en() ? "Book on WhatsApp" : "Reservar por WhatsApp"}</a>
+      <button class="btn btn--ghost btn--block" type="button" data-pay-open>${ICON.card}${en() ? "Pay online" : "Pagar en línea"}</button>
+      <span class="secure">${ICON.shield}${en() ? "Secure payment · RNT 10788" : "Pago seguro · RNT 10788"}</span>`;
+    $$("[data-pax]").forEach(b => b.onclick = () => { pax = +b.dataset.pax; $$("[data-pax]").forEach(o => o.setAttribute("aria-pressed", o === b)); refresh(); });
+    $$("input[name=mode]").forEach(r => r.onchange = () => { mode = r.value; refresh(); });
+    $("#tdate").onchange = (e) => { date = e.target.value; refresh(); };
+    $("[data-pay-open]").onclick = () => { const d = $("[data-pay]"); $("[data-pay-text]").textContent = perPax() ? `${pick(x.name)} · ${pax} ${en() ? "pax" : "personas"} · ${money(perPax() * pax)}` : (en() ? "We'll send you the payment link once we confirm the group rate." : "Te enviamos el link de pago al confirmar la tarifa de grupo."); d.showModal(); };
+    refresh();
+  }
+
+  function refresh() {
+    const pp = perPax(), m = x.modes.find(m => m.key === mode);
+    $$(".modes [data-usd]").forEach((el, i) => el.dataset.usd = x.modes[i].prices[Math.min(pax, 4) - 1]);
+    if (pp) {
+      $("[data-total]").innerHTML = `<span data-usd="${pp * pax}">${money(pp * pax)}</span>`;
+      $("[data-sub]").innerHTML = `<span data-usd="${pp}">${money(pp)}</span> × ${pax} ${en() ? (pax > 1 ? "travellers" : "traveller") : (pax > 1 ? "personas" : "persona")}`;
+      $("[data-breakdown]").innerHTML = `<div><span>${pick(m.label)}</span><b data-usd="${pp}">${money(pp)}</b></div><div><span>${en() ? "Travellers" : "Viajeros"}</span><b>× ${pax}</b></div><div><span>${en() ? "Deposit to book (30%)" : "Anticipo para reservar (30%)"}</span><b data-usd="${Math.round(pp * pax * .3)}">${money(Math.round(pp * pax * .3))}</b></div>`;
+    } else {
+      $("[data-total]").textContent = en() ? "Group rate" : "Tarifa de grupo";
+      $("[data-sub]").textContent = en() ? "5 or more travellers: we confirm it the same day" : "5 o más viajeros: la confirmamos el mismo día";
+      $("[data-breakdown]").innerHTML = `<div><span>${en() ? "Vehicle" : "Vehículo"}</span><b>Van Mercedes Vito</b></div>`;
+    }
+    const msg = en()
+      ? `Hi Viajes Maya! I'd like to book: ${pick(x.name)}\n• Option: ${m ? pick(m.label) : "-"}\n• Travellers: ${pax === 5 ? "5+" : pax}\n• Date: ${date || "to be defined"}\n• Estimated total: ${pp ? money(pp * pax) : "group rate"}`
+      : `¡Hola Viajes Maya! Quiero reservar: ${pick(x.name)}\n• Modalidad: ${m ? pick(m.label) : "-"}\n• Viajeros: ${pax === 5 ? "5+" : pax}\n• Fecha: ${date || "por definir"}\n• Total estimado: ${pp ? money(pp * pax) : "tarifa de grupo"}`;
+    $("[data-book-wa]").href = wa(msg);
+    Maya.applyCur();
+  }
+
+  $("[data-close]").onclick = () => $("[data-pay]").close();
+  $("[data-pay]").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+  document.addEventListener("maya:render", () => { staticParts(); bookCard(); observe(); });
+  document.addEventListener("maya:cur", () => { const b = $("[data-book-wa]"); if (b && !refresh.busy) { refresh.busy = true; refresh(); refresh.busy = false; } });
+})();
+</script>
+</body>
+</html>

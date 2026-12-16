@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programa · Viajes Maya</title>
+<link rel="icon" href="assets/logo/viajes-maya-isotipo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,50;1,9..144,400..700,50&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* =========================================================
+   Folleto automático A4 — se genera desde los mismos datos
+   de la ficha del plan. Marca blanca: sin datos del mayorista.
+   ========================================================= */
+:root { --ink:#150F33; --maya:#344BC9; --orbit:#12761A; --orbit5:#1E9A27; --globe:#C9CFF5; --globe2:#E7EAFB; --paper:#F6F7FC; --line:#E1E3F2; --muted:#5B5878; --y:#FFCD00; --b:#0033A0; --r:#CE1126;
+  --fd:"Fraunces",Georgia,serif; --fb:"Albert Sans",system-ui,sans-serif; --fm:"JetBrains Mono",monospace; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { margin: 0; background: #D9DBEA; font: 10.5pt/1.5 var(--fb); color: var(--ink); }
+img { display: block; max-width: 100%; }
+h1, h2, h3 { font-family: var(--fd); font-weight: 600; margin: 0; letter-spacing: -.015em; line-height: 1.05; font-variation-settings: "SOFT" 50; }
+
+@page { size: A4; margin: 0; }
+@page body { margin: 16mm 15mm 20mm;
+  @bottom-left { content: "Viajes Maya SAS · RNT 10788 · +57 310 201 8820"; font: 7.5pt "Albert Sans", sans-serif; color: #5B5878; }
+  @bottom-right { content: counter(page); font: 700 8pt "JetBrains Mono", monospace; color: #344BC9; } }
+
+/* screen preview: paper sheets */
+.toolbar { position: sticky; top: 0; z-index: 9; display: flex; gap: 12px; align-items: center; justify-content: center; padding: 12px; background: var(--ink); color: #fff; font-size: 14px; flex-wrap: wrap; }
+.toolbar button, .toolbar a { font: 700 14px var(--fb); border: 0; border-radius: 999px; padding: 10px 18px; background: var(--orbit); color: #fff; cursor: pointer; text-decoration: none; }
+.toolbar .alt { background: rgba(255,255,255,.12); }
+.toolbar span { color: #BFBCDD; }
+.sheet { width: 210mm; min-height: 297mm; margin: 24px auto; background: #fff; box-shadow: 0 20px 50px -20px rgba(21,15,51,.4); position: relative; overflow: hidden; }
+.flow { width: 210mm; margin: 24px auto; background: #fff; padding: 16mm 15mm 20mm; box-shadow: 0 20px 50px -20px rgba(21,15,51,.4); page: body; }
+@media print {
+  html, body { background: #fff; }
+  .toolbar { display: none; }
+  .sheet { margin: 0; box-shadow: none; width: 210mm; height: 297mm; min-height: 0; page: cover; break-after: page; }
+  .flow { margin: 0; box-shadow: none; padding: 0; width: auto; break-after: page; }
+}
+
+/* cover */
+.cover > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(21,15,51,.05) 30%, rgba(21,15,51,.92) 78%); }
+.cover-logo { position: absolute; z-index: 2; top: 14mm; left: 14mm; background: #fff; border-radius: 5mm; padding: 4mm 5mm; }
+.cover-logo img { height: 20mm; width: auto; }
+.cover-tag { position: absolute; z-index: 2; top: 16mm; right: 14mm; font: 700 8pt var(--fm); letter-spacing: .14em; color: #fff; text-transform: uppercase; background: rgba(21,15,51,.5); padding: 3mm 4mm; border-radius: 99px; }
+.cover-body { position: absolute; z-index: 2; left: 14mm; right: 14mm; bottom: 16mm; color: #fff; }
+.cover-body .kick { font: 700 9pt var(--fm); letter-spacing: .2em; text-transform: uppercase; color: var(--globe); }
+.cover-body h1 { font-size: 40pt; margin: 4mm 0 6mm; max-width: 15ch; }
+.cover-body h1 i { font-weight: 400; color: var(--globe); }
+.cover-row { display: flex; gap: 4mm; flex-wrap: wrap; align-items: stretch; }
+.pill { border: 1px solid rgba(255,255,255,.35); border-radius: 3mm; padding: 3mm 4mm; font-size: 9pt; }
+.pill b { display: block; font: 700 12pt var(--fb); }
+.pill--price { background: var(--orbit); border-color: var(--orbit); margin-left: auto; }
+.pill--price b { font-size: 16pt; }
+.orbit-line { position: absolute; z-index: 1; left: -10%; right: -10%; top: 36%; height: 40%; border: 2.2mm solid var(--orbit5); border-radius: 50%; transform: rotate(-9deg); opacity: .85; clip-path: polygon(0 0, 100% 0, 100% 55%, 0 55%); }
+
+/* flow content */
+.sec { break-inside: avoid; margin-bottom: 9mm; }
+.eyebrow { font: 700 7.5pt var(--fm); letter-spacing: .18em; text-transform: uppercase; color: var(--maya); display: flex; gap: 2mm; align-items: center; margin-bottom: 3mm; }
+.eyebrow::before { content: ""; width: 6mm; height: .6mm; background: currentColor; }
+h2 { font-size: 20pt; margin-bottom: 5mm; }
+.glance { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+.glance div { background: var(--paper); border-radius: 3mm; padding: 3.5mm; }
+.glance small { display: block; font: 700 6.5pt var(--fm); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.glance b { font-size: 10pt; }
+.route { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5mm 0; margin-top: 4mm; font-weight: 600; font-size: 9.5pt; }
+.route span { display: inline-flex; align-items: center; }
+.route span:not(:last-child)::after { content: ""; width: 6mm; height: .5mm; margin: 0 1.6mm; background: repeating-linear-gradient(90deg, var(--orbit) 0 1mm, transparent 1mm 2mm); }
+.route span::before { content: ""; width: 2.2mm; height: 2.2mm; border-radius: 50%; border: .5mm solid var(--maya); margin-right: 1.4mm; }
+.hl { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm 6mm; list-style: none; padding: 0; margin: 0; }
+.hl li { display: flex; gap: 2.5mm; }
+.hl li::before { content: "✓"; color: var(--orbit); font-weight: 800; }
+.photos { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 3mm; height: 66mm; margin-bottom: 9mm; break-inside: avoid; }
+.photos img { width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 3mm; }
+.day { display: grid; grid-template-columns: 17mm 1fr; gap: 4mm; break-inside: avoid; padding: 3mm 0; border-bottom: .3mm solid var(--line); position: relative; }
+.day .n { font: 700 7pt/1.15 var(--fm); color: var(--maya); text-align: center; border: .5mm solid var(--maya); border-radius: 50%; width: 13mm; height: 13mm; display: grid; place-items: center; }
+.day h3 { font: 700 10.5pt var(--fb); letter-spacing: 0; margin-bottom: 1mm; }
+.day h3 small { font: 500 8pt var(--fm); color: var(--muted); margin-left: 2mm; }
+.day p { margin: 0; color: #3C3A57; font-size: 9.3pt; }
+.inc { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.inc > div { background: var(--paper); border-radius: 3mm; padding: 5mm; break-inside: avoid; }
+.inc h3 { font: 700 10.5pt var(--fb); margin-bottom: 3mm; letter-spacing: 0; }
+.inc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6mm; font-size: 9pt; }
+.inc li { display: flex; gap: 2mm; } .inc li::before { content: "✓"; color: var(--orbit); font-weight: 800; }
+.inc .no li::before { content: "✕"; color: var(--r); }
+.pricebox { display: grid; grid-template-columns: 1.2fr 1fr; gap: 5mm; align-items: stretch; break-inside: avoid; }
+.pricebox .big { background: var(--ink); color: #fff; border-radius: 4mm; padding: 6mm; }
+.pricebox .big small { font: 700 7pt var(--fm); letter-spacing: .14em; text-transform: uppercase; color: var(--globe); }
+.pricebox .big b { display: block; font: 800 28pt/1.1 var(--fb); margin: 2mm 0; }
+.pricebox ul { margin: 0; padding-left: 4mm; font-size: 9pt; }
+.legal { font-size: 7.5pt; color: var(--muted); border-top: .3mm solid var(--line); padding-top: 4mm; margin-top: 8mm; break-inside: avoid; }
+.sample { font: 700 6.5pt var(--fm); background: var(--y); color: var(--ink); padding: .5mm 1.5mm; border-radius: 1mm; }
+
+/* back cover */
+.back { background: var(--ink); color: #fff; padding: 20mm 16mm; display: flex; flex-direction: column; }
+.back h2 { font-size: 34pt; max-width: 13ch; margin: 6mm 0 8mm; }
+.back h2 i { color: var(--y); font-weight: 400; }
+.back .eyebrow { color: var(--globe); }
+.qrs { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 4mm; }
+.qr { background: #fff; color: var(--ink); border-radius: 4mm; padding: 6mm; display: grid; grid-template-columns: 34mm 1fr; gap: 5mm; align-items: center; }
+.qr svg, .qr img { width: 34mm; height: 34mm; }
+.qr b { display: block; font-size: 12pt; margin-bottom: 1mm; }
+.qr span { font-size: 9pt; color: var(--muted); }
+.agent { margin-top: auto; display: flex; gap: 6mm; align-items: center; border-top: .3mm solid rgba(255,255,255,.15); padding-top: 8mm; }
+.agent .av { width: 18mm; height: 18mm; border-radius: 50%; background: var(--maya); display: grid; place-items: center; font: 600 16pt var(--fd); }
+.agent small { color: #BFBCDD; display: block; }
+.back-logo { background: #fff; border-radius: 4mm; padding: 4mm 6mm; margin-left: auto; }
+.back-logo img { height: 16mm; width: auto; }
+.flag { height: 1.6mm; background: linear-gradient(90deg, var(--y) 0 50%, var(--b) 50% 75%, var(--r) 75%); position: absolute; left: 0; right: 0; bottom: 0; }
+
+/* catalogue cards */
+.tour { display: grid; grid-template-columns: 62mm 1fr; gap: 6mm; break-inside: avoid; padding: 5mm 0; border-bottom: .3mm solid var(--line); }
+.tour img { width: 62mm; height: 46mm; object-fit: cover; border-radius: 3mm; }
+.tour h3 { font-size: 15pt; } .tour .en { font: italic 500 10pt var(--fd); color: var(--maya); margin: 1mm 0 2mm; }
+.tour p { margin: 0 0 2mm; font-size: 9pt; color: #3C3A57; }
+.rates { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin-top: 2mm; }
+.rates th { font: 700 6.5pt var(--fm); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-align: right; padding: 1mm 1.5mm; }
+.rates th:first-child, .rates td:first-child { text-align: left; }
+.rates td { padding: 1.4mm 1.5mm; text-align: right; font-variant-numeric: tabular-nums; border-top: .3mm solid var(--line); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="toolbar"><span data-note>Folleto generado automáticamente desde la ficha del plan.</span><button onclick="print()">Descargar PDF / Imprimir</button><a class="alt" href="javascript:history.back()">Volver</a></div>
+<div id="doc"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/vendor/qrcode.js"></script>
+<script>
+(() => {
+  const M = MAYA, q = new URLSearchParams(location.search);
+  let lang = "es", cur = "USD"; try { lang = localStorage.getItem("maya-lang") || "es"; cur = localStorage.getItem("maya-cur") || "USD"; } catch {}
+  const en = lang === "en", pick = (o) => (o && typeof o === "object") ? (o[lang] || o.es) : o;
+  const nf = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 0 });
+  const money = (usd) => { let v = usd * M.rates[cur]; if (cur === "COP") v = Math.round(v / 1000) * 1000; return `${cur} ${nf.format(Math.round(v))}`; };
+  const waUrl = (t) => `https://wa.me/${M.whatsapp}?text=${encodeURIComponent(t)}`;
+  const qr = (text) => { const c = qrcode(0, "M"); c.addData(text); c.make(); return c.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); };
+  const img = (n) => `assets/img/${n}.jpg`;
+  const fmtDate = (iso, o = { day: "numeric", month: "long", year: "numeric" }) => new Intl.DateTimeFormat(en ? "en" : "es-CO", o).format(new Date(iso + "T12:00"));
+  const legal = `<div class="legal"><b>${en ? "Liability clause" : "Cláusula de responsabilidad"}.</b> Viajes Maya SAS, RNT No. ${M.rnt}, ${en ? "is responsible for the services described in this program under Colombian Law 300 of 1996, Decree 1075 of 2015 and related rules. Air carriers are liable for air transport under their own conditions. We comply with Law 679 of 2001 and Resolution 3860 of 2015 against the sexual exploitation of minors, and with Law 1581 of 2012 on personal data." : "es responsable de los servicios descritos en este programa conforme a la Ley 300 de 1996, el Decreto 1075 de 2015 y normas que los modifiquen. Las aerolíneas responden por el transporte aéreo según sus condiciones. Cumplimos la Ley 679 de 2001 y la Resolución 3860 de 2015 contra la explotación sexual de niños, niñas y adolescentes, y la Ley 1581 de 2012 de protección de datos."} ${en ? "Prices subject to availability and exchange rate at the time of booking." : "Precios sujetos a disponibilidad y tasa de cambio al momento de reservar."} <i>(${en ? "Legal text to be validated by Viajes Maya" : "Texto legal a validar por Viajes Maya"})</i></div>`;
+
+  const back = (title, waText) => `
+    <section class="sheet back">
+      <span class="eyebrow">${en ? "Book with your advisor" : "Reserva con tu asesor"}</span>
+      <h2>${en ? "Ready to <i>go</i>?" : "¿Listo para <i>viajar</i>?"}</h2>
+      <p style="max-width:62ch;color:#D9D8EE;font-size:11pt">${en ? `Scan the code to talk to us on WhatsApp about <b>${title}</b>. We reply the same day.` : `Escanea el código para hablar con nosotros por WhatsApp sobre <b>${title}</b>. Te respondemos el mismo día.`}</p>
+      <div class="qrs">
+        <div class="qr">${qr(waUrl(waText))}<div><b>WhatsApp</b><span>+57 310 201 8820<br>${en ? "Message pre-filled with this trip" : "Mensaje listo con este viaje"}</span></div></div>
+        <div class="qr"><img src="https://viajesmaya.com.co/wp-content/uploads/2026/04/qr-wompi.jpeg" alt="QR Wompi"><div><b>${en ? "Pay online" : "Paga en línea"}</b><span>Wompi · PSE · ${en ? "cards" : "tarjetas"}<br>${en ? "Secure your seat with a deposit" : "Separa tu cupo con un anticipo"}</span></div></div>
+      </div>
+      <div style="display:flex;gap:4mm;margin-top:8mm;font-size:10pt;color:#D9D8EE"><span>instagram.com/viajesmaya</span><span>·</span><span>facebook.com/ViajesMayaSAS</span><span>·</span><span>viajesmaya.com.co</span></div>
+      <div class="agent"><div class="av">SC</div><div><b>Santiago Castellanos</b><small>${en ? "Travel advisor" : "Asesor de viajes"} · ${M.email}</small><small>Viajes Maya SAS · RNT ${M.rnt}</small></div>
+        <div class="back-logo"><img src="assets/logo/viajes-maya-logo-completo.svg" alt="Viajes Maya"></div></div>
+      <div class="flag"></div>
+    </section>`;
+
+  /* ---------- PLAN brochure ---------- */
+  function planDoc(p) {
+    document.title = `${pick(p.name)} · Viajes Maya`;
+    const g = p.gallery || [p.img];
+    const words = pick(p.name).split(",");
+    const title = words.length > 1 ? `${words[0]},<i>${words.slice(1).join(",")}</i>` : pick(p.name);
+    const cover = `
+      <section class="sheet cover">
+        <img src="${img(p.img)}" alt="">
+        <div class="orbit-line"></div>
+        <div class="cover-logo"><img src="assets/logo/viajes-maya-logo-completo.svg" alt="Viajes Maya"></div>
+        <span class="cover-tag">${p.type === "grupal" ? (en ? "Group departure" : "Salida grupal") : (en ? "Special plan" : "Plan especial")} ${p.depart ? new Date(p.depart).getFullYear() : ""}</span>
+        <div class="cover-body">
+          <span class="kick">${p.countries.join(" · ")}</span>
+          <h1>${title}</h1>
+          <div class="cover-row">
+            <div class="pill"><b>${p.days} ${en ? "days" : "días"} / ${p.nights} ${en ? "nights" : "noches"}</b>${en ? "Duration" : "Duración"}</div>
+            ${p.depart ? `<div class="pill"><b>${fmtDate(p.depart, { day: "numeric", month: "short" })}${p.ret ? " – " + fmtDate(p.ret, { day: "numeric", month: "short", year: "numeric" }) : ""}</b>${en ? "Departure" : "Salida"}${p.from ? (en ? " from " : " desde ") + p.from : ""}</div>` : ""}
+            ${p.airline ? `<div class="pill"><b>${p.airline}</b>${en ? "Airline" : "Aerolínea"}</div>` : ""}
+            <div class="pill pill--price"><b>${money(p.price)}</b>${en ? "From, per person" : "Desde, por persona"} ${p.sample ? '<span class="sample">EJEMPLO</span>' : ""}</div>
+          </div>
+        </div>
+      </section>`;
+    const glance = [[en ? "Countries" : "Países", p.countries.join(", ")], [en ? "Length" : "Duración", `${p.days}D / ${p.nights}N`]];
+    if (p.facts) Object.entries(p.facts).forEach(([k, v]) => glance.push([{ meals: en ? "Meals" : "Comidas", guide: en ? "Guide" : "Guía", insurance: en ? "Insurance" : "Seguro", trains: en ? "Trains" : "Trenes" }[k], v]));
+    const flow = `
+      <section class="flow">
+        <div class="sec"><span class="eyebrow">${en ? "At a glance" : "El viaje en un vistazo"}</span><h2>${en ? "Your route" : "Tu ruta"}</h2>
+          <div class="glance">${glance.slice(0, 8).map(([k, v]) => `<div><small>${k}</small><b>${v}</b></div>`).join("")}</div>
+          <div class="route">${p.cities.map(c => `<span>${c}</span>`).join("")}</div></div>
+        ${g.length > 1 ? `<div class="photos">${g.slice(0, 3).map(n => `<img src="${img(n)}" alt="">`).join("").replace(/<img/, '<img style="grid-row:span 2"')}</div>` : ""}
+        <div class="sec"><span class="eyebrow">${en ? "Highlights" : "Lo imperdible"}</span><ul class="hl">${p.highlights.map(h => `<li>${h}</li>`).join("")}</ul></div>
+        <div><span class="eyebrow">${en ? "Day by day" : "Día a día"}</span><h2>${en ? "Itinerary" : "Itinerario"}</h2>
+          ${p.itinerary.map(([h, d], i) => { let dt = ""; if (p.depart) { const x = new Date(p.depart + "T12:00"); x.setDate(x.getDate() + i); dt = fmtDate(x.toISOString().slice(0, 10), { weekday: "short", day: "numeric", month: "short" }); }
+            return `<div class="day"><span class="n">${en ? "DAY" : "DÍA"}<br>${i + 1}</span><div><h3>${h}${dt ? `<small>${dt}</small>` : ""}</h3><p>${d}</p></div></div>`; }).join("")}
+        </div>
+        <div class="sec" style="margin-top:9mm"><span class="eyebrow">${en ? "What's included" : "Qué incluye"}</span>
+          <div class="inc"><div><h3>${en ? "Included" : "Incluye"}</h3><ul>${p.includes.map(i => `<li>${i}</li>`).join("")}</ul></div><div class="no"><h3>${en ? "Not included" : "No incluye"}</h3><ul>${p.excludes.map(i => `<li>${i}</li>`).join("")}</ul></div></div></div>
+        <div class="sec"><span class="eyebrow">${en ? "Price & documents" : "Precio y documentos"}</span>
+          <div class="pricebox"><div class="big"><small>${en ? "From, per person in double room" : "Desde, por persona en acomodación doble"}</small><b>${money(p.price)}</b>${p.sample ? '<span class="sample">PRECIO DE EJEMPLO</span>' : ""}<p style="margin:2mm 0 0;font-size:9pt;color:#BFBCDD">${en ? "Secure your seat with a deposit. Payment by card, PSE or Wompi." : "Separa tu cupo con un anticipo. Pago con tarjeta, PSE o Wompi."}</p></div>
+            <div><b style="font-size:10pt">${en ? "Travel documents" : "Documentos de viaje"}</b><ul>${(p.docs || []).map(d => `<li>${d}</li>`).join("")}</ul></div></div></div>
+        ${legal}
+      </section>`;
+    const wa = en ? `Hi Viajes Maya! I saw the program "${pick(p.name)}" and I'd like to book.` : `¡Hola Viajes Maya! Vi el programa "${pick(p.name)}" y quiero reservar.`;
+    return cover + flow + back(pick(p.name), wa);
+  }
+
+  /* ---------- COLOMBIA catalogue (receptivos) ---------- */
+  function catalogDoc() {
+    document.title = "Catálogo Bogotá & alrededores · Viajes Maya";
+    const cover = `
+      <section class="sheet cover"><img src="${img("monserrate")}" alt=""><div class="orbit-line"></div>
+        <div class="cover-logo"><img src="assets/logo/viajes-maya-logo-completo.svg" alt="Viajes Maya"></div>
+        <span class="cover-tag">${new Date().getFullYear() + 1} · ES / EN</span>
+        <div class="cover-body"><span class="kick">Tour operador receptivo · Inbound tour operator</span>
+          <h1>Bogotá <i>& alrededores</i></h1>
+          <div class="cover-row"><div class="pill"><b>${M.tours.length} tours</b>${en ? "Private, with hotel pick-up" : "Privados, con recogida en hotel"}</div><div class="pill"><b>ES · EN</b>${en ? "Bilingual guides" : "Guías bilingües"}</div><div class="pill pill--price"><b>RNT ${M.rnt}</b>Viajes Maya SAS</div></div></div>
+        <div class="flag" style="z-index:3"></div></section>`;
+    const tours = M.tours.map(t => `
+      <div class="tour"><img src="${img(t.img)}" alt="${t.alt}">
+        <div><h3>${t.name.es}</h3><div class="en">${t.name.en}</div><p>${t.short.es}<br><span style="color:var(--muted)">${t.short.en}</span></p>
+          ${t.modes.length ? `<table class="rates"><thead><tr><th>${en ? "Per person" : "Por persona"} · ${t.hours >= 24 ? t.hours / 24 + (en ? " days" : " días") : t.hours + " h"}</th><th>1 pax</th><th>2 pax</th><th>3 pax</th><th>4 pax</th><th>5+</th></tr></thead>
+            <tbody>${t.modes.map(m => `<tr><td>${pick(m.label)}</td>${m.prices.map(v => `<td>${money(v)}</td>`).join("")}<td>${en ? "Ask" : "Consultar"}</td></tr>`).join("")}</tbody></table>`
+            : `<b style="font-size:9pt">${en ? "Tailor-made · price on request" : "A medida · precio bajo solicitud"}</b>`}
+        </div></div>`).join("");
+    const flow = `<section class="flow"><div class="sec"><span class="eyebrow">${en ? "Tours & rates" : "Tours y tarifas"}</span><h2>${en ? "Bogotá, our way" : "Bogotá a nuestra manera"}</h2>
+      <p style="margin:0;color:var(--muted)">${en ? "Public prices per person in private van. Agencies: request our confidential net rate sheet." : "Precios públicos por persona en Van privada. Agencias: soliciten nuestro tarifario neto confidencial."}</p></div>${tours}${legal}</section>`;
+    return cover + flow + back(en ? "our Bogotá tours" : "nuestros tours en Bogotá", en ? "Hi Viajes Maya! I have your Bogotá tours catalogue and I'd like a quote." : "¡Hola Viajes Maya! Tengo su catálogo de tours en Bogotá y quiero cotizar.");
+  }
+
+  const doc = document.getElementById("doc");
+  if (q.get("catalogo") === "colombia") doc.innerHTML = catalogDoc();
+  else doc.innerHTML = planDoc(M.plans.find(p => p.id === q.get("id")) || M.plans[0]);
+  if (en) document.querySelector("[data-note]").textContent = "Brochure generated automatically from the trip page.";
+  document.documentElement.lang = lang;
+  if (q.has("print")) addEventListener("load", () => setTimeout(print, 600));
+})();
+</script>
+</body>
+</html>
