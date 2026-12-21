@@ -48,8 +48,8 @@
     "foot.about": "Travel agency and Colombia inbound tour operator. More than 20 years designing trips from Bogotá to the world, and showing Colombia to the world.",
     "foot.explore": "Explore", "foot.company": "Company", "foot.contact": "Contact", "foot.legal": "Viajes Maya SAS · National Tourism Registry (RNT) 10788. We comply with Law 679 of 2001 and Resolution 3860 of 2015 against the sexual exploitation of minors, and with Law 1581 of 2012 on personal data.",
     "foot.privacy": "Privacy policy", "foot.terms": "Terms and conditions", "foot.us": "About us", "foot.services": "Services", "foot.blog": "Travel guides",
-    "proto": "Prototype v1 · prices and dates marked SAMPLE are placeholders until the client confirms them.",
-    "sample": "SAMPLE",
+    "proto": "Prototype v2 · prices, dates and seats marked “sample” are placeholders until Viajes Maya confirms them.",
+    "sample": "sample",
     "from": "From", "pp": "per person", "days": "days", "nights": "nights", "hours": "hours", "seats": "seats left",
     "type.grupal": "Group departure", "type.especial": "Special plan", "type.receptivo": "Colombia tour",
     "status.ok": "On sale", "status.low": "Last seats",
@@ -115,7 +115,7 @@
         </div>
       </div>
     </header>
-    <div class="proto-note" data-i18n="proto">Prototipo v1 · precios y fechas marcados EJEMPLO son provisionales hasta que el cliente los confirme.</div>`;
+`;
   }
   function footer() {
     return `
@@ -150,6 +150,7 @@
         </div>
         <div class="legal"><span data-i18n="foot.legal">Viajes Maya SAS · Registro Nacional de Turismo (RNT) 10788. Cumplimos la Ley 679 de 2001 y la Resolución 3860 de 2015 contra la explotación sexual de niños, niñas y adolescentes, y la Ley 1581 de 2012 de protección de datos.</span>
           <span><a href="#" data-i18n="foot.privacy">Política de privacidad</a> · <a href="#" data-i18n="foot.terms">Términos y condiciones</a></span></div>
+        <p class="proto-note" data-i18n="proto">Prototipo v2 · los precios, fechas y cupos marcados como «ejemplo» son provisionales hasta que Viajes Maya los confirme.</p>
       </div>
     </footer>
     <a class="wa-float" href="${wa()}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" data-wa>${ICON.wa}<span class="bubble" data-i18n="wa.bubble">¡Hola! ¿Te ayudamos a planear tu viaje?</span></a>

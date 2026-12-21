@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#150F33">
 <link rel="icon" href="assets/logo/viajes-maya-isotipo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/maya.css">
+<link rel="stylesheet" href="assets/css/maya.css?v=6">
 </head>
 <body data-page="home">
 <div data-header></div>
@@ -42,12 +42,9 @@
     </a>
 
     <div class="hero-title">
+      <svg class="orbit" aria-hidden="true" data-orbit><path class="trail" pathLength="1"/><circle class="ring" r="9"/><circle class="dot" r="9"/></svg>
       <h1><span class="l" data-i18n="h.t1">Del mundo a <i>Colombia</i>,</span><span class="l" data-i18n="h.t2">de Colombia al <i>mundo</i>.</span></h1>
     </div>
-    <svg class="orbit" viewBox="0 0 1240 560" aria-hidden="true">
-      <path d="M150 380 C 40 300, 260 170, 620 150 C 980 130, 1220 210, 1120 300 C 1040 372, 760 430, 470 440"/>
-      <circle cx="470" cy="440" r="7"/>
-    </svg>
 
     <form class="finder" action="planes.html" data-finder>
       <label><span data-i18n="f.where">¿A dónde?</span>
@@ -207,8 +204,8 @@
 
 <div data-footer></div>
 
-<script src="assets/js/data.js"></script>
-<script src="assets/js/maya.js"></script>
+<script src="assets/js/data.js?v=6"></script>
+<script src="assets/js/maya.js?v=6"></script>
 <script>
 window.PAGE_EN = {
   "h.tagw": "From Bogotá to the world", "h.world": "Travel the world", "h.worldp": "Group departures with fixed dates, Camino de Santiago, Asia and Europe, with support from start to finish.", "h.worldgo": "See trips",
@@ -245,6 +242,46 @@ window.PAGE_EN = {
     setInterval(() => { imgs[i].classList.remove("on"); i = (i + 1) % imgs.length; imgs[i].classList.add("on"); }, 5200 + k * 900);
   });
 
+  // Orbit from the logo: an open, slightly tilted ellipse sized to the real headline,
+  // so the line always wraps the text and never crosses a letter.
+  const orbit = $("[data-orbit]");
+  function buildOrbit() {
+    const box = orbit.parentElement, h1 = box.querySelector("h1");
+    const B = box.getBoundingClientRect(), H1 = h1.getBoundingClientRect();
+    const r = document.createRange(); r.selectNodeContents(h1);
+    const rects = [...r.getClientRects()].filter(q => q.width > 2);
+    if (!rects.length) return;
+    const left = Math.min(...rects.map(q => q.left)), right = Math.max(...rects.map(q => q.right));
+    const pad = 14;
+    const cx = (left + right) / 2 - B.left, cy = (H1.top + H1.bottom) / 2 - B.top;
+    const hw = (right - left) / 2 + pad, hh = H1.height / 2 + pad * .6;
+    const tilt = -3 * Math.PI / 180, c = Math.cos(tilt), s = Math.sin(tilt);
+    const ry = hh * 1.85;
+    // smallest rx that keeps every text corner well inside the tilted ellipse
+    let rx = hw * 1.05;
+    for (const [x, y] of [[-hw, -hh], [hw, -hh], [-hw, hh], [hw, hh]]) {
+      const u = x * c + y * s, v = -x * s + y * c;            // corner in ellipse frame
+      rx = Math.max(rx, Math.abs(u) / Math.sqrt(Math.max(.05, .92 - (v / ry) ** 2)));
+    }
+    const pts = [];
+    for (let a = 158; a <= 470; a += 3) {
+      const t = a * Math.PI / 180, ex = rx * Math.cos(t), ey = ry * Math.sin(t);
+      pts.push([cx + ex * c - ey * s, cy + ex * s + ey * c]);
+    }
+    orbit.setAttribute("viewBox", `0 0 ${B.width} ${B.height}`);
+    orbit.querySelector(".trail").setAttribute("d", "M" + pts.map(p => p.map(n => n.toFixed(1)).join(" ")).join(" L"));
+    const [ex, ey] = pts[pts.length - 1];
+    orbit.querySelectorAll("circle").forEach(cl => { cl.setAttribute("cx", ex.toFixed(1)); cl.setAttribute("cy", ey.toFixed(1)); });
+  }
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  (document.fonts?.ready || Promise.resolve()).then(() => {
+    buildOrbit();
+    orbit.classList.add(reduce ? "done" : "play");
+    setTimeout(() => { orbit.classList.remove("play"); orbit.classList.add("done"); }, 3800);
+  });
+  let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(buildOrbit, 120); });
+  document.addEventListener("maya:render", () => requestAnimationFrame(buildOrbit));
+
   // months in finder
   const monthsSel = $("[data-months]");
   const fillMonths = () => {
@@ -267,7 +304,7 @@ window.PAGE_EN = {
         <span role="cell" class="board-dest">${pick(p.name)}<small>${p.countries.join(" · ").toUpperCase()}</small></span>
         <span role="cell" class="mono">${p.days}D / ${p.nights}N</span>
         <span role="cell"><span class="status ${low ? "status--low" : "status--ok"}">${low ? Maya.t("status.low", "Últimos cupos") : Maya.t("status.ok", "A la venta")} · ${p.seats}</span></span>
-        <span role="cell" class="board-price"><span data-usd="${p.price}">${money(p.price)}</span>${p.sample ? `<small><span class="sample">${Maya.t("sample", "EJEMPLO")}</span></small>` : `<small>${Maya.t("pp", "por persona")}</small>`}</span>
+        <span role="cell" class="board-price"><span data-usd="${p.price}">${money(p.price)}</span>${p.sample ? `<small><span class="sample">${Maya.t("sample", "ejemplo")}</span></small>` : `<small>${Maya.t("pp", "por persona")}</small>`}</span>
       </a>`;
     }).join("");
     const go = () => $$("[data-flap]").forEach((el, i) => flap(el, el.dataset.flap, i * 140));

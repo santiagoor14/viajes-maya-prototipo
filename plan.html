@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plan | Viajes Maya</title>
 <link rel="icon" href="assets/logo/viajes-maya-isotipo.svg">
-<link rel="stylesheet" href="assets/css/maya.css">
+<link rel="stylesheet" href="assets/css/maya.css?v=6">
 </head>
 <body data-page="world">
 <div data-header></div>
@@ -20,6 +20,7 @@
           <h1 data-title style="font-size:clamp(2.2rem,4.4vw,3.8rem);max-width:20ch"></h1>
           <p class="lead" data-route style="margin:14px 0 28px"></p>
           <div class="facts" data-facts></div>
+          <div class="block" data-map-wrap><h2 data-i18n="x.route">Tu ruta</h2><div data-map></div></div>
           <div class="block"><h2 data-i18n="x.hl">Lo que vas a vivir</h2><ul class="hl" data-hl></ul></div>
           <div class="block"><div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px"><h2 style="margin:0" data-i18n="x.it">Itinerario día a día</h2><button class="chip" type="button" data-expand data-i18n="x.exp">Expandir todo</button></div>
             <ol class="timeline" data-itin></ol></div>
@@ -68,10 +69,11 @@
 </main>
 <div data-footer></div>
 
-<script src="assets/js/data.js"></script>
-<script src="assets/js/maya.js"></script>
+<script src="assets/js/data.js?v=6"></script>
+<script src="assets/js/routemap.js?v=6"></script>
+<script src="assets/js/maya.js?v=6"></script>
 <script>
-window.PAGE_EN = { "x.hl": "What you'll experience", "x.it": "Day-by-day itinerary", "x.exp": "Expand all", "x.docs": "Documents", "q.date": "Departure date", "q.ad": "Adults", "q.ch": "Children (2-11)", "q.room": "Room", "q.dbl": "Double", "q.sgl": "Single", "q.tpl": "Triple", "q.next": "Continue", "q.name": "Full name *", "q.mail": "Email *", "q.tel": "WhatsApp *", "q.ok": "I authorise Viajes Maya to process my data for this quote (Colombian Law 1581 of 2012).", "q.back": "Back", "q.send": "Request quote", "q.sh": "Request sent!", "q.sp": "An advisor will write to you today. Or continue on WhatsApp right now.", "q.ername": "Enter your name so we know what to call you.", "q.ermail": "Check the email: it should look like name@domain.com.", "q.ertel": "Add a number where we can message you." };
+window.PAGE_EN = { "x.route": "Your route", "x.hl": "What you'll experience", "x.it": "Day-by-day itinerary", "x.exp": "Expand all", "x.docs": "Documents", "q.date": "Departure date", "q.ad": "Adults", "q.ch": "Children (2-11)", "q.room": "Room", "q.dbl": "Double", "q.sgl": "Single", "q.tpl": "Triple", "q.next": "Continue", "q.name": "Full name *", "q.mail": "Email *", "q.tel": "WhatsApp *", "q.ok": "I authorise Viajes Maya to process my data for this quote (Colombian Law 1581 of 2012).", "q.back": "Back", "q.send": "Request quote", "q.sh": "Request sent!", "q.sp": "An advisor will write to you today. Or continue on WhatsApp right now.", "q.ername": "Enter your name so we know what to call you.", "q.ermail": "Check the email: it should look like name@domain.com.", "q.ertel": "Add a number where we can message you." };
 (() => {
   const { $, $$, pick, money, wa, observe, t, ICON } = Maya;
   const M = MAYA;
@@ -94,6 +96,8 @@ window.PAGE_EN = { "x.hl": "What you'll experience", "x.it": "Day-by-day itinera
     if (p.airline) facts.push([en() ? "Airline" : "Aerolínea", p.airline]);
     if (p.facts) facts.push([en() ? "Meals" : "Comidas", p.facts.meals]);
     $("[data-facts]").innerHTML = facts.map(([k, v]) => `<div class="fact"><small>${k}</small><b>${v}</b></div>`).join("");
+    const map = window.routeMap ? routeMap({ names: p.cities, geo: MAYA.geo, mode: "route", width: 760, height: 330, pad: 50 }) : "";
+    $("[data-map-wrap]").hidden = !map; $("[data-map]").innerHTML = map;
     $("[data-hl]").innerHTML = p.highlights.map(h => `<li>${ICON.check}<span>${h}</span></li>`).join("");
     $("[data-itin]").innerHTML = p.itinerary.map(([h, d], i) => {
       let date = "";
@@ -105,7 +109,7 @@ window.PAGE_EN = { "x.hl": "What you'll experience", "x.it": "Day-by-day itinera
 
     // booking card
     $("[data-price]").innerHTML = `<span data-usd="${p.price}">${money(p.price)}</span>`;
-    $("[data-pricesub]").innerHTML = `${t("pp", "por persona")}${en() ? ", double room" : " en acomodación doble"}${p.sample ? ` <span class="sample">${t("sample", "EJEMPLO")}</span>` : ""}`;
+    $("[data-pricesub]").innerHTML = `${t("pp", "por persona")}${en() ? ", double room" : " en acomodación doble"}${p.sample ? ` <span class="sample">${t("sample", "ejemplo")}</span>` : ""}`;
     $("[data-seats]").innerHTML = p.seats ? `<div style="display:flex;justify-content:space-between;font-weight:700;font-size:.9rem;margin-bottom:8px"><span>${p.seats <= 5 ? (en() ? "Last seats!" : "¡Últimos cupos!") : (en() ? "Seats available" : "Cupos disponibles")}</span><span class="mono">${p.seats} ${en() ? "left" : "libres"}${p.sampleSeats ? " *" : ""}</span></div><div class="seats-meter"><i data-meter></i></div>` : "";
     requestAnimationFrame(() => { const m = $("[data-meter]"); if (m) m.style.width = Math.max(8, 100 - p.seats * 3) + "%"; });
     $("[data-dates]").innerHTML = p.depart ? `<option>${fmtDate(p.depart)}</option>` : `<option>${en() ? "Flexible dates" : "Fechas flexibles"}</option>`;

@@ -18,6 +18,22 @@ window.MAYA = {
   // Tasas referenciales — en WordPress se editan desde el panel (o API diaria)
   rates: { USD: 1, COP: 3950, EUR: 0.92 },
 
+
+  /* Coordenadas (lat, lon) para el mapa de ruta del PDF y de la ficha */
+  geo: {
+    "Bogotá": [4.711, -74.072], "Chía": [4.861, -74.058], "Zipaquirá": [5.026, -74.004], "Nemocón": [5.067, -73.877],
+    "Guatavita": [4.977, -73.776], "Villa de Leyva": [5.633, -73.524], "Ráquira": [5.538, -73.632], "Chiquinquirá": [5.617, -73.819], "Ubaté": [5.307, -73.814],
+    "Seúl": [37.57, 126.98], "Suwon": [37.26, 127.03], "Jeonju": [35.82, 127.15], "Damyang": [35.32, 126.99], "Haeinsa": [35.80, 128.10],
+    "Busan": [35.18, 129.08], "Fukuoka": [33.59, 130.40], "Iwakuni": [34.17, 132.22], "Miyajima": [34.30, 132.32], "Hiroshima": [34.39, 132.46],
+    "Kioto": [35.01, 135.77], "Hakone": [35.23, 139.11], "Tokio": [35.68, 139.69],
+    "Praga": [50.08, 14.44], "Český Krumlov": [48.81, 14.32], "Viena": [48.21, 16.37], "Budapest": [47.50, 19.04],
+    "Sarria": [42.78, -7.41], "Portomarín": [42.81, -7.62], "Palas de Rei": [42.87, -7.87], "Arzúa": [42.93, -8.16], "Santiago": [42.88, -8.54],
+    "Ponferrada": [42.55, -6.60], "O Cebreiro": [42.71, -7.04], "Lugo": [43.01, -7.56], "Melide": [42.91, -8.01],
+    "Hanói": [21.03, 105.85], "Ha Long": [20.95, 107.08], "Siem Reap": [13.36, 103.86], "Bangkok": [13.76, 100.50]
+  },
+  // Destino de cada receptivo (para el mapa del catálogo)
+  tourGeo: { "city-tour": "Bogotá", "zipaquira": "Zipaquirá", "guatavita-zipaquira": "Guatavita", "nemocon": "Nemocón", "villa-de-leyva": "Villa de Leyva", "andres-chia": "Chía", "compras": "Bogotá", "gastronomica": "Bogotá" },
+
   /* ---------------- RECEPTIVOS (producto propio) ---------------- */
   tours: [
     {

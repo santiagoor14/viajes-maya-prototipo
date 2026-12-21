@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Viajes por el mundo · Salidas grupales y planes | Viajes Maya</title>
 <link rel="icon" href="assets/logo/viajes-maya-isotipo.svg">
-<link rel="stylesheet" href="assets/css/maya.css">
+<link rel="stylesheet" href="assets/css/maya.css?v=6">
 </head>
 <body data-page="world">
 <div data-header></div>
@@ -33,8 +33,8 @@
   </section>
 </main>
 <div data-footer></div>
-<script src="assets/js/data.js"></script>
-<script src="assets/js/maya.js"></script>
+<script src="assets/js/data.js?v=6"></script>
+<script src="assets/js/maya.js?v=6"></script>
 <script>
 window.PAGE_EN = { "p.h": "The world, <em class='o' style='color:var(--globe)'>with a departure date</em>.", "p.p": "Group departures, tours and special plans from leading wholesalers, with Viajes Maya's personal service.", "p.sort": "Sort", "p.s1": "Next departure", "p.s2": "Lowest price", "p.s3": "Highest price" };
 (() => {
@@ -58,7 +58,7 @@ window.PAGE_EN = { "p.h": "The world, <em class='o' style='color:var(--globe)'>w
         <span class="badge ${p.seats && p.seats <= 5 ? "badge--hot" : ""}">${p.seats && p.seats <= 5 ? (en() ? "Last seats" : "Últimos cupos") : t("type." + p.type, p.type === "grupal" ? "Salida grupal" : "Plan especial")}</span></div>
       <div class="card-body"><h3>${pick(p.name)}</h3>
         <div class="card-meta"><span>${ICON.clock}${p.days} ${t("days", "días")}</span>${p.depart ? `<span>${ICON.cal}${Maya.dshort(p.depart)}</span>` : ""}<span>${ICON.pin}${p.countries.slice(0, 2).join(", ")}</span></div>
-        <div class="card-foot"><div class="price"><small>${t("from", "Desde")} ${p.sample ? `<span class="sample">${t("sample", "EJEMPLO")}</span>` : ""}</small><b data-usd="${p.price}">${money(p.price)}</b></div><span class="go-dot">→</span></div></div></a>`).join("")
+        <div class="card-foot"><div class="price"><small>${t("from", "Desde")} ${p.sample ? `<span class="sample">${t("sample", "ejemplo")}</span>` : ""}</small><b data-usd="${p.price}">${money(p.price)}</b></div><span class="go-dot">→</span></div></div></a>`).join("")
       : `<div class="empty">${en() ? "No trips match these filters. Clear a filter or ask us for a tailor-made one." : "No hay programas con estos filtros. Quita un filtro o pídenos uno a medida."}</div>`;
     observe(); Maya.applyCur();
   }

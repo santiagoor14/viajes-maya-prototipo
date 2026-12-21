@@ -5,227 +5,357 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Programa · Viajes Maya</title>
 <link rel="icon" href="assets/logo/viajes-maya-isotipo.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,50;1,9..144,400..700,50&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,700&family=Manrope:wght@500;600;700;800&display=swap">
 <style>
 /* =========================================================
-   Folleto automático A4 — se genera desde los mismos datos
-   de la ficha del plan. Marca blanca: sin datos del mayorista.
+   Folleto automático A4 · v2
+   Se genera desde los mismos datos de la ficha del plan.
+   Marca blanca: ningún dato del mayorista.
+   Tipografía: Albert Sans (títulos y texto) + Manrope (etiquetas y cifras).
+   Ritmo vertical: múltiplos de 2 mm.
    ========================================================= */
-:root { --ink:#150F33; --maya:#344BC9; --orbit:#12761A; --orbit5:#1E9A27; --globe:#C9CFF5; --globe2:#E7EAFB; --paper:#F6F7FC; --line:#E1E3F2; --muted:#5B5878; --y:#FFCD00; --b:#0033A0; --r:#CE1126;
-  --fd:"Fraunces",Georgia,serif; --fb:"Albert Sans",system-ui,sans-serif; --fm:"JetBrains Mono",monospace; }
+:root {
+  --ink:#150F33; --text:#2B2847; --muted:#5B5878; --maya:#344BC9; --orbit:#12761A; --orbit5:#1E9A27;
+  --globe:#C9CFF5; --globe2:#E7EAFB; --paper:#F6F7FC; --line:#E1E3F2; --y:#FFCD00; --b:#0033A0; --r:#CE1126;
+  --fb:"Albert Sans",system-ui,sans-serif; --fl:"Manrope","Albert Sans",sans-serif;
+}
 * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-html, body { margin: 0; background: #D9DBEA; font: 10.5pt/1.5 var(--fb); color: var(--ink); }
+html, body { margin: 0; background: #D9DBEA; font: 400 10pt/1.55 var(--fb); color: var(--text); }
 img { display: block; max-width: 100%; }
-h1, h2, h3 { font-family: var(--fd); font-weight: 600; margin: 0; letter-spacing: -.015em; line-height: 1.05; font-variation-settings: "SOFT" 50; }
+h1, h2, h3 { font-family: var(--fb); color: var(--ink); margin: 0; font-weight: 800; letter-spacing: -.03em; line-height: 1.08; }
+p { margin: 0; }
 
 @page { size: A4; margin: 0; }
-@page body { margin: 16mm 15mm 20mm;
-  @bottom-left { content: "Viajes Maya SAS · RNT 10788 · +57 310 201 8820"; font: 7.5pt "Albert Sans", sans-serif; color: #5B5878; }
-  @bottom-right { content: counter(page); font: 700 8pt "JetBrains Mono", monospace; color: #344BC9; } }
+@page body {
+  margin: 18mm 18mm 22mm;
+  @bottom-left { content: "Viajes Maya SAS  ·  RNT 10788  ·  +57 310 201 8820  ·  viajesmaya.com.co"; font: 600 7pt "Manrope", sans-serif; color: #8F8BB5; }
+  @bottom-right { content: counter(page); font: 800 8pt "Manrope", sans-serif; color: #344BC9; }
+}
 
-/* screen preview: paper sheets */
-.toolbar { position: sticky; top: 0; z-index: 9; display: flex; gap: 12px; align-items: center; justify-content: center; padding: 12px; background: var(--ink); color: #fff; font-size: 14px; flex-wrap: wrap; }
+/* ---------- screen preview ---------- */
+.toolbar { position: sticky; top: 0; z-index: 9; display: flex; gap: 12px; align-items: center; justify-content: center; padding: 12px; background: var(--ink); color: #fff; font: 500 14px var(--fb); flex-wrap: wrap; }
 .toolbar button, .toolbar a { font: 700 14px var(--fb); border: 0; border-radius: 999px; padding: 10px 18px; background: var(--orbit); color: #fff; cursor: pointer; text-decoration: none; }
 .toolbar .alt { background: rgba(255,255,255,.12); }
 .toolbar span { color: #BFBCDD; }
-.sheet { width: 210mm; min-height: 297mm; margin: 24px auto; background: #fff; box-shadow: 0 20px 50px -20px rgba(21,15,51,.4); position: relative; overflow: hidden; }
-.flow { width: 210mm; margin: 24px auto; background: #fff; padding: 16mm 15mm 20mm; box-shadow: 0 20px 50px -20px rgba(21,15,51,.4); page: body; }
+.sheet { width: 210mm; height: 297mm; margin: 24px auto; background: #fff; box-shadow: 0 20px 50px -20px rgba(21,15,51,.4); position: relative; overflow: hidden; }
+.flow { width: 210mm; margin: 24px auto; background: #fff; padding: 18mm 18mm 22mm; box-shadow: 0 20px 50px -20px rgba(21,15,51,.4); page: body; }
 @media print {
   html, body { background: #fff; }
   .toolbar { display: none; }
-  .sheet { margin: 0; box-shadow: none; width: 210mm; height: 297mm; min-height: 0; page: cover; break-after: page; }
+  .sheet { margin: 0; box-shadow: none; break-after: page; }
   .flow { margin: 0; box-shadow: none; padding: 0; width: auto; break-after: page; }
 }
 
-/* cover */
+/* ---------- shared pieces ---------- */
+.label { font: 800 7pt/1 var(--fl); letter-spacing: .16em; text-transform: uppercase; color: var(--maya); display: flex; align-items: center; gap: 2.5mm; margin-bottom: 3mm; }
+.label::before { content: ""; width: 6mm; height: .7mm; border-radius: 1mm; background: var(--orbit5); }
+h2 { font-size: 21pt; margin-bottom: 6mm; }
+.sec { margin-bottom: 12mm; }
+.keep { break-inside: avoid; }
+.newpage { break-before: page; }
+.sample { font: 700 6.5pt var(--fl); letter-spacing: .06em; text-transform: uppercase; border: .3mm solid currentColor; padding: .3mm 1.4mm; border-radius: 1mm; opacity: .7; vertical-align: middle; white-space: nowrap; }
+.num { font-family: var(--fl); font-variant-numeric: tabular-nums; }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm 8mm; }
+.checks li { display: grid; grid-template-columns: 4.6mm 1fr; gap: 2mm; line-height: 1.45; }
+.checks li::before { content: ""; width: 4.2mm; height: 4.2mm; margin-top: .4mm; border-radius: 50%; background: var(--orbit5) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center / 70% no-repeat; }
+.checks.no li::before { background-color: #E8E6F2; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23CE1126' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7 7 17'/%3E%3C/svg%3E"); }
+.checks.one { grid-template-columns: 1fr; }
+
+/* ---------- cover ---------- */
 .cover > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(21,15,51,.05) 30%, rgba(21,15,51,.92) 78%); }
-.cover-logo { position: absolute; z-index: 2; top: 14mm; left: 14mm; background: #fff; border-radius: 5mm; padding: 4mm 5mm; }
-.cover-logo img { height: 20mm; width: auto; }
-.cover-tag { position: absolute; z-index: 2; top: 16mm; right: 14mm; font: 700 8pt var(--fm); letter-spacing: .14em; color: #fff; text-transform: uppercase; background: rgba(21,15,51,.5); padding: 3mm 4mm; border-radius: 99px; }
-.cover-body { position: absolute; z-index: 2; left: 14mm; right: 14mm; bottom: 16mm; color: #fff; }
-.cover-body .kick { font: 700 9pt var(--fm); letter-spacing: .2em; text-transform: uppercase; color: var(--globe); }
-.cover-body h1 { font-size: 40pt; margin: 4mm 0 6mm; max-width: 15ch; }
-.cover-body h1 i { font-weight: 400; color: var(--globe); }
-.cover-row { display: flex; gap: 4mm; flex-wrap: wrap; align-items: stretch; }
-.pill { border: 1px solid rgba(255,255,255,.35); border-radius: 3mm; padding: 3mm 4mm; font-size: 9pt; }
-.pill b { display: block; font: 700 12pt var(--fb); }
-.pill--price { background: var(--orbit); border-color: var(--orbit); margin-left: auto; }
-.pill--price b { font-size: 16pt; }
-.orbit-line { position: absolute; z-index: 1; left: -10%; right: -10%; top: 36%; height: 40%; border: 2.2mm solid var(--orbit5); border-radius: 50%; transform: rotate(-9deg); opacity: .85; clip-path: polygon(0 0, 100% 0, 100% 55%, 0 55%); }
+.cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(21,15,51,.35) 0%, rgba(21,15,51,0) 22%, rgba(21,15,51,.05) 45%, rgba(21,15,51,.78) 68%, rgba(21,15,51,.96) 100%); }
+.cover-orbit { position: absolute; z-index: 1; left: 0; top: 0; width: 100%; height: 100%; }
+.cover-logo { position: absolute; z-index: 2; top: 14mm; left: 16mm; background: #fff; border-radius: 4mm; padding: 3.5mm 5mm; box-shadow: 0 6mm 14mm -6mm rgba(21,15,51,.5); }
+.cover-logo img { height: 17mm; width: auto; }
+.cover-tag { position: absolute; z-index: 2; top: 18mm; right: 16mm; font: 800 7.5pt var(--fl); letter-spacing: .16em; color: #fff; text-transform: uppercase; background: rgba(21,15,51,.55); border: .3mm solid rgba(255,255,255,.3); padding: 2.6mm 4mm; border-radius: 99px; }
+.cover-body { position: absolute; z-index: 2; left: 16mm; right: 16mm; bottom: 16mm; color: #fff; }
+.cover-body .kick { font: 800 8pt var(--fl); letter-spacing: .2em; text-transform: uppercase; color: var(--globe); }
+.cover-body h1 { color: #fff; font-size: 40pt; line-height: 1.02; letter-spacing: -.04em; margin: 4mm 0 8mm; max-width: 15ch; }
+.cover-body h1 i { font-style: italic; font-weight: 700; color: var(--globe); }
+.cover-row { display: flex; gap: 3mm; align-items: stretch; }
+.pill { border: .3mm solid rgba(255,255,255,.3); background: rgba(21,15,51,.35); border-radius: 3mm; padding: 3mm 4mm; font: 600 7.5pt var(--fl); color: #D9D8EE; letter-spacing: .02em; }
+.pill b { display: block; font: 700 11pt/1.25 var(--fb); color: #fff; margin-bottom: .6mm; letter-spacing: -.01em; white-space: nowrap; }
+.pill--price { background: var(--orbit); border-color: var(--orbit); margin-left: auto; color: #DDF5DF; }
+.pill--price b { font: 800 16pt/1.1 var(--fl); font-variant-numeric: tabular-nums; }
+.flag { height: 1.8mm; background: linear-gradient(90deg, var(--y) 0 50%, var(--b) 50% 75%, var(--r) 75%); position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; }
 
-/* flow content */
-.sec { break-inside: avoid; margin-bottom: 9mm; }
-.eyebrow { font: 700 7.5pt var(--fm); letter-spacing: .18em; text-transform: uppercase; color: var(--maya); display: flex; gap: 2mm; align-items: center; margin-bottom: 3mm; }
-.eyebrow::before { content: ""; width: 6mm; height: .6mm; background: currentColor; }
-h2 { font-size: 20pt; margin-bottom: 5mm; }
-.glance { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
-.glance div { background: var(--paper); border-radius: 3mm; padding: 3.5mm; }
-.glance small { display: block; font: 700 6.5pt var(--fm); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-.glance b { font-size: 10pt; }
-.route { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5mm 0; margin-top: 4mm; font-weight: 600; font-size: 9.5pt; }
-.route span { display: inline-flex; align-items: center; }
-.route span:not(:last-child)::after { content: ""; width: 6mm; height: .5mm; margin: 0 1.6mm; background: repeating-linear-gradient(90deg, var(--orbit) 0 1mm, transparent 1mm 2mm); }
-.route span::before { content: ""; width: 2.2mm; height: 2.2mm; border-radius: 50%; border: .5mm solid var(--maya); margin-right: 1.4mm; }
-.hl { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm 6mm; list-style: none; padding: 0; margin: 0; }
-.hl li { display: flex; gap: 2.5mm; }
-.hl li::before { content: "✓"; color: var(--orbit); font-weight: 800; }
-.photos { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 3mm; height: 66mm; margin-bottom: 9mm; break-inside: avoid; }
-.photos img { width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 3mm; }
-.day { display: grid; grid-template-columns: 17mm 1fr; gap: 4mm; break-inside: avoid; padding: 3mm 0; border-bottom: .3mm solid var(--line); position: relative; }
-.day .n { font: 700 7pt/1.15 var(--fm); color: var(--maya); text-align: center; border: .5mm solid var(--maya); border-radius: 50%; width: 13mm; height: 13mm; display: grid; place-items: center; }
-.day h3 { font: 700 10.5pt var(--fb); letter-spacing: 0; margin-bottom: 1mm; }
-.day h3 small { font: 500 8pt var(--fm); color: var(--muted); margin-left: 2mm; }
-.day p { margin: 0; color: #3C3A57; font-size: 9.3pt; }
-.inc { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
-.inc > div { background: var(--paper); border-radius: 3mm; padding: 5mm; break-inside: avoid; }
-.inc h3 { font: 700 10.5pt var(--fb); margin-bottom: 3mm; letter-spacing: 0; }
-.inc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6mm; font-size: 9pt; }
-.inc li { display: flex; gap: 2mm; } .inc li::before { content: "✓"; color: var(--orbit); font-weight: 800; }
-.inc .no li::before { content: "✕"; color: var(--r); }
-.pricebox { display: grid; grid-template-columns: 1.2fr 1fr; gap: 5mm; align-items: stretch; break-inside: avoid; }
-.pricebox .big { background: var(--ink); color: #fff; border-radius: 4mm; padding: 6mm; }
-.pricebox .big small { font: 700 7pt var(--fm); letter-spacing: .14em; text-transform: uppercase; color: var(--globe); }
-.pricebox .big b { display: block; font: 800 28pt/1.1 var(--fb); margin: 2mm 0; }
-.pricebox ul { margin: 0; padding-left: 4mm; font-size: 9pt; }
-.legal { font-size: 7.5pt; color: var(--muted); border-top: .3mm solid var(--line); padding-top: 4mm; margin-top: 8mm; break-inside: avoid; }
-.sample { font: 700 6.5pt var(--fm); background: var(--y); color: var(--ink); padding: .5mm 1.5mm; border-radius: 1mm; }
+/* ---------- glance ---------- */
+.glance { display: block; }
+.glance .map { margin-top: 5mm; }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+.facts div { padding: 3.2mm 3.5mm; background: var(--paper); border-radius: 3mm; }
+.facts small { display: block; font: 800 6.5pt var(--fl); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 1mm; }
+.facts b { font: 600 9.4pt/1.35 var(--fb); color: var(--ink); }
+.routemap { width: 100%; height: auto; display: block; }
+.map-cap { font: 600 7pt var(--fl); color: var(--muted); margin-top: 2mm; letter-spacing: .02em; }
+.photos { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 3mm; height: 44mm; }
+.photos img { width: 100%; height: 100%; object-fit: cover; border-radius: 3mm; }
 
-/* back cover */
-.back { background: var(--ink); color: #fff; padding: 20mm 16mm; display: flex; flex-direction: column; }
-.back h2 { font-size: 34pt; max-width: 13ch; margin: 6mm 0 8mm; }
-.back h2 i { color: var(--y); font-weight: 400; }
-.back .eyebrow { color: var(--globe); }
-.qrs { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 4mm; }
-.qr { background: #fff; color: var(--ink); border-radius: 4mm; padding: 6mm; display: grid; grid-template-columns: 34mm 1fr; gap: 5mm; align-items: center; }
-.qr svg, .qr img { width: 34mm; height: 34mm; }
-.qr b { display: block; font-size: 12pt; margin-bottom: 1mm; }
-.qr span { font-size: 9pt; color: var(--muted); }
-.agent { margin-top: auto; display: flex; gap: 6mm; align-items: center; border-top: .3mm solid rgba(255,255,255,.15); padding-top: 8mm; }
-.agent .av { width: 18mm; height: 18mm; border-radius: 50%; background: var(--maya); display: grid; place-items: center; font: 600 16pt var(--fd); }
-.agent small { color: #BFBCDD; display: block; }
-.back-logo { background: #fff; border-radius: 4mm; padding: 4mm 6mm; margin-left: auto; }
-.back-logo img { height: 16mm; width: auto; }
-.flag { height: 1.6mm; background: linear-gradient(90deg, var(--y) 0 50%, var(--b) 50% 75%, var(--r) 75%); position: absolute; left: 0; right: 0; bottom: 0; }
+/* ---------- itinerary ---------- */
+.days { position: relative; }
+.day { display: grid; grid-template-columns: 15mm 1fr; gap: 5mm; break-inside: avoid; position: relative; padding-bottom: 5mm; }
+.day:not(:last-child)::before { content: ""; position: absolute; left: 6.6mm; top: 14mm; bottom: 0; width: .5mm; background: linear-gradient(var(--orbit5), var(--maya)); opacity: .5; }
+.day .n { width: 13.5mm; height: 13.5mm; border-radius: 50%; border: .5mm solid var(--maya); background: #fff; display: grid; place-items: center; text-align: center; font: 800 6pt/1.1 var(--fl); letter-spacing: .1em; color: var(--maya); }
+.day .n b { display: block; font: 800 12pt/1 var(--fl); letter-spacing: 0; }
+.day h3 { font-size: 11.5pt; font-weight: 700; letter-spacing: -.015em; margin: 1.6mm 0 1.2mm; }
+.day .date { font: 700 7.5pt var(--fl); color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin-left: 2mm; }
+.day p { color: var(--text); font-size: 9.8pt; line-height: 1.55; max-width: 145mm; }
 
-/* catalogue cards */
-.tour { display: grid; grid-template-columns: 62mm 1fr; gap: 6mm; break-inside: avoid; padding: 5mm 0; border-bottom: .3mm solid var(--line); }
-.tour img { width: 62mm; height: 46mm; object-fit: cover; border-radius: 3mm; }
-.tour h3 { font-size: 15pt; } .tour .en { font: italic 500 10pt var(--fd); color: var(--maya); margin: 1mm 0 2mm; }
-.tour p { margin: 0 0 2mm; font-size: 9pt; color: #3C3A57; }
-.rates { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin-top: 2mm; }
-.rates th { font: 700 6.5pt var(--fm); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-align: right; padding: 1mm 1.5mm; }
-.rates th:first-child, .rates td:first-child { text-align: left; }
-.rates td { padding: 1.4mm 1.5mm; text-align: right; font-variant-numeric: tabular-nums; border-top: .3mm solid var(--line); font-weight: 600; }
+/* ---------- includes / price ---------- */
+.inc { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.inc > div { background: var(--paper); border-radius: 4mm; padding: 6mm; }
+.inc h3 { font-size: 11pt; margin-bottom: 4mm; }
+.price-wrap { display: grid; grid-template-columns: 66mm 1fr; gap: 5mm; align-items: stretch; }
+.price-card { background: var(--ink); color: #fff; border-radius: 4mm; padding: 7mm 6mm; display: flex; flex-direction: column; }
+.price-card small { font: 800 6.5pt var(--fl); letter-spacing: .14em; text-transform: uppercase; color: var(--globe); }
+.price-card .big { font: 800 26pt/1.05 var(--fl); font-variant-numeric: tabular-nums; margin: 3mm 0 2mm; letter-spacing: -.02em; }
+.price-card p { color: #C9C7E6; font-size: 8.8pt; line-height: 1.5; margin-top: auto; }
+.terms { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+.term { border: .3mm solid var(--line); border-radius: 3mm; padding: 4mm; }
+.term small { display: block; font: 800 6.5pt var(--fl); letter-spacing: .14em; text-transform: uppercase; color: var(--maya); margin-bottom: 1.5mm; }
+.term b { display: block; font: 700 10pt/1.35 var(--fb); color: var(--ink); }
+.term span { display: block; font-size: 8.6pt; color: var(--muted); margin-top: .8mm; line-height: 1.45; }
+.note { font: 600 7.5pt/1.5 var(--fl); color: var(--muted); margin-top: 3mm; display: flex; gap: 2mm; align-items: center; }
+.note::before { content: ""; width: 2mm; height: 2mm; border-radius: 50%; background: var(--y); flex: none; }
+.legal { font-size: 7.6pt; line-height: 1.55; color: var(--muted); border-top: .3mm solid var(--line); padding-top: 4mm; break-inside: avoid; }
+.legal b { color: var(--text); }
+
+/* ---------- back cover ---------- */
+.back { background: var(--ink); color: #fff; padding: 22mm 18mm 20mm; display: flex; flex-direction: column; }
+.back .label { color: var(--globe); }
+.back h2 { color: #fff; font-size: 34pt; letter-spacing: -.04em; max-width: 12ch; margin: 2mm 0 6mm; }
+.back h2 i { font-style: italic; font-weight: 700; color: var(--y); }
+.back .intro { max-width: 120mm; color: #D9D8EE; font-size: 11pt; line-height: 1.55; }
+.qrs { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: 10mm; }
+.qr { background: #fff; color: var(--ink); border-radius: 4mm; padding: 6mm; display: grid; grid-template-columns: 32mm 1fr; gap: 5mm; align-items: center; }
+.qr svg, .qr img { width: 32mm; height: 32mm; }
+.qr b { display: block; font: 800 12pt var(--fb); margin-bottom: 1.5mm; letter-spacing: -.01em; }
+.qr span { display: block; font-size: 8.8pt; color: var(--muted); line-height: 1.45; }
+.qr .num { color: var(--ink); font-weight: 700; font-size: 9.5pt; }
+.socials { display: flex; gap: 6mm; margin-top: 8mm; font: 600 8.5pt var(--fl); color: #C9C7E6; flex-wrap: wrap; }
+.socials span::before { content: ""; display: inline-block; width: 1.6mm; height: 1.6mm; border-radius: 50%; background: var(--orbit5); margin-right: 2mm; vertical-align: middle; }
+.agent { margin-top: auto; display: flex; gap: 5mm; align-items: center; border-top: .3mm solid rgba(255,255,255,.16); padding-top: 8mm; }
+.agent .av { width: 16mm; height: 16mm; border-radius: 50%; background: var(--maya); display: grid; place-items: center; font: 800 13pt var(--fl); flex: none; }
+.agent b { font: 700 11pt var(--fb); }
+.agent small { color: #BFBCDD; display: block; font: 500 8.5pt var(--fl); margin-top: .6mm; }
+.back-logo { background: #fff; border-radius: 4mm; padding: 3.5mm 5mm; margin-left: auto; }
+.back-logo img { height: 14mm; width: auto; }
+
+/* ---------- catalogue ---------- */
+.intro-grid { display: grid; grid-template-columns: 1fr 92mm; gap: 8mm; align-items: start; }
+.intro-grid p { font-size: 10.5pt; line-height: 1.6; color: var(--text); }
+.steps { list-style: none; margin: 6mm 0 0; padding: 0; display: grid; gap: 3mm; counter-reset: s; }
+.steps li { display: grid; grid-template-columns: 8mm 1fr; gap: 3mm; align-items: start; font-size: 9.4pt; line-height: 1.45; counter-increment: s; }
+.steps li::before { content: counter(s); width: 7mm; height: 7mm; border-radius: 50%; background: var(--globe2); color: var(--maya); display: grid; place-items: center; font: 800 8.5pt var(--fl); }
+.steps b { color: var(--ink); }
+.tour { display: grid; grid-template-columns: 58mm 1fr; gap: 6mm; break-inside: avoid; padding: 6mm 0; border-top: .3mm solid var(--line); }
+.tour img { width: 58mm; height: 44mm; object-fit: cover; border-radius: 3mm; }
+.tour h3 { font-size: 14pt; letter-spacing: -.025em; }
+.tour .en { font: italic 600 9.5pt var(--fb); color: var(--maya); margin: .8mm 0 2.4mm; }
+.tour p { font-size: 9.2pt; line-height: 1.5; }
+.tour p + p { color: var(--muted); margin-top: 1mm; font-size: 8.6pt; }
+.meta { display: flex; gap: 2mm; flex-wrap: wrap; margin-top: 3mm; }
+.meta span { font: 700 6.8pt var(--fl); letter-spacing: .06em; text-transform: uppercase; color: var(--maya); background: var(--globe2); padding: 1mm 2.2mm; border-radius: 99px; }
+.rates { width: 100%; border-collapse: collapse; margin-top: 3mm; font-family: var(--fl); }
+.rates th { font: 800 6.3pt var(--fl); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-align: right; padding: 0 1.6mm 1.4mm; }
+.rates th:first-child, .rates td:first-child { text-align: left; padding-left: 0; }
+.rates td { padding: 1.8mm 1.6mm; text-align: right; font: 700 8.6pt var(--fl); font-variant-numeric: tabular-nums; color: var(--ink); border-top: .3mm solid var(--line); white-space: nowrap; }
+.rates td:first-child { font: 600 8.6pt var(--fb); color: var(--text); white-space: normal; }
+.rates td.ask { color: var(--muted); font-weight: 600; }
+.ondemand { margin-top: 3mm; font: 700 8.6pt var(--fl); color: var(--maya); }
 </style>
 </head>
 <body>
 <div class="toolbar"><span data-note>Folleto generado automáticamente desde la ficha del plan.</span><button onclick="print()">Descargar PDF / Imprimir</button><a class="alt" href="javascript:history.back()">Volver</a></div>
 <div id="doc"></div>
 
-<script src="assets/js/data.js"></script>
+<script src="assets/js/data.js?v=6"></script>
+<script src="assets/js/routemap.js?v=6"></script>
 <script src="assets/js/vendor/qrcode.js"></script>
 <script>
 (() => {
   const M = MAYA, q = new URLSearchParams(location.search);
   let lang = "es", cur = "USD"; try { lang = localStorage.getItem("maya-lang") || "es"; cur = localStorage.getItem("maya-cur") || "USD"; } catch {}
+  if (q.get("lang")) lang = q.get("lang"); if (q.get("cur")) cur = q.get("cur");
   const en = lang === "en", pick = (o) => (o && typeof o === "object") ? (o[lang] || o.es) : o;
   const nf = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 0 });
   const money = (usd) => { let v = usd * M.rates[cur]; if (cur === "COP") v = Math.round(v / 1000) * 1000; return `${cur} ${nf.format(Math.round(v))}`; };
   const waUrl = (t) => `https://wa.me/${M.whatsapp}?text=${encodeURIComponent(t)}`;
   const qr = (text) => { const c = qrcode(0, "M"); c.addData(text); c.make(); return c.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); };
   const img = (n) => `assets/img/${n}.jpg`;
-  const fmtDate = (iso, o = { day: "numeric", month: "long", year: "numeric" }) => new Intl.DateTimeFormat(en ? "en" : "es-CO", o).format(new Date(iso + "T12:00"));
-  const legal = `<div class="legal"><b>${en ? "Liability clause" : "Cláusula de responsabilidad"}.</b> Viajes Maya SAS, RNT No. ${M.rnt}, ${en ? "is responsible for the services described in this program under Colombian Law 300 of 1996, Decree 1075 of 2015 and related rules. Air carriers are liable for air transport under their own conditions. We comply with Law 679 of 2001 and Resolution 3860 of 2015 against the sexual exploitation of minors, and with Law 1581 of 2012 on personal data." : "es responsable de los servicios descritos en este programa conforme a la Ley 300 de 1996, el Decreto 1075 de 2015 y normas que los modifiquen. Las aerolíneas responden por el transporte aéreo según sus condiciones. Cumplimos la Ley 679 de 2001 y la Resolución 3860 de 2015 contra la explotación sexual de niños, niñas y adolescentes, y la Ley 1581 de 2012 de protección de datos."} ${en ? "Prices subject to availability and exchange rate at the time of booking." : "Precios sujetos a disponibilidad y tasa de cambio al momento de reservar."} <i>(${en ? "Legal text to be validated by Viajes Maya" : "Texto legal a validar por Viajes Maya"})</i></div>`;
+  const fmt = (iso, o = { day: "numeric", month: "long", year: "numeric" }) => new Intl.DateTimeFormat(en ? "en" : "es-CO", o).format(new Date(iso + "T12:00"));
+  const SAMPLE = `<span class="sample">${en ? "sample" : "ejemplo"}</span>`;
+  const label = (t) => `<div class="label">${t}</div>`;
+
+  // Brand orbit for the cover: open, tilted ellipse across the photo (never over the title)
+  const coverOrbit = () => {
+    const cx = 105, cy = 132, rx = 128, ry = 30, tilt = -7 * Math.PI / 180, c = Math.cos(tilt), s = Math.sin(tilt), pts = [];
+    for (let a = 165; a <= 465; a += 3) { const t = a * Math.PI / 180, x = rx * Math.cos(t), y = ry * Math.sin(t); pts.push([cx + x * c - y * s, cy + x * s + y * c]); }
+    const e = pts[pts.length - 1];
+    return `<svg class="cover-orbit" viewBox="0 0 210 297" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M${pts.map(p => p.map(n => n.toFixed(2)).join(" ")).join(" L")}" fill="none" stroke="#1E9A27" stroke-width="1.6" stroke-linecap="round" opacity=".95"/>
+      <circle cx="${e[0].toFixed(2)}" cy="${e[1].toFixed(2)}" r="2" fill="#fff" stroke="#1E9A27" stroke-width="1"/></svg>`;
+  };
+
+  const legal = `<div class="legal"><b>${en ? "Liability clause." : "Cláusula de responsabilidad."}</b> Viajes Maya SAS, RNT ${M.rnt}, ${en ? "is responsible for the services described in this program under Colombian Law 300 of 1996, Decree 1075 of 2015 and related rules. Air carriers are liable for air transport under their own conditions. We comply with Law 679 of 2001 and Resolution 3860 of 2015 against the sexual exploitation of minors, and with Law 1581 of 2012 on personal data. Prices subject to availability and exchange rate at the time of booking." : "es responsable de los servicios descritos en este programa conforme a la Ley 300 de 1996, el Decreto 1075 de 2015 y las normas que los modifiquen. Las aerolíneas responden por el transporte aéreo según sus propias condiciones. Cumplimos la Ley 679 de 2001 y la Resolución 3860 de 2015 contra la explotación sexual de niños, niñas y adolescentes, y la Ley 1581 de 2012 de protección de datos personales. Precios sujetos a disponibilidad y a la tasa de cambio del día de la reserva."} <i>(${en ? "Legal text to be validated by Viajes Maya." : "Texto legal pendiente de validación por Viajes Maya."})</i></div>`;
+
+  const terms = (kind) => {
+    const T = kind === "tour"
+      ? (en ? [["Deposit", "30% to book your date", "We hold the date and the vehicle."], ["Balance", "Up to 24 hours before the tour", "In USD or COP."], ["Payment methods", "Card, PSE, Wompi or transfer", "Secure online payment."], ["Cancellation", "Free up to 48 hours before", "After that, the deposit is not refunded."]]
+            : [["Anticipo", "30 % para reservar la fecha", "Separamos la fecha y el vehículo."], ["Saldo", "Hasta 24 horas antes del tour", "En dólares o en pesos."], ["Formas de pago", "Tarjeta, PSE, Wompi o transferencia", "Pago en línea seguro."], ["Cancelación", "Sin costo hasta 48 horas antes", "Después, el anticipo no es reembolsable."]])
+      : (en ? [["Deposit", "30% to secure your seat", "Seats are confirmed in order of payment."], ["Balance", "Up to 45 days before departure", "We remind you in advance."], ["Payment methods", "Card, PSE, Wompi or transfer", "In COP or USD."], ["Cancellation", "Per operator and airline policy", "We tell you the penalties before you pay."]]
+            : [["Anticipo", "30 % para separar tu cupo", "Los cupos se confirman por orden de pago."], ["Saldo", "Hasta 45 días antes de la salida", "Te lo recordamos con tiempo."], ["Formas de pago", "Tarjeta, PSE, Wompi o transferencia", "En pesos o en dólares."], ["Cancelación", "Según políticas del operador y la aerolínea", "Te informamos las penalidades antes de pagar."]]);
+    return `<div class="terms">${T.map(([k, b, s]) => `<div class="term"><small>${k}</small><b>${b}</b><span>${s}</span></div>`).join("")}</div>
+      <p class="note">${en ? "Reference conditions, to be confirmed by Viajes Maya." : "Condiciones de referencia, pendientes de confirmar con Viajes Maya."}</p>`;
+  };
 
   const back = (title, waText) => `
     <section class="sheet back">
-      <span class="eyebrow">${en ? "Book with your advisor" : "Reserva con tu asesor"}</span>
+      ${label(en ? "Book with your advisor" : "Reserva con tu asesor")}
       <h2>${en ? "Ready to <i>go</i>?" : "¿Listo para <i>viajar</i>?"}</h2>
-      <p style="max-width:62ch;color:#D9D8EE;font-size:11pt">${en ? `Scan the code to talk to us on WhatsApp about <b>${title}</b>. We reply the same day.` : `Escanea el código para hablar con nosotros por WhatsApp sobre <b>${title}</b>. Te respondemos el mismo día.`}</p>
+      <p class="intro">${en ? `Scan the code to talk to us on WhatsApp about <b>${title}</b>. The message is already written; we reply the same day.` : `Escanea el código para hablar con nosotros por WhatsApp sobre <b>${title}</b>. El mensaje ya está escrito; te respondemos el mismo día.`}</p>
       <div class="qrs">
-        <div class="qr">${qr(waUrl(waText))}<div><b>WhatsApp</b><span>+57 310 201 8820<br>${en ? "Message pre-filled with this trip" : "Mensaje listo con este viaje"}</span></div></div>
-        <div class="qr"><img src="https://viajesmaya.com.co/wp-content/uploads/2026/04/qr-wompi.jpeg" alt="QR Wompi"><div><b>${en ? "Pay online" : "Paga en línea"}</b><span>Wompi · PSE · ${en ? "cards" : "tarjetas"}<br>${en ? "Secure your seat with a deposit" : "Separa tu cupo con un anticipo"}</span></div></div>
+        <div class="qr">${qr(waUrl(waText))}<div><b>WhatsApp</b><span class="num">+57 310 201 8820</span><span>${en ? "Message ready with this trip" : "Mensaje listo con este viaje"}</span></div></div>
+        <div class="qr"><img src="https://viajesmaya.com.co/wp-content/uploads/2026/04/qr-wompi.jpeg" alt="QR Wompi"><div><b>${en ? "Pay online" : "Paga en línea"}</b><span class="num">Wompi · PSE</span><span>${en ? "Secure your seat with a deposit" : "Separa tu cupo con un anticipo"}</span></div></div>
       </div>
-      <div style="display:flex;gap:4mm;margin-top:8mm;font-size:10pt;color:#D9D8EE"><span>instagram.com/viajesmaya</span><span>·</span><span>facebook.com/ViajesMayaSAS</span><span>·</span><span>viajesmaya.com.co</span></div>
+      <div class="socials"><span>instagram.com/viajesmaya</span><span>facebook.com/ViajesMayaSAS</span><span>viajesmaya.com.co</span></div>
       <div class="agent"><div class="av">SC</div><div><b>Santiago Castellanos</b><small>${en ? "Travel advisor" : "Asesor de viajes"} · ${M.email}</small><small>Viajes Maya SAS · RNT ${M.rnt}</small></div>
         <div class="back-logo"><img src="assets/logo/viajes-maya-logo-completo.svg" alt="Viajes Maya"></div></div>
       <div class="flag"></div>
     </section>`;
 
-  /* ---------- PLAN brochure ---------- */
+  /* ================= PLAN ================= */
   function planDoc(p) {
     document.title = `${pick(p.name)} · Viajes Maya`;
-    const g = p.gallery || [p.img];
-    const words = pick(p.name).split(",");
-    const title = words.length > 1 ? `${words[0]},<i>${words.slice(1).join(",")}</i>` : pick(p.name);
+    const parts = pick(p.name).split(",");
+    const title = parts.length > 1 ? `${parts[0]},<br><i>${parts.slice(1).join(",").trim()}</i>` : pick(p.name);
+    const year = p.depart ? new Date(p.depart + "T12:00").getFullYear() : "";
     const cover = `
       <section class="sheet cover">
-        <img src="${img(p.img)}" alt="">
-        <div class="orbit-line"></div>
+        <img src="${img(p.img)}" alt="">${coverOrbit()}
         <div class="cover-logo"><img src="assets/logo/viajes-maya-logo-completo.svg" alt="Viajes Maya"></div>
-        <span class="cover-tag">${p.type === "grupal" ? (en ? "Group departure" : "Salida grupal") : (en ? "Special plan" : "Plan especial")} ${p.depart ? new Date(p.depart).getFullYear() : ""}</span>
+        <span class="cover-tag">${p.type === "grupal" ? (en ? "Group departure" : "Salida grupal") : (en ? "Special plan" : "Plan especial")} ${year}</span>
         <div class="cover-body">
-          <span class="kick">${p.countries.join(" · ")}</span>
+          <span class="kick">${p.countries.join("  ·  ")}</span>
           <h1>${title}</h1>
           <div class="cover-row">
-            <div class="pill"><b>${p.days} ${en ? "days" : "días"} / ${p.nights} ${en ? "nights" : "noches"}</b>${en ? "Duration" : "Duración"}</div>
-            ${p.depart ? `<div class="pill"><b>${fmtDate(p.depart, { day: "numeric", month: "short" })}${p.ret ? " – " + fmtDate(p.ret, { day: "numeric", month: "short", year: "numeric" }) : ""}</b>${en ? "Departure" : "Salida"}${p.from ? (en ? " from " : " desde ") + p.from : ""}</div>` : ""}
+            <div class="pill"><b>${p.days} ${en ? "days" : "días"} · ${p.nights} ${en ? "nights" : "noches"}</b>${en ? "Duration" : "Duración"}</div>
+            ${p.depart ? `<div class="pill"><b>${fmt(p.depart, { day: "numeric", month: "short" })}${p.ret ? " – " + fmt(p.ret, { day: "numeric", month: "short", year: "numeric" }) : ""}</b>${en ? "Departure" : "Salida"}${p.from ? (en ? " from " : " desde ") + p.from : ""}</div>` : ""}
             ${p.airline ? `<div class="pill"><b>${p.airline}</b>${en ? "Airline" : "Aerolínea"}</div>` : ""}
-            <div class="pill pill--price"><b>${money(p.price)}</b>${en ? "From, per person" : "Desde, por persona"} ${p.sample ? '<span class="sample">EJEMPLO</span>' : ""}</div>
+            <div class="pill pill--price"><b>${money(p.price)}</b>${en ? "From, per person" : "Desde, por persona"} ${p.sample ? SAMPLE : ""}</div>
           </div>
         </div>
+        <div class="flag"></div>
       </section>`;
-    const glance = [[en ? "Countries" : "Países", p.countries.join(", ")], [en ? "Length" : "Duración", `${p.days}D / ${p.nights}N`]];
-    if (p.facts) Object.entries(p.facts).forEach(([k, v]) => glance.push([{ meals: en ? "Meals" : "Comidas", guide: en ? "Guide" : "Guía", insurance: en ? "Insurance" : "Seguro", trains: en ? "Trains" : "Trenes" }[k], v]));
+
+    const facts = [[en ? "Countries" : "Países", p.countries.join(", ")], [en ? "Length" : "Duración", `${p.days} ${en ? "days" : "días"} · ${p.nights} ${en ? "nights" : "noches"}`]];
+    if (p.depart) facts.push([en ? "Departure" : "Salida", fmt(p.depart) + (p.from ? (en ? ", from " : ", desde ") + p.from : "")]);
+    if (p.airline) facts.push([en ? "Airline" : "Aerolínea", p.airline]);
+    if (p.facts) { const L = { meals: en ? "Meals" : "Comidas", guide: en ? "Guide" : "Guía", insurance: en ? "Insurance" : "Seguro", trains: en ? "Trains" : "Trenes" }; Object.entries(p.facts).forEach(([k, v]) => facts.push([L[k], v])); }
+    const map = routeMap({ names: p.cities, geo: M.geo, mode: "route", width: 700, height: 285, pad: 46 });
+    const g = (p.gallery || [p.img]).concat([p.img]).slice(0, 3);
+
     const flow = `
       <section class="flow">
-        <div class="sec"><span class="eyebrow">${en ? "At a glance" : "El viaje en un vistazo"}</span><h2>${en ? "Your route" : "Tu ruta"}</h2>
-          <div class="glance">${glance.slice(0, 8).map(([k, v]) => `<div><small>${k}</small><b>${v}</b></div>`).join("")}</div>
-          <div class="route">${p.cities.map(c => `<span>${c}</span>`).join("")}</div></div>
-        ${g.length > 1 ? `<div class="photos">${g.slice(0, 3).map(n => `<img src="${img(n)}" alt="">`).join("").replace(/<img/, '<img style="grid-row:span 2"')}</div>` : ""}
-        <div class="sec"><span class="eyebrow">${en ? "Highlights" : "Lo imperdible"}</span><ul class="hl">${p.highlights.map(h => `<li>${h}</li>`).join("")}</ul></div>
-        <div><span class="eyebrow">${en ? "Day by day" : "Día a día"}</span><h2>${en ? "Itinerary" : "Itinerario"}</h2>
-          ${p.itinerary.map(([h, d], i) => { let dt = ""; if (p.depart) { const x = new Date(p.depart + "T12:00"); x.setDate(x.getDate() + i); dt = fmtDate(x.toISOString().slice(0, 10), { weekday: "short", day: "numeric", month: "short" }); }
-            return `<div class="day"><span class="n">${en ? "DAY" : "DÍA"}<br>${i + 1}</span><div><h3>${h}${dt ? `<small>${dt}</small>` : ""}</h3><p>${d}</p></div></div>`; }).join("")}
+        <div class="sec">
+          ${label(en ? "At a glance" : "El viaje en un vistazo")}
+          <h2>${en ? "Your route" : "Tu ruta"}</h2>
+          <div class="glance keep">
+            <div class="facts">${facts.map(([k, v]) => `<div><small>${k}</small><b>${v}</b></div>`).join("")}</div>
+            <div class="map">${map ? map + `<p class="map-cap">${p.cities.join("  →  ")}</p>` : `<p class="map-cap">${p.cities.join("  →  ")}</p>`}</div>
+          </div>
         </div>
-        <div class="sec" style="margin-top:9mm"><span class="eyebrow">${en ? "What's included" : "Qué incluye"}</span>
-          <div class="inc"><div><h3>${en ? "Included" : "Incluye"}</h3><ul>${p.includes.map(i => `<li>${i}</li>`).join("")}</ul></div><div class="no"><h3>${en ? "Not included" : "No incluye"}</h3><ul>${p.excludes.map(i => `<li>${i}</li>`).join("")}</ul></div></div></div>
-        <div class="sec"><span class="eyebrow">${en ? "Price & documents" : "Precio y documentos"}</span>
-          <div class="pricebox"><div class="big"><small>${en ? "From, per person in double room" : "Desde, por persona en acomodación doble"}</small><b>${money(p.price)}</b>${p.sample ? '<span class="sample">PRECIO DE EJEMPLO</span>' : ""}<p style="margin:2mm 0 0;font-size:9pt;color:#BFBCDD">${en ? "Secure your seat with a deposit. Payment by card, PSE or Wompi." : "Separa tu cupo con un anticipo. Pago con tarjeta, PSE o Wompi."}</p></div>
-            <div><b style="font-size:10pt">${en ? "Travel documents" : "Documentos de viaje"}</b><ul>${(p.docs || []).map(d => `<li>${d}</li>`).join("")}</ul></div></div></div>
+        <div class="sec keep">
+          ${label(en ? "Highlights" : "Lo imperdible")}
+          <ul class="checks">${p.highlights.map(h => `<li>${h}</li>`).join("")}</ul>
+        </div>
+        ${new Set(g).size > 1 ? `<div class="photos keep">${g.map(n => `<img src="${img(n)}" alt="">`).join("")}</div>` : ""}
+
+        <div class="sec newpage">
+          ${label(en ? "Day by day" : "Día a día")}
+          <h2>${en ? "Itinerary" : "Itinerario"}</h2>
+          <div class="days">${p.itinerary.map(([h, d], i) => {
+            let dt = ""; if (p.depart) { const x = new Date(p.depart + "T12:00"); x.setDate(x.getDate() + i); dt = fmt(x.toISOString().slice(0, 10), { weekday: "short", day: "numeric", month: "short" }); }
+            return `<div class="day"><span class="n">${en ? "DAY" : "DÍA"}<b>${i + 1}</b></span><div><h3>${h}${dt ? `<span class="date">${dt}</span>` : ""}</h3><p>${d}</p></div></div>`; }).join("")}</div>
+        </div>
+
+        <div class="sec keep">
+          ${label(en ? "What's included" : "Qué incluye")}
+          <h2>${en ? "Included and not included" : "Incluye y no incluye"}</h2>
+          <div class="inc"><div><h3>${en ? "Included" : "Incluye"}</h3><ul class="checks one">${p.includes.map(i => `<li>${i}</li>`).join("")}</ul></div>
+            <div><h3>${en ? "Not included" : "No incluye"}</h3><ul class="checks one no">${p.excludes.map(i => `<li>${i}</li>`).join("")}</ul></div></div>
+        </div>
+
+        <div class="sec keep">
+          ${label(en ? "Price and payment" : "Precio y forma de pago")}
+          <h2>${en ? "How to book" : "Cómo reservar"}</h2>
+          <div class="price-wrap">
+            <div class="price-card"><small>${en ? "From, per person in double room" : "Desde, por persona en acomodación doble"}</small>
+              <div class="big">${money(p.price)}</div>${p.sample ? `<span style="color:#C9C7E6">${SAMPLE}</span>` : ""}
+              <p>${en ? "Single and triple rooms on request. Price in" : "Habitación sencilla y triple a solicitud. Precio en"} ${cur}${cur !== "USD" ? (en ? ", reference exchange rate." : ", tasa de cambio de referencia.") : "."}</p></div>
+            ${terms("plan")}
+          </div>
+        </div>
+
+        ${(p.docs || []).length ? `<div class="sec keep">${label(en ? "Travel documents" : "Documentos de viaje")}<ul class="checks">${p.docs.map(d => `<li>${d}</li>`).join("")}</ul></div>` : ""}
         ${legal}
       </section>`;
     const wa = en ? `Hi Viajes Maya! I saw the program "${pick(p.name)}" and I'd like to book.` : `¡Hola Viajes Maya! Vi el programa "${pick(p.name)}" y quiero reservar.`;
     return cover + flow + back(pick(p.name), wa);
   }
 
-  /* ---------- COLOMBIA catalogue (receptivos) ---------- */
+  /* ================= CATÁLOGO COLOMBIA ================= */
   function catalogDoc() {
-    document.title = "Catálogo Bogotá & alrededores · Viajes Maya";
+    document.title = (en ? "Bogotá & surroundings · Tours catalogue" : "Bogotá y alrededores · Catálogo de tours") + " · Viajes Maya";
     const cover = `
-      <section class="sheet cover"><img src="${img("monserrate")}" alt=""><div class="orbit-line"></div>
+      <section class="sheet cover"><img src="${img("monserrate")}" alt="">${coverOrbit()}
         <div class="cover-logo"><img src="assets/logo/viajes-maya-logo-completo.svg" alt="Viajes Maya"></div>
-        <span class="cover-tag">${new Date().getFullYear() + 1} · ES / EN</span>
-        <div class="cover-body"><span class="kick">Tour operador receptivo · Inbound tour operator</span>
-          <h1>Bogotá <i>& alrededores</i></h1>
-          <div class="cover-row"><div class="pill"><b>${M.tours.length} tours</b>${en ? "Private, with hotel pick-up" : "Privados, con recogida en hotel"}</div><div class="pill"><b>ES · EN</b>${en ? "Bilingual guides" : "Guías bilingües"}</div><div class="pill pill--price"><b>RNT ${M.rnt}</b>Viajes Maya SAS</div></div></div>
-        <div class="flag" style="z-index:3"></div></section>`;
-    const tours = M.tours.map(t => `
+        <span class="cover-tag">${en ? "Catalogue" : "Catálogo"} ${new Date().getFullYear() + 1}</span>
+        <div class="cover-body"><span class="kick">${en ? "Inbound tour operator  ·  Colombia" : "Tour operador receptivo  ·  Colombia"}</span>
+          <h1>Bogotá<br><i>${en ? "& surroundings" : "y alrededores"}</i></h1>
+          <div class="cover-row"><div class="pill"><b>${M.tours.length} ${en ? "private tours" : "tours privados"}</b>${en ? "Hotel pick-up included" : "Con recogida en el hotel"}</div><div class="pill"><b>${en ? "Spanish · English" : "Español · Inglés"}</b>${en ? "Bilingual guides" : "Guías bilingües"}</div><div class="pill pill--price"><b>RNT ${M.rnt}</b>Viajes Maya SAS</div></div></div>
+        <div class="flag"></div></section>`;
+
+    const places = [...new Set(Object.values(M.tourGeo))];
+    const map = routeMap({ names: ["Bogotá", ...places.filter(n => n !== "Bogotá")], geo: M.geo, mode: "hub", hub: "Bogotá", width: 360, height: 400, pad: 44 });
+    const intro = `
+      <div class="sec">
+        ${label(en ? "How it works" : "Cómo funciona")}
+        <h2>${en ? "Bogotá, our way" : "Bogotá a nuestra manera"}</h2>
+        <div class="intro-grid keep">
+          <div><p>${en ? "Private tours in a Mercedes Vito van (or similar), with hotel pick-up and drop-off. Choose a driver-guide or a bilingual guide. The price per person drops as your group grows." : "Tours privados en Van Mercedes Vito o similar, con recogida y regreso al hotel. Elige conductor guía o guía bilingüe. El precio por persona baja a medida que el grupo crece."}</p>
+            <ol class="steps">
+              <li><span><b>${en ? "Choose the tour and group size." : "Elige el tour y cuántos viajan."}</b> ${en ? "Prices below are per person." : "Las tarifas de abajo son por persona."}</span></li>
+              <li><span><b>${en ? "Confirm on WhatsApp." : "Confirma por WhatsApp."}</b> ${en ? "We reply with availability and pick-up time." : "Te respondemos con disponibilidad y hora de recogida."}</span></li>
+              <li><span><b>${en ? "Pay online." : "Paga en línea."}</b> ${en ? "Card, PSE or Wompi, in USD or COP." : "Tarjeta, PSE o Wompi, en dólares o pesos."}</span></li>
+            </ol></div>
+          <div>${map}<p class="map-cap">${en ? "All tours depart from your hotel in Bogotá." : "Todos los tours salen desde tu hotel en Bogotá."}</p></div>
+        </div>
+      </div>
+      <div class="sec keep">${label(en ? "Payment" : "Forma de pago")}${terms("tour")}</div>`;
+
+    const tours = M.tours.map(t => {
+      const hrs = t.hours >= 24 ? `${t.hours / 24} ${en ? "days" : "días"}` : `${t.hours} ${en ? "hours" : "horas"}`;
+      return `
       <div class="tour"><img src="${img(t.img)}" alt="${t.alt}">
-        <div><h3>${t.name.es}</h3><div class="en">${t.name.en}</div><p>${t.short.es}<br><span style="color:var(--muted)">${t.short.en}</span></p>
-          ${t.modes.length ? `<table class="rates"><thead><tr><th>${en ? "Per person" : "Por persona"} · ${t.hours >= 24 ? t.hours / 24 + (en ? " days" : " días") : t.hours + " h"}</th><th>1 pax</th><th>2 pax</th><th>3 pax</th><th>4 pax</th><th>5+</th></tr></thead>
-            <tbody>${t.modes.map(m => `<tr><td>${pick(m.label)}</td>${m.prices.map(v => `<td>${money(v)}</td>`).join("")}<td>${en ? "Ask" : "Consultar"}</td></tr>`).join("")}</tbody></table>`
-            : `<b style="font-size:9pt">${en ? "Tailor-made · price on request" : "A medida · precio bajo solicitud"}</b>`}
-        </div></div>`).join("");
-    const flow = `<section class="flow"><div class="sec"><span class="eyebrow">${en ? "Tours & rates" : "Tours y tarifas"}</span><h2>${en ? "Bogotá, our way" : "Bogotá a nuestra manera"}</h2>
-      <p style="margin:0;color:var(--muted)">${en ? "Public prices per person in private van. Agencies: request our confidential net rate sheet." : "Precios públicos por persona en Van privada. Agencias: soliciten nuestro tarifario neto confidencial."}</p></div>${tours}${legal}</section>`;
+        <div><h3>${t.name.es}</h3><div class="en">${t.name.en}</div>
+          <p>${t.short.es}</p><p>${t.short.en}</p>
+          <div class="meta"><span>${hrs}</span><span>${en ? "Hotel pick-up" : "Recogida en hotel"}</span>${t.modes.some(m => m.key === "bilingue") ? `<span>${en ? "Bilingual guide" : "Guía bilingüe"}</span>` : ""}</div>
+          ${t.modes.length ? `<table class="rates"><thead><tr><th>${en ? "Per person" : "Por persona"}</th><th>1 pax</th><th>2 pax</th><th>3 pax</th><th>4 pax</th><th>5+ pax</th></tr></thead>
+            <tbody>${t.modes.map(m => `<tr><td>${pick(m.label)}</td>${m.prices.map(v => `<td>${money(v)}</td>`).join("")}<td class="ask">${en ? "Ask" : "Consultar"}</td></tr>`).join("")}</tbody></table>`
+            : `<p class="ondemand">${en ? "Tailor-made · price on request" : "A la medida · precio a solicitud"}</p>`}
+        </div></div>`; }).join("");
+    const flow = `<section class="flow">${intro}
+      <div>${label(en ? "Tours and rates" : "Tours y tarifas")}<h2>${en ? "Our tours" : "Nuestros tours"}</h2>
+        <p style="color:var(--muted);margin:-2mm 0 4mm">${en ? "Public prices per person in a private van. Travel agencies: ask for our confidential net-rate sheet." : "Precios públicos por persona en Van privada. Agencias: soliciten nuestro tarifario neto confidencial."}</p>
+        ${tours}</div>
+      <div style="margin-top:8mm">${legal}</div></section>`;
     return cover + flow + back(en ? "our Bogotá tours" : "nuestros tours en Bogotá", en ? "Hi Viajes Maya! I have your Bogotá tours catalogue and I'd like a quote." : "¡Hola Viajes Maya! Tengo su catálogo de tours en Bogotá y quiero cotizar.");
   }
 
   const doc = document.getElementById("doc");
-  if (q.get("catalogo") === "colombia") doc.innerHTML = catalogDoc();
-  else doc.innerHTML = planDoc(M.plans.find(p => p.id === q.get("id")) || M.plans[0]);
+  doc.innerHTML = q.get("catalogo") === "colombia" ? catalogDoc() : planDoc(M.plans.find(p => p.id === q.get("id")) || M.plans[0]);
   if (en) document.querySelector("[data-note]").textContent = "Brochure generated automatically from the trip page.";
   document.documentElement.lang = lang;
   if (q.has("print")) addEventListener("load", () => setTimeout(print, 600));

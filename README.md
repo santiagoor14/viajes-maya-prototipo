@@ -1,4 +1,4 @@
-# Viajes Maya — Prototipo web v1
+# Viajes Maya — Prototipo web v2
 
 Prototipo navegable del rediseño de [viajesmaya.com.co](https://viajesmaya.com.co): agencia de viajes y tour operador receptivo en Colombia (RNT 10788).
 
