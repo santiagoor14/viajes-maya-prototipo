@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#150F33">
 <link rel="icon" href="assets/logo/viajes-maya-isotipo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/maya.css?v=6">
+<link rel="stylesheet" href="assets/css/maya.css?v=9">
 </head>
 <body data-page="home">
 <div data-header></div>
@@ -42,7 +42,13 @@
     </a>
 
     <div class="hero-title">
-      <svg class="orbit" aria-hidden="true" data-orbit><path class="trail" pathLength="1"/><circle class="ring" r="9"/><circle class="dot" r="9"/></svg>
+      <svg class="route" viewBox="0 0 1000 150" aria-hidden="true" data-route>
+        <path class="route-base" d="M60 128 Q500 -46 940 128"/>
+        <path class="route-trail" d="M60 128 Q500 -46 940 128"/>
+        <g class="route-end route-start"><circle class="route-halo" cx="60" cy="128" r="9"/><circle class="route-pin" cx="60" cy="128" r="8"/></g>
+        <g class="route-end route-goal"><circle class="route-ring" cx="940" cy="128" r="9"/><circle class="route-halo" cx="940" cy="128" r="9"/><circle class="route-pin" cx="940" cy="128" r="8"/></g>
+        <g class="route-plane"><path d="M13 0Q13-1.7 11-1.7H4L-2.5-10H-5.8L-1.6-1.7H-7.2L-9.8-4.8H-12L-10.4 0-12 4.8H-9.8L-7.2 1.7H-1.6L-5.8 10H-2.5L4 1.7H11Q13 1.7 13 0Z"/></g>
+      </svg>
       <h1><span class="l" data-i18n="h.t1">Del mundo a <i>Colombia</i>,</span><span class="l" data-i18n="h.t2">de Colombia al <i>mundo</i>.</span></h1>
     </div>
 
@@ -204,8 +210,8 @@
 
 <div data-footer></div>
 
-<script src="assets/js/data.js?v=6"></script>
-<script src="assets/js/maya.js?v=6"></script>
+<script src="assets/js/data.js?v=9"></script>
+<script src="assets/js/maya.js?v=9"></script>
 <script>
 window.PAGE_EN = {
   "h.tagw": "From Bogotá to the world", "h.world": "Travel the world", "h.worldp": "Group departures with fixed dates, Camino de Santiago, Asia and Europe, with support from start to finish.", "h.worldgo": "See trips",
@@ -242,45 +248,31 @@ window.PAGE_EN = {
     setInterval(() => { imgs[i].classList.remove("on"); i = (i + 1) % imgs.length; imgs[i].classList.add("on"); }, 5200 + k * 900);
   });
 
-  // Orbit from the logo: an open, slightly tilted ellipse sized to the real headline,
-  // so the line always wraps the text and never crosses a letter.
-  const orbit = $("[data-orbit]");
-  function buildOrbit() {
-    const box = orbit.parentElement, h1 = box.querySelector("h1");
-    const B = box.getBoundingClientRect(), H1 = h1.getBoundingClientRect();
-    const r = document.createRange(); r.selectNodeContents(h1);
-    const rects = [...r.getClientRects()].filter(q => q.width > 2);
-    if (!rects.length) return;
-    const left = Math.min(...rects.map(q => q.left)), right = Math.max(...rects.map(q => q.right));
-    const pad = 14;
-    const cx = (left + right) / 2 - B.left, cy = (H1.top + H1.bottom) / 2 - B.top;
-    const hw = (right - left) / 2 + pad, hh = H1.height / 2 + pad * .6;
-    const tilt = -3 * Math.PI / 180, c = Math.cos(tilt), s = Math.sin(tilt);
-    const ry = hh * 1.85;
-    // smallest rx that keeps every text corner well inside the tilted ellipse
-    let rx = hw * 1.05;
-    for (const [x, y] of [[-hw, -hh], [hw, -hh], [-hw, hh], [hw, hh]]) {
-      const u = x * c + y * s, v = -x * s + y * c;            // corner in ellipse frame
-      rx = Math.max(rx, Math.abs(u) / Math.sqrt(Math.max(.05, .92 - (v / ry) ** 2)));
-    }
-    const pts = [];
-    for (let a = 158; a <= 470; a += 3) {
-      const t = a * Math.PI / 180, ex = rx * Math.cos(t), ey = ry * Math.sin(t);
-      pts.push([cx + ex * c - ey * s, cy + ex * s + ey * c]);
-    }
-    orbit.setAttribute("viewBox", `0 0 ${B.width} ${B.height}`);
-    orbit.querySelector(".trail").setAttribute("d", "M" + pts.map(p => p.map(n => n.toFixed(1)).join(" ")).join(" L"));
-    const [ex, ey] = pts[pts.length - 1];
-    orbit.querySelectorAll("circle").forEach(cl => { cl.setAttribute("cx", ex.toFixed(1)); cl.setAttribute("cy", ey.toFixed(1)); });
-  }
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  (document.fonts?.ready || Promise.resolve()).then(() => {
-    buildOrbit();
-    orbit.classList.add(reduce ? "done" : "play");
-    setTimeout(() => { orbit.classList.remove("play"); orbit.classList.add("done"); }, 3800);
-  });
-  let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(buildOrbit, 120); });
-  document.addEventListener("maya:render", () => requestAnimationFrame(buildOrbit));
+  // Flight path: lives in its own reserved space above the headline (never over the text),
+  // the green trail draws while a plane flies along it and lands on the Colombia side.
+  (() => {
+    const svg = $("[data-route]"); if (!svg) return;
+    const trail = svg.querySelector(".route-trail"), plane = svg.querySelector(".route-plane");
+    const L = trail.getTotalLength();
+    trail.style.strokeDasharray = L; trail.style.strokeDashoffset = L;
+    const place = (t) => {
+      const d = L * t, p = trail.getPointAtLength(d), q = trail.getPointAtLength(Math.min(L, d + 1)), r = trail.getPointAtLength(Math.max(0, d - 1));
+      const ang = Math.atan2(q.y - r.y, q.x - r.x) * 180 / Math.PI;
+      plane.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${ang.toFixed(1)})`);
+      trail.style.strokeDashoffset = (L * (1 - t)).toFixed(1);
+    };
+    const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;   // easeInOutCubic
+    const finish = () => { place(1); svg.classList.add("landed"); };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { svg.classList.add("ready"); finish(); return; }
+    place(0);
+    const start = () => {
+      svg.classList.add("ready");
+      const t0 = performance.now() + 450, dur = 2400;
+      const step = (now) => { const k = Math.min(Math.max((now - t0) / dur, 0), 1); place(ease(k)); k < 1 ? requestAnimationFrame(step) : finish(); };
+      requestAnimationFrame(step);
+    };
+    (document.fonts?.ready || Promise.resolve()).then(() => setTimeout(start, 250));
+  })();
 
   // months in finder
   const monthsSel = $("[data-months]");

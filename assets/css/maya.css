@@ -145,7 +145,7 @@ em.o { font-style: italic; font-weight: 700; color: var(--maya); letter-spacing:
 .sec-head .link-arrow { white-space: nowrap; padding-bottom: 6px; }
 
 /* ---------- HERO: dos puertas ---------- */
-.hero { position: relative; min-height: min(92vh, 880px); display: grid; grid-template-columns: 1fr 1fr; color: #fff; overflow: clip; background: var(--ink); }
+.hero { position: relative; min-height: clamp(760px, 92vh, 880px); display: grid; grid-template-columns: 1fr 1fr; color: #fff; overflow: clip; background: var(--ink); }
 .door { position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(24px, 4vw, 56px); padding-bottom: 156px; text-decoration: none; isolation: isolate; overflow: hidden; }
 .door + .door { box-shadow: inset 1px 0 0 rgba(255,255,255,.18); }
 .door .slides { position: absolute; inset: 0; z-index: -2; }
@@ -170,18 +170,24 @@ em.o { font-style: italic; font-weight: 700; color: var(--maya); letter-spacing:
 .hero-title .l:nth-child(2) { animation-delay: .16s; }
 @keyframes up { to { opacity: 1; transform: none; } }
 
-/* Orbit: built in JS around the real size of the headline, so it never crosses the letters */
-.orbit { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; z-index: -1; pointer-events: none; }
-.orbit .trail { fill: none; stroke: var(--orbit-500); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 4px 14px rgba(18,118,26,.5)); }
-.orbit .dot { fill: #fff; stroke: var(--orbit-500); stroke-width: 4; transform-box: fill-box; transform-origin: center; transform: scale(0); }
-.orbit .ring { fill: none; stroke: #fff; stroke-width: 2; transform-box: fill-box; transform-origin: center; opacity: 0; }
-.orbit.play .trail { animation: trail 1.7s .65s cubic-bezier(.65,0,.35,1) forwards; }
-.orbit.play .dot { animation: dotpop .5s 2.3s var(--ease-spring) forwards; }
-.orbit.play .ring { animation: ring 1.2s 2.45s ease-out forwards; }
-.orbit.done .trail { stroke-dashoffset: 0; animation: none; } .orbit.done .dot { transform: scale(1); animation: none; }
-@keyframes trail { to { stroke-dashoffset: 0; } }
-@keyframes dotpop { to { transform: scale(1); } }
-@keyframes ring { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(3.2); } }
+/* Flight path above the headline: its own block, so it can never overlap the text or leave the frame */
+.route { display: block; width: min(820px, 100%); height: auto; margin: 0 auto clamp(6px, 1.2vw, 16px); overflow: visible; }
+.route path, .route circle { fill: none; }
+.route-base { stroke: rgba(255,255,255,.55); stroke-width: 2.6; stroke-dasharray: 2 10; stroke-linecap: round; opacity: 0; transition: opacity .6s ease; }
+.route-trail { stroke: var(--orbit-500); stroke-width: 5.5; stroke-linecap: round; filter: drop-shadow(0 3px 10px rgba(18,118,26,.55)); }
+.route-pin { fill: #fff !important; stroke: var(--orbit-500); stroke-width: 3.5; }
+.route-halo { fill: rgba(30,154,39,.28) !important; transform-box: fill-box; transform-origin: center; transform: scale(1.9); }
+.route-ring { stroke: #fff; stroke-width: 2; transform-box: fill-box; transform-origin: center; opacity: 0; }
+.route-end { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.4); transition: opacity .4s ease, transform .5s var(--ease-spring); }
+.route-plane { opacity: 0; transition: opacity .35s ease; }
+.route-plane path { fill: #fff !important; filter: drop-shadow(0 2px 6px rgba(21,15,51,.5)); }
+.route.ready .route-base, .route.ready .route-start { opacity: 1; }
+.route.ready .route-start { transform: none; }
+.route.ready .route-plane { opacity: 1; }
+.route.landed .route-plane { opacity: 0; }
+.route.landed .route-goal { opacity: 1; transform: none; }
+.route.landed .route-ring { animation: land 1.3s .1s ease-out 2; }
+@keyframes land { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(3.4); } }
 
 /* search pod */
 .finder { position: absolute; z-index: 4; left: 50%; bottom: 36px; transform: translateX(-50%); width: min(980px, calc(100% - 32px)); background: #fff; color: var(--ink); border-radius: 22px; padding: 10px; box-shadow: var(--shadow-lg); display: grid; grid-template-columns: 1.4fr 1fr 1fr auto; gap: 6px; }
@@ -191,6 +197,10 @@ em.o { font-style: italic; font-weight: 700; color: var(--maya); letter-spacing:
 .finder label span { font: 800 .68rem var(--f-label); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .finder select, .finder input { border: 0; background: transparent; font: 600 1rem var(--f-body); color: var(--ink); padding: 2px 0; outline: none; appearance: none; width: 100%; }
 .finder .btn { min-height: 64px; border-radius: 16px; padding: 0 28px; }
+@media (min-width: 861px) and (max-width: 1180px) {
+  .hero-title { top: 29%; }
+  .hero-title h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); }
+}
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; min-height: auto; }
   .door { min-height: 380px; padding-bottom: 40px; }
@@ -198,7 +208,9 @@ em.o { font-style: italic; font-weight: 700; color: var(--maya); letter-spacing:
   .door::after { background: linear-gradient(180deg, rgba(21,15,51,.1) 0%, rgba(21,15,51,.35) 40%, rgba(21,15,51,.92) 100%); }
   .hero-title { position: relative; left: auto; top: auto; transform: none; width: auto; padding: 64px 28px 60px; background: var(--ink); order: -1; grid-column: 1; overflow: hidden; }
   .hero-title h1 { font-size: clamp(2.2rem, 9.4vw, 3rem); }
-  .orbit .trail { stroke-width: 4; }
+  .route { width: 100%; margin-bottom: 12px; }
+  .route-trail { stroke-width: 8; } .route-base { stroke-width: 4; stroke-dasharray: 3 14; }
+  .route-plane path { transform: scale(1.9); } .route-pin { stroke-width: 6; }
   .finder { position: relative; left: auto; bottom: auto; transform: none; width: auto; margin: -28px 16px 0; grid-template-columns: 1fr 1fr; grid-column: 1; }
   .finder label:first-child { grid-column: 1 / -1; }
   .finder label + label { box-shadow: none; }
