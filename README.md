@@ -25,8 +25,9 @@ Para verlo en un computador: `python3 -m http.server` en esta carpeta y abrir `h
 - `assets/js/tarifas.js`: transporte, hoteles y experiencias, en pesos.
 - Cada dato se edita una sola vez y se actualiza en tarjetas, fichas y folletos PDF.
 - Las salidas que ya pasaron se ocultan solas. `price: null` muestra «A cotizar».
+- El mapa «Tu ruta» se dibuja solo con las ciudades del programa (`cities`) y sus coordenadas (`geo`), en `data.js`. El fondo de países está en `mapas.js`; si se agrega un programa o cambian sus ciudades, se regenera con `herramientas/generar-mapas.js` (instrucciones dentro del archivo). Datos: Natural Earth, dominio público.
 - Los textos en español están en el HTML; los textos en inglés, en `PAGE_EN` al final de cada página.
-- Al cambiar un archivo de `assets`, subir el número `?v=22` en los HTML para que los navegadores carguen la versión nueva.
+- Al cambiar un archivo de `assets`, subir el número `?v=23` en los HTML para que los navegadores carguen la versión nueva.
 
 ## Configuración pendiente (en `data.js`)
 

@@ -169,8 +169,9 @@ h2 { font-size: 21pt; margin-bottom: 6mm; }
 <div class="toolbar"><span data-note>Folleto generado automáticamente desde la ficha del plan.</span><button onclick="print()">Descargar PDF / Imprimir</button><a class="alt" href="javascript:history.back()">Volver</a></div>
 <div id="doc"></div>
 
-<script src="assets/js/data.js?v=22"></script>
-<script src="assets/js/routemap.js?v=22"></script>
+<script src="assets/js/data.js?v=23"></script>
+<script src="assets/js/mapas.js?v=23"></script>
+<script src="assets/js/routemap.js?v=23"></script>
 <script src="assets/js/vendor/qrcode.js"></script>
 <script>
 (() => {
@@ -255,7 +256,7 @@ h2 { font-size: 21pt; margin-bottom: 6mm; }
     if (p.options) p.options.forEach((o, i) => facts.push([(en ? "Option " : "Opción ") + (i + 1), o[lang]]));
     const dm = (d) => fmt(d, { day: "numeric", month: "short" });
     const dates = many ? `<div class="sec keep">${label(en ? "Departures" : "Salidas")}<ul class="checks">${p.next.map(([a, b]) => `<li>${b ? `${dm(a)} – ${dm(b)} ${b.slice(0, 4)}` : `${dm(a)} ${a.slice(0, 4)} ${en ? "(return to be confirmed)" : "(regreso por confirmar)"}`}</li>`).join("")}</ul></div>` : "";
-    const map = p.nomap ? "" : routeMap({ names: p.cities, geo: M.geo, label: place, mode: "route", width: 700, height: 285, pad: 46 });
+    const map = planMaps(p, { geo: M.geo, label: place, lang: en ? "en" : "es", mode: "route", width: 700, height: 285, pad: 46 });
     const g = (p.gallery || [p.img]).concat([p.img]).slice(0, 3);
 
     const flow = `

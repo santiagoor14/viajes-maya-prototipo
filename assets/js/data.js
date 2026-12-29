@@ -260,6 +260,7 @@ window.MAYA = {
       prices: [{ label: { es: "Habitación doble", en: "Double room" }, usd: 3995 }],
       priceNote: { es: "en acomodación doble, más 2 % de gastos bancarios", en: "double room, plus 2% bank charges" },
       countries: { es: ["Tailandia", "Japón"], en: ["Thailand", "Japan"] }, cities: ["Bangkok", "Ayutthaya", "Sukhothai", "Chiang Rai", "Chiang Mai", "Tokio", "Kawaguchiko", "Kioto", "Nara", "Osaka"],
+      mapGroups: [["Bangkok", "Ayutthaya", "Sukhothai", "Chiang Rai", "Chiang Mai"], ["Tokio", "Kawaguchiko", "Kioto", "Nara", "Osaka"]],
       meals: { es: "Desayunos y comidas según itinerario", en: "Breakfasts and meals as per itinerary" }, guide: { es: "En español", en: "Spanish-speaking" },
       highlights: { es: ["Gran Palacio y templos de Bangkok", "Templo Blanco y Templo Azul de Chiang Rai", "Santuario de elefantes en Chiang Mai", "Noche en un ryokan frente al Monte Fuji", "Bosque de bambú de Arashiyama y barrio de Gion", "Nara y Osaka"], en: ["Grand Palace and temples of Bangkok", "White Temple and Blue Temple in Chiang Rai", "Elephant sanctuary in Chiang Mai", "Night in a ryokan by Mount Fuji", "Arashiyama bamboo grove and Gion district", "Nara and Osaka"] },
       itinerary: [
