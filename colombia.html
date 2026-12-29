@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Descubre Colombia · Tours privados en Bogotá | Viajes Maya</title>
+<title>Descubre Colombia · Tours, fincas y naturaleza | Viajes Maya</title>
 <meta name="description" content="Tours privados en Bogotá y alrededores: City Tour, Catedral de Sal, Guatavita, Nemocón, Villa de Leyva. Precio por persona y reserva por WhatsApp.">
 <link rel="icon" href="assets/logo/viajes-maya-isotipo.svg">
-<link rel="stylesheet" href="assets/css/maya.css?v=10">
+<link rel="stylesheet" href="assets/css/maya.css?v=21">
 </head>
 <body data-page="co">
 <div data-header></div>
@@ -35,15 +35,32 @@
     </div>
   </section>
 
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv"><div><span class="eyebrow" data-i18n="x.eye">Completa tu viaje</span><h2 data-i18n="x.h">Todo lo demás que necesitas en Colombia.</h2></div></div>
+      <div class="bento" style="grid-auto-rows:300px">
+        <a class="tile tile--w rv" href="transporte.html"><img src="assets/img/transporte/sprinter.jpg" alt="" loading="lazy"><h3 data-i18n="x.1">Transporte</h3><span class="from" data-i18n="x.1p">Aeropuerto, Bogotá y rutas largas. Flota y tarifas.</span></a>
+        <a class="tile tile--w rv" style="--i:1" href="hoteles.html"><img src="assets/img/hoteles/venecia.jpg" alt="" loading="lazy"><h3 data-i18n="x.2">Hoteles y fincas cafeteras</h3><span class="from" data-i18n="x.2p">Habitaciones, pasadías y experiencias de café.</span></a>
+      </div>
+    </div>
+  </section>
+
   <!-- Cómo funciona: es una secuencia real, por eso va numerada -->
   <section class="section section--paper">
     <div class="wrap">
       <div class="sec-head"><div><span class="eyebrow" data-i18n="h.eye">Cómo reservar</span><h2 data-i18n="h.h">Tres pasos y estás listo.</h2></div></div>
-      <ol class="services" style="list-style:none;padding:0;margin:0;grid-template-columns:repeat(3,1fr)">
+      <ol class="services" style="list-style:none;padding:0;margin:0;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))">
         <li class="service rv"><span class="big-num">1</span><h3 data-i18n="h.1">Elige el tour y cuántos viajan</h3><p data-i18n="h.1p">El precio por persona baja a medida que el grupo crece. Lo ves al instante.</p></li>
         <li class="service rv" style="--i:1"><span class="big-num">2</span><h3 data-i18n="h.2">Confírmalo por WhatsApp</h3><p data-i18n="h.2p">Te respondemos con disponibilidad para tu fecha y la hora de recogida.</p></li>
-        <li class="service rv" style="--i:2"><span class="big-num">3</span><h3 data-i18n="h.3">Paga en línea</h3><p data-i18n="h.3p">Con tarjeta, PSE o Wompi, en dólares o pesos. Recibes tu confirmación por correo.</p></li>
+        <li class="service rv" style="--i:2"><span class="big-num">3</span><h3 data-i18n="h.3">Reserva con el 30 %</h3><p data-i18n="h.3p">Pagas por transferencia o con un link de pago. Recibes tu confirmación por escrito.</p></li>
       </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head rv"><div><span class="eyebrow" data-i18n="m.eye">Colombia en fotos</span><h2 data-i18n="m.h">Un país que cabe en <em class="o">un viaje</em>, o en varios.</h2></div></div>
+      <div class="mosaic" data-mosaic></div>
     </div>
   </section>
 
@@ -51,7 +68,7 @@
     <div class="wrap split" style="align-items:center">
       <div class="rv"><span class="eyebrow" data-i18n="b.eye">¿Eres agencia o tour operador?</span>
         <h2 style="margin-top:14px" data-i18n="b.h">Opera tus pasajeros en Colombia con nosotros.</h2>
-        <p class="lead" data-i18n="b.p">Tarifas netas, catálogo en inglés y español, y un solo contacto para todos tus servicios en destino.</p></div>
+        <p class="lead" data-i18n="b.p">Atención directa, catálogo en inglés y español, y un solo contacto para todos tus servicios en destino.</p></div>
       <div class="rv" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end">
         <a class="btn btn--light" href="agencias.html" data-i18n="b.btn">Ver condiciones para agencias</a>
         <a class="btn btn--ghost" style="--fg:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.3)" href="brochure.html?catalogo=colombia" target="_blank" data-i18n="b.pdf">Descargar catálogo PDF</a>
@@ -61,25 +78,35 @@
 </main>
 <div data-footer></div>
 
-<script src="assets/js/data.js?v=9"></script>
-<script src="assets/js/maya.js?v=9"></script>
+<script src="assets/js/data.js?v=21"></script>
+<script src="assets/js/tarifas.js?v=21"></script>
+<script src="assets/js/maya.js?v=21"></script>
 <script>
 window.PAGE_EN = {
   "p.h": "Colombia, told by <em class='o' style='color:var(--co-yellow)'>locals</em>.", "p.p": "Private tours with hotel pick-up, driver-guide or bilingual guide, and a clear price based on how many travel.",
-  "h.eye": "How to book", "h.h": "Three steps and you're set.", "h.1": "Pick a tour and group size", "h.1p": "The per-person price drops as the group grows. You see it instantly.", "h.2": "Confirm on WhatsApp", "h.2p": "We reply with availability for your date and pick-up time.", "h.3": "Pay online", "h.3p": "Card, PSE or Wompi, in dollars or pesos. Confirmation arrives by email.",
-  "b.eye": "Travel agency or tour operator?", "b.h": "Run your Colombia ground services with us.", "b.p": "Net rates, catalogue in English and Spanish, and one contact for all your services on the ground.", "b.btn": "See agency terms", "b.pdf": "Download PDF catalogue"
+  "h.eye": "How to book", "h.h": "Three steps and you're set.", "h.1": "Pick a tour and group size", "h.1p": "The per-person price drops as the group grows. You see it instantly.", "h.2": "Confirm on WhatsApp", "h.2p": "We reply with availability for your date and pick-up time.", "h.3": "Book with 30%", "h.3p": "Pay by bank transfer or payment link. You get your confirmation in writing.",
+  "x.eye": "Complete your trip", "x.h": "Everything else you need in Colombia.", "x.1": "Transport", "x.1p": "Airport, Bogotá and long routes. Fleet and rates.", "x.2": "Hotels and coffee farms", "x.2p": "Rooms, day passes and coffee experiences.", "m.eye": "Colombia in pictures", "m.h": "A country that fits in <em class='o'>one trip</em>, or in several.",
+  "b.eye": "Travel agency or tour operator?", "b.h": "Run your Colombia ground services with us.", "b.p": "Direct service, catalogue in English and Spanish, and one contact for all your services on the ground.", "b.btn": "See agency terms", "b.pdf": "Download PDF catalogue"
 };
 (() => {
   const { $, $$, pick, money, wa, observe, t } = Maya;
   const M = MAYA;
   const L = () => Maya.lang;
-  let city = "bogota", dur = "all";
+  let city = M.cities.some(c => c.id === location.hash.slice(1)) ? location.hash.slice(1) : "bogota", dur = "all";
   const DUR = [["all", "Todos", "All"], ["half", "Medio día", "Half day"], ["full", "Día completo", "Full day"], ["night", "Noche", "Evening"], ["multi", "Varios días", "Multi-day"]];
   const hrs = (h) => h >= 24 ? `${h / 24} ${L() === "en" ? "days" : "días"}` : `${h} h`;
 
+  const count = (id) => { const en = L() === "en", n = id === "bogota" ? M.tours.length : others(id).length; return `${n} ${id === "bogota" ? "tours" : id === "eje" ? (en ? "plans" : "planes") : (en ? "destinations" : "destinos")}`; };
+  // Lo que se muestra en cada región distinta de Bogotá
+  const others = (id) => id === "eje"
+    ? [...M.plans.filter(p => p.region === "colombia").map(p => ({ href: `plan.html?id=${p.id}`, img: p.img, name: pick(p.name), text: pick(p.highlights).slice(0, 3).join(" · "), foot: `<b>${t("quote", "A cotizar")}</b>` })),
+       ...MAYA_TARIFAS.hotels.filter(h => ["venecia", "delirio"].includes(h.id)).map(h => ({ href: `hoteles.html#${h.id}`, img: h.id === "delirio" ? "hoteles/salento-balcones" : h.img, name: h.name, text: pick(h.text), foot: `<small>${t("from", "Desde")}</small><b data-cop="${Math.min(...h.rows.filter(r => r[2] > 160000).map(r => r[2]))}"></b>` }))]
+    : M.destinos.filter(d => d.city === id).map(d => ({ wa: (L() === "en" ? "Hi Viajes Maya! I'd like a quote for a trip to " : "¡Hola Viajes Maya! Quiero cotizar un viaje a ") + pick(d.name), img: d.img, name: pick(d.name), text: pick(d.text), foot: `<b>${t("quote", "A cotizar")}</b>` }));
+  const MOSAIC = [["cartagena", "Cartagena"], ["cano-cristales-2", "Caño Cristales"], ["candelaria", "La Candelaria, Bogotá"], ["san-andres", "San Andrés"], ["guajira-chinchorros", "La Guajira"], ["tequendama", "Salto del Tequendama"], ["villa-de-leyva", "Villa de Leyva"], ["tatacoa", "Desierto de la Tatacoa"], ["chorro-quevedo", "Chorro de Quevedo, Bogotá"], ["paramo", { es: "Frailejones de páramo", en: "Páramo frailejones" }], ["guatape", "Guatapé y El Peñol"], ["cabo-de-la-vela", "Cabo de la Vela"], ["palacio-lievano", "Palacio Liévano, Bogotá"], ["bucaramanga", "Bucaramanga"], ["caribe-atardecer", { es: "Atardecer en el mar", en: "Sunset at sea" }], ["cano-cristales", "Caño Cristales"], ["guajira", "La Guajira"], ["guaviare", { es: "Selva y roca", en: "Rainforest and rock" }], ["bogota-cerros", { es: "Bogotá desde los cerros", en: "Bogotá from the hills" }], ["guajira-dunas", { es: "Dunas junto al agua", en: "Dunes by the water" }]];
+
   function cities() {
     $("[data-cities]").innerHTML = M.cities.map(c => `<button class="city" aria-pressed="${c.id === city}" data-city="${c.id}">
-      <img src="assets/img/${c.img}.jpg" alt="" loading="lazy"><span><small>${c.active ? (L() === "en" ? "8 tours" : "8 tours") : (L() === "en" ? "Tailor-made" : "A la medida")}</small><b>${c.name}</b></span></button>`).join("");
+      <img src="assets/img/${c.img}.jpg" alt="" loading="lazy"><span><small>${count(c.id)}</small><b>${pick(c.name)}</b></span></button>`).join("");
     $$("[data-city]").forEach(b => b.onclick = () => { city = b.dataset.city; render(); });
   }
   function filters() {
@@ -92,28 +119,33 @@ window.PAGE_EN = {
   function card(x, i) {
     const min = x.modes.length ? Math.min(...x.modes.flatMap(m => m.prices)) : null;
     return `<a class="card rv" style="--i:${i % 6}" href="tour.html?id=${x.id}">
-      <div class="card-media"><img src="assets/img/${x.img}.jpg" alt="${x.alt}" loading="lazy"><span class="badge badge--co">${hrs(x.hours)}</span></div>
+      <div class="card-media"><img src="assets/img/${x.img}.jpg" alt="${x.alt}" loading="lazy"><span class="badge badge--co">${x.noHours ? (L() === "en" ? "Evening" : "Noche") : hrs(x.hours)}</span></div>
       <div class="card-body"><h3>${pick(x.name)}</h3><p style="margin:0;color:var(--muted);font-size:.95rem">${pick(x.short)}</p>
         <div class="card-meta"><span>${Maya.ICON.van}${L() === "en" ? "Private van" : "Van privada"}</span><span>${Maya.ICON.pin}${L() === "en" ? "Hotel pick-up" : "Recogida en hotel"}</span></div>
-        <div class="card-foot"><div class="price">${min ? `<small>${t("from", "Desde")}</small><b data-usd="${min}">${money(min)}</b> <span class="per">/ ${t("pp", "por persona")}</span>` : `<small>${L() === "en" ? "Price" : "Precio"}</small><b style="font-size:1.05rem">${L() === "en" ? "On request" : "A medida"}</b>`}</div><span class="go-dot">→</span></div>
+        <div class="card-foot"><div class="price">${min ? `<small>${t("from", "Desde")}</small><b data-usd="${min}">${money(min)}</b> <span class="per">/ ${t("pp", "por persona")}</span>` : `<small>${t("from", "Desde")}</small><b data-cop="${x.fromCop}"></b>`}</div><span class="go-dot">→</span></div>
       </div></a>`;
   }
   function render() {
     cities(); filters();
     const grid = $("[data-grid]");
     if (city !== "bogota") {
-      const c = M.cities.find(c => c.id === city);
-      grid.innerHTML = `<div class="empty"><h3>${c.name}</h3><p style="color:var(--muted);max-width:52ch;margin:10px auto 20px">${L() === "en" ? "We design your itinerary in " + c.name + " with our local partners: hotels, transfers and tours in one quote." : "Diseñamos tu itinerario en " + c.name + " con nuestros aliados locales: hotel, traslados y tours en una sola cotización."}</p>
-        <a class="btn btn--wa" target="_blank" rel="noopener" href="${wa((L() === "en" ? "Hi! I'd like a quote for a trip to " : "¡Hola! Quiero cotizar un viaje a ") + c.name)}">${Maya.ICON.wa}${L() === "en" ? "Quote " + c.name : "Cotizar " + c.name}</a></div>`;
+      $("[data-filter]").innerHTML = "";
+      grid.innerHTML = others(city).map((o, i) => `<a class="card rv" style="--i:${i}" ${o.wa ? `target="_blank" rel="noopener" href="${wa(o.wa)}"` : `href="${o.href}"`}>
+        <div class="card-media"><img src="assets/img/${o.img}.jpg" alt="" loading="lazy"></div>
+        <div class="card-body"><h3>${o.name}</h3><p style="margin:0;color:var(--muted);font-size:.95rem">${o.text}</p>
+        <div class="card-foot"><div class="price">${o.foot}</div><span class="go-dot">${o.wa ? Maya.ICON.wa : "→"}</span></div></div></a>`).join("");
       $("[data-count-label]").textContent = "";
-      return;
+      Maya.applyCur(); observe(); return;
     }
     const list = M.tours.filter(x => dur === "all" || x.type === dur);
     grid.innerHTML = list.length ? list.map(card).join("") : `<div class="empty">${L() === "en" ? "No tours of this length yet. Ask us for a custom one." : "Aún no hay tours de esta duración. Pídenos uno a medida."}</div>`;
-    $("[data-count-label]").textContent = `${list.length} ${L() === "en" ? "tours" : "tours"}`;
+    $("[data-count-label]").textContent = `${list.length} tours`;
     Maya.applyCur(); observe();
   }
-  document.addEventListener("maya:render", render);
+  document.addEventListener("maya:render", () => {
+    render();
+    $("[data-mosaic]").innerHTML = MOSAIC.map(([n, c]) => `<figure><img src="assets/img/${n}.jpg" alt="${pick(c)}" loading="lazy"><figcaption>${pick(c)}</figcaption></figure>`).join("");
+  });
 })();
 </script>
 </body>

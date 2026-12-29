@@ -1,7 +1,7 @@
 /* =========================================================
-   Viajes Maya — núcleo del prototipo
+   Viajes Maya — núcleo del sitio
    Layout compartido · idioma ES/EN · moneda USD/COP/EUR ·
-   animaciones · WhatsApp con mensaje prellenado
+   animaciones · WhatsApp · envío de formularios · diálogo de pago
    ========================================================= */
 (() => {
   const M = window.MAYA;
@@ -42,22 +42,26 @@
 
   /* ---------- i18n (ES base en HTML, EN diccionario) ---------- */
   const EN = {
-    "nav.home": "Home", "nav.world": "World trips", "nav.co": "Discover Colombia", "nav.groups": "Group departures", "nav.b2b": "For agencies", "nav.contact": "Contact",
+    "nav.home": "Home", "nav.world": "World trips", "nav.co": "Discover Colombia", "nav.groups": "Group departures", "nav.b2b": "Agencies", "nav.contact": "Contact", "nav.trans": "Transport", "nav.hot": "Hotels", "nav.us": "About us",
     "cta.wa": "WhatsApp", "cta.quote": "Get a quote", "cta.call": "Call", "cta.advisor": "Talk to an advisor",
     "wa.bubble": "Hi! Need help planning your trip?",
-    "foot.about": "Travel agency and Colombia inbound tour operator. More than 20 years designing trips from Bogotá to the world, and showing Colombia to the world.",
+    "foot.about": "Travel agency and Colombia inbound tour operator. 22 years designing trips from Bogotá to the world, and showing Colombia to the world.",
     "foot.explore": "Explore", "foot.company": "Company", "foot.contact": "Contact", "foot.legal": "Viajes Maya SAS · National Tourism Registry (RNT) 10788. We comply with Law 679 of 2001 and Resolution 3860 of 2015 against the sexual exploitation of minors, and with Law 1581 of 2012 on personal data.",
-    "foot.privacy": "Privacy policy", "foot.terms": "Terms and conditions", "foot.us": "About us", "foot.services": "Services", "foot.blog": "Travel guides",
-    "proto": "Prototype v2 · prices, dates and seats marked “sample” are placeholders until Viajes Maya confirms them.",
-    "sample": "sample",
-    "from": "From", "pp": "per person", "days": "days", "nights": "nights", "hours": "hours", "seats": "seats left",
+    "foot.privacy": "Privacy policy", "foot.terms": "Terms and conditions", "foot.services": "Services", "foot.guide": "Before you travel", "foot.credits": "Photo credits", "foot.trans": "Transport and rates", "foot.hot": "Hotels and experiences",
+    "from": "From", "pp": "per person", "days": "days", "nights": "nights", "hours": "hours", "quote": "On request",
     "type.grupal": "Group departure", "type.especial": "Special plan", "type.receptivo": "Colombia tour",
-    "status.ok": "On sale", "status.low": "Last seats",
     "view": "View trip"
   };
   let lang = store.get("maya-lang", "es");
   const t = (k, es) => (lang === "en" && EN[k]) ? EN[k] : es;
   const pick = (o) => (o && typeof o === "object") ? (o[lang] || o.es) : o;
+
+  /* Iconos por atributo: data-ic (dentro) y data-ic-before (al inicio) */
+  const paintIcons = () => {
+    $$("[data-ic]").forEach(el => { if (!el.firstChild) el.innerHTML = ICON[el.dataset.ic] || ""; });
+    $$("[data-ic-before]").forEach(el => { if (!el.querySelector("svg")) el.insertAdjacentHTML("afterbegin", ICON[el.dataset.icBefore]); });
+    $$("[data-wa-text]").forEach(a => { a.href = wa(lang === "en" && a.dataset.waEn ? a.dataset.waEn : a.dataset.waText); a.target = "_blank"; a.rel = "noopener"; });
+  };
 
   function applyLang() {
     document.documentElement.lang = lang;
@@ -72,7 +76,9 @@
       el.placeholder = lang === "en" ? (window.PAGE_EN?.[k] || el.dataset.esPh) : el.dataset.esPh;
     });
     $$(".seg-lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === lang));
+    paintIcons();
     document.dispatchEvent(new CustomEvent("maya:render"));
+    observe();
   }
 
   /* ---------- currency ---------- */
@@ -86,26 +92,75 @@
   }
   function applyCur() {
     $$("[data-usd]").forEach(el => el.textContent = money(+el.dataset.usd));
+    $$("[data-cop]").forEach(el => el.innerHTML = cop(+el.dataset.cop));
     $$(".seg-cur button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === cur));
     document.dispatchEvent(new CustomEvent("maya:cur"));
   }
 
+  /* Tarifas que nacen en pesos: siempre muestran COP y, si el visitante eligió otra moneda, el equivalente aproximado */
+  const cop = (v) => v == null ? "—" : `<span class="cop">$&nbsp;${nf.format(v)}</span>${cur === "COP" ? "" : `<small class="eq">≈ ${money(v / M.rates.COP)}</small>`}`;
+  const place = (s) => lang === "en" ? Object.entries(M.placesEn).reduce((a, [k, v]) => a.replaceAll(k, v), s) : s;
+
   /* ---------- WhatsApp ---------- */
   const wa = (text) => `https://wa.me/${M.whatsapp}?text=${encodeURIComponent(text || (lang === "en" ? "Hi Viajes Maya! I'd like information about a trip." : "¡Hola Viajes Maya! Quiero información para un viaje."))}`;
+
+  /* ---------- formularios ----------
+     Con M.formEndpoint se envía directo. Sin él, la solicitud queda escrita
+     y la persona la envía por WhatsApp o por su correo. */
+  async function deliver(box, { subject, rows }) {
+    const en = lang === "en", data = rows.filter(r => r[1]);
+    const text = `${subject}\n\n${data.map(([k, v]) => `• ${k}: ${v}`).join("\n")}`;
+    const say = (h, p, btns = "") => { box.innerHTML = `<div class="tick">${ICON.check}</div><h3>${h}</h3><p>${p}</p>${btns}`; box.classList.add("on"); };
+    if (M.formEndpoint) {
+      try {
+        const res = await fetch(M.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ subject, ...Object.fromEntries(data) }) });
+        if (!res.ok) throw new Error(res.status);
+        return say(en ? "We got your request" : "Recibimos tu solicitud", en ? "An advisor will write to you soon." : "Un asesor te escribirá pronto.");
+      } catch { /* si el servicio falla, se ofrece el envío manual */ }
+    }
+    say(en ? "Your request is ready" : "Tu solicitud está lista", en ? "Choose how to send it. The message is already written." : "Elige cómo enviarla. El mensaje ya está escrito.",
+      `<div class="send"><a class="btn btn--wa" target="_blank" rel="noopener" href="${wa(text)}">${ICON.wa}${en ? "Send on WhatsApp" : "Enviar por WhatsApp"}</a>
+       <a class="btn btn--ghost" href="mailto:${M.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}">${ICON.quote}${en ? "Send by email" : "Enviar por correo"}</a></div>`);
+  }
+  /* Validación común: marca los campos y devuelve true si se puede enviar */
+  function valid(form) {
+    const ok = (i) => { const v = i.type === "checkbox" ? i.checked : i.checkValidity() && i.value.trim() !== ""; i.closest(".field, .consent")?.classList.toggle("invalid", !v); return v; };
+    if (!form.dataset.wired) { form.dataset.wired = 1; $$("[required]", form).forEach(i => i.addEventListener("change", () => ok(i))); }
+    const bad = $$("[required]", form).filter(i => !ok(i)); bad[0]?.focus();
+    return !bad.length;
+  }
+
+  /* ---------- pago: transferencia o link de pago, después de confirmar disponibilidad ---------- */
+  const qr = (text) => { const c = qrcode(0, "M"); c.addData(text); c.make(); return c.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); };
+  function pay({ title, detail, message }) {
+    const en = lang === "en", link = M.payment.wompiLink, target = link || wa(message);
+    let d = $("dialog[data-pay]");
+    if (!d) { d = document.createElement("dialog"); d.className = "modal"; d.dataset.pay = ""; document.body.append(d); d.addEventListener("click", (e) => { if (e.target === d || e.target.closest("[data-close]")) d.close(); }); }
+    d.innerHTML = `<button class="modal-close" aria-label="${en ? "Close" : "Cerrar"}" data-close>×</button>
+      <div class="modal-in"><h3>${en ? "Pay by transfer or payment link" : "Paga por transferencia o link de pago"}</h3>
+        <p style="margin:0;color:var(--muted)"><b style="color:var(--ink)">${title}</b><br>${detail}</p>
+        <div class="qr">${qr(target)}</div>
+        <p style="margin:0">${link ? (en ? "Pay only after your advisor confirms availability." : "Paga solo cuando tu asesor te confirme la disponibilidad.") : (en ? "Scan the code or tap the button. We confirm availability and send you the bank details or the payment link." : "Escanea el código o toca el botón. Confirmamos la disponibilidad y te enviamos los datos de la cuenta o el link de pago.")}</p>
+        <a class="btn btn--block ${link ? "" : "btn--wa"}" target="_blank" rel="noopener" href="${target}">${link ? ICON.lock : ICON.wa}${link ? (en ? "Go to payment" : "Ir al pago") : (en ? "Request payment details" : "Pedir datos de pago")}</a>
+      </div>`;
+    d.showModal();
+  }
 
   /* ---------- layout ---------- */
   function header(active) {
     const a = (id, href, key, es, cls = "") => `<a href="${href}" class="${cls}" ${active === id ? 'aria-current="page"' : ""} data-i18n="${key}">${es}</a>`;
     return `
-    <a class="skip" href="#main">Saltar al contenido</a>
+    <a class="skip" href="#main">${lang === "en" ? "Skip to content" : "Saltar al contenido"}</a>
     <header class="site-header" id="top">
       <div class="wrap">
         <a class="brand" href="index.html" aria-label="Viajes Maya — inicio"><img src="assets/logo/viajes-maya-isotipo.svg" alt="Viajes Maya" width="128" height="104"></a>
         <nav class="nav" id="nav" aria-label="Principal">
           ${a("world", "planes.html", "nav.world", "Viajes por el mundo")}
-          ${a("groups", "planes.html?tipo=grupal", "nav.groups", "Salidas grupales")}
           ${a("co", "colombia.html", "nav.co", "Descubre Colombia", "nav-co")}
-          ${a("b2b", "agencias.html", "nav.b2b", "Para agencias")}
+          ${a("trans", "transporte.html", "nav.trans", "Transporte")}
+          ${a("hot", "hoteles.html", "nav.hot", "Hoteles")}
+          ${a("b2b", "agencias.html", "nav.b2b", "Agencias")}
+          ${a("us", "nosotros.html", "nav.us", "Quiénes somos")}
         </nav>
         <div class="tools">
           <div class="seg seg-lang" role="group" aria-label="Idioma / Language"><button data-v="es" aria-pressed="true">ES</button><button data-v="en" aria-pressed="false">EN</button></div>
@@ -124,7 +179,7 @@
         <div class="foot-grid">
           <div>
             <div class="foot-logo"><img src="assets/logo/viajes-maya-logo-completo.svg" alt="Viajes Maya — Tour Operador Receptivo Colombia" width="356" height="64"></div>
-            <p style="max-width:40ch;margin-top:18px" data-i18n="foot.about">Agencia de viajes y operador receptivo en Colombia. Más de 20 años diseñando viajes desde Bogotá al mundo y mostrando Colombia al mundo.</p>
+            <p style="max-width:40ch;margin-top:18px" data-i18n="foot.about">Agencia de viajes y operador receptivo en Colombia. 22 años diseñando viajes desde Bogotá al mundo y mostrando Colombia al mundo.</p>
             <div class="socials">
               <a href="${M.social.instagram}" target="_blank" rel="noopener" aria-label="Instagram">${ICON.ig}</a>
               <a href="${M.social.facebook}" target="_blank" rel="noopener" aria-label="Facebook">${ICON.fb}</a>
@@ -135,22 +190,22 @@
             <li><a href="planes.html" data-i18n="nav.world">Viajes por el mundo</a></li>
             <li><a href="planes.html?tipo=grupal" data-i18n="nav.groups">Salidas grupales</a></li>
             <li><a href="colombia.html" data-i18n="nav.co">Descubre Colombia</a></li>
-            <li><a href="planes.html?region=camino">Camino de Santiago</a></li></ul></div>
+            <li><a href="transporte.html" data-i18n="foot.trans">Transporte y tarifas</a></li>
+            <li><a href="hoteles.html" data-i18n="foot.hot">Hoteles y experiencias</a></li></ul></div>
           <div><h4 data-i18n="foot.company">Empresa</h4><ul>
-            <li><a href="#" data-i18n="foot.us">Nosotros</a></li>
+            <li><a href="nosotros.html" data-i18n="nav.us">Quiénes somos</a></li>
             <li><a href="index.html#servicios" data-i18n="foot.services">Servicios</a></li>
-            <li><a href="agencias.html" data-i18n="nav.b2b">Para agencias</a></li>
-            <li><a href="#" data-i18n="foot.blog">Guías de viaje</a></li></ul></div>
+            <li><a href="agencias.html" data-i18n="nav.b2b">Agencias</a></li>
+            <li><a href="recomendaciones.html" data-i18n="foot.guide">Antes de viajar</a></li></ul></div>
           <div><h4 data-i18n="foot.contact">Contacto</h4><ul>
             <li><a href="tel:+573102018820">${M.phone}</a></li>
             <li><a href="mailto:${M.email}">${M.email}</a></li>
             <li>Bogotá D.C., Colombia</li></ul>
-            <div class="pay-badges"><span>RNT ${M.rnt}</span><span>WOMPI</span><span>PCI DSS</span><span>PSE</span></div>
+            <div class="pay-badges"><span>RNT ${M.rnt}</span></div>
           </div>
         </div>
         <div class="legal"><span data-i18n="foot.legal">Viajes Maya SAS · Registro Nacional de Turismo (RNT) 10788. Cumplimos la Ley 679 de 2001 y la Resolución 3860 de 2015 contra la explotación sexual de niños, niñas y adolescentes, y la Ley 1581 de 2012 de protección de datos.</span>
-          <span><a href="#" data-i18n="foot.privacy">Política de privacidad</a> · <a href="#" data-i18n="foot.terms">Términos y condiciones</a></span></div>
-        <p class="proto-note" data-i18n="proto">Prototipo v2 · los precios, fechas y cupos marcados como «ejemplo» son provisionales hasta que Viajes Maya los confirme.</p>
+          <span><a href="privacidad.html" data-i18n="foot.privacy">Política de privacidad</a> · <a href="terminos.html" data-i18n="foot.terms">Términos y condiciones</a> · <a href="creditos.html" data-i18n="foot.credits">Créditos de fotos</a></span></div>
       </div>
     </footer>
     <a class="wa-float" href="${wa()}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" data-wa>${ICON.wa}<span class="bubble" data-i18n="wa.bubble">¡Hola! ¿Te ayudamos a planear tu viaje?</span></a>
@@ -211,6 +266,6 @@
     applyLang(); applyCur(); observe();
   }
 
-  window.Maya = { $, $$, ICON, t, pick, money, wa, observe, flap, dshort, get lang() { return lang; }, get cur() { return cur; }, applyCur, applyLang };
+  window.Maya = { $, $$, ICON, t, pick, money, wa, observe, flap, dshort, get lang() { return lang; }, get cur() { return cur; }, applyCur, applyLang, cop, place, deliver, valid, pay, qr };
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", boot) : boot();
 })();

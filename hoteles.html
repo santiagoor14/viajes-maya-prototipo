@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoteles, fincas cafeteras y experiencias en Colombia | Viajes Maya</title>
+<meta name="description" content="Hacienda Venecia, El Nido Andino, Delirio Campestre, Casa Alcestre y La Corada: habitaciones, tours de café y tarifas en pesos. Viajes Maya, RNT 10788.">
+<link rel="icon" href="assets/logo/viajes-maya-isotipo.svg">
+<link rel="stylesheet" href="assets/css/maya.css?v=21">
+</head>
+<body data-page="hot">
+<div data-header></div>
+<main id="main">
+<section class="phero"><img src="assets/img/hoteles/venecia-corredor.jpg" alt="">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Ruta"><a href="index.html" data-i18n="nav.home">Inicio</a> / <span data-i18n="nav.hot">Hoteles</span></nav>
+      <h1 data-i18n="h.h">Duerme entre <em class="o" style="color:var(--globe)">cafetales</em> y montañas.</h1>
+      <p class="lead" data-i18n="h.p">Hoteles y fincas que reservamos por ti, con sus tarifas y experiencias. Puedes sumarlos a cualquier tour o traslado.</p>
+    </div>
+  </section>
+  <section class="section"><div class="wrap">
+    <div class="chips" data-jump style="margin-bottom:clamp(36px,5vw,64px)"></div>
+    <div data-hotels></div>
+  </div></section>
+  <section class="section section--paper" id="experiencias-venecia" style="scroll-margin-top:60px"><div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">Hacienda Venecia</span><h2 data-i18n="h.e1">Experiencias en la finca</h2><p class="lead" data-i18n="h.e1p">Precio por persona. La opción exclusiva es para grupos de 1 a 4 personas.</p></div></div>
+    <div class="fleet" style="margin-bottom:28px" data-epics></div>
+    <p class="swipe" data-i18n="h.swipe">Desliza la tabla para ver todas las opciones →</p>
+    <div class="tt-wrap" tabindex="0"><table class="tt tt--wide" data-exp></table></div>
+    <ul class="tnotes"><li data-i18n="h.n1">Precios sin IVA, que aplica para residentes en Colombia. La alimentación no está incluida.</li><li data-i18n="h.n2">Tarifa de niños: de 8 a 12 años en café, aves y caminata; de 5 a 12 años en cacao y aroma de mujer.</li></ul>
+    <h2 style="margin:64px 0 24px;font-size:clamp(1.6rem,3vw,2.4rem)" data-i18n="h.e2">Tours desde Hacienda Venecia</h2>
+    <p class="swipe" data-i18n="h.swipe">Desliza la tabla para ver todas las opciones →</p>
+    <div class="tt-wrap" tabindex="0"><table class="tt tt--wide" data-tours></table></div>
+    <ul class="tnotes"><li data-i18n="h.n3">Valor por persona según cuántos viajan. Precios sin IVA para residentes en Colombia.</li></ul>
+  </div></section>
+  <section class="section" id="experiencias-nido" style="scroll-margin-top:60px"><div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">El Nido Andino</span><h2 data-i18n="h.e3">Un día de finca, sin quedarte a dormir</h2></div></div>
+    <div class="grid" data-nido></div>
+  </div></section>
+</main>
+<div data-footer></div>
+<script src="assets/js/data.js?v=21"></script>
+<script src="assets/js/tarifas.js?v=21"></script>
+<script src="assets/js/maya.js?v=21"></script>
+<script>
+window.PAGE_EN = {
+  "h.h": "Sleep among <em class='o' style='color:var(--globe)'>coffee fields</em> and mountains.", "h.p": "Hotels and farms we book for you, with their rates and experiences. Add them to any tour or transfer.",
+  "h.e1": "Experiences on the farm", "h.e1p": "Price per person. The exclusive option is for groups of 1 to 4.", "h.swipe": "Swipe the table to see every option →", "h.n1": "Prices exclude VAT, which applies to residents of Colombia. Meals not included.", "h.n2": "Child rate: ages 8 to 12 for coffee, birds and hike; ages 5 to 12 for cacao and aroma de mujer.",
+  "h.e2": "Tours from Hacienda Venecia", "h.n3": "Price per person depending on group size. Prices exclude VAT for residents of Colombia.", "h.e3": "A day on the farm, no overnight stay"
+};
+(() => {
+  const { $, pick, cop, wa, ICON } = Maya, T = MAYA_TARIFAS;
+  const en = () => Maya.lang === "en", src = (n) => `assets/img/${n}.jpg`;
+  function render() {
+    $("[data-jump]").innerHTML = T.hotels.map(h => `<a class="chip" href="#${h.id}">${h.name}</a>`).join("") + `<a class="chip" href="#experiencias-venecia">${en() ? "Coffee experiences" : "Experiencias de café"}</a>`;
+    $("[data-hotels]").innerHTML = T.hotels.map(h => `<article class="hotel" id="${h.id}">
+      <div class="rv"><span class="eyebrow">${pick(h.kind)}</span><h2>${h.name}</h2>${pick(h.place) === "Colombia" ? "" : `<span class="where">${ICON.pin}${pick(h.place)}</span>`}
+        <p style="color:var(--muted)">${pick(h.text)}</p>
+        ${h.img ? `<div class="hotel-pics">${[h.img, ...h.gallery].map((n, i) => `<img src="${src(n)}" alt="${i ? "" : h.name}" loading="lazy">`).join("")}</div>` : ""}</div>
+      <div class="rv" style="--i:1"><div class="tt-wrap" tabindex="0"><table class="tt"><thead><tr><th scope="col">${en() ? "Per night" : "Por noche"}</th>${h.cols.map(c => `<th scope="col">${pick(c)}</th>`).join("")}</tr></thead>
+        <tbody>${h.rows.map(([n, d, ...p]) => `<tr><th scope="row">${pick(n)}<small>${pick(d)}</small></th>${p.map(v => `<td>${cop(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+        <ul class="tnotes">${pick(h.notes).map(n => `<li>${n}</li>`).join("")}</ul>
+        <a class="btn btn--wa" target="_blank" rel="noopener" href="${wa(en() ? `Hi Viajes Maya! I'd like to book ${h.name}. My dates are: ` : `¡Hola Viajes Maya! Quiero reservar en ${h.name}. Mis fechas son: `)}">${ICON.wa}${en() ? "Check availability" : "Consultar disponibilidad"}</a></div>
+    </article>`).join("");
+    $("[data-epics]").innerHTML = [["venecia-tour-cafe", "Tour de café", "Coffee tour"], ["venecia-grano", "Del grano a la taza", "From bean to cup"], ["nevado-ruiz", "Nevado del Ruiz", "Nevado del Ruiz"], ["orquideas", "Orquídeas en Romelia", "Romelia orchids"]].map(([n, es, e]) => `<figure class="rv"><img src="${src("hoteles/" + n)}" alt="" loading="lazy"><figcaption>${en() ? e : es}</figcaption></figure>`).join("");
+    const H = en() ? ["Experience", "Times", "Length", "Shared", "Semi-private", "Children", "Exclusive (group)"] : ["Experiencia", "Horarios", "Duración", "Compartida", "Semiprivada", "Niños", "Exclusiva (grupo)"];
+    $("[data-exp]").innerHTML = `<thead><tr>${H.map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${T.veneciaExp.map(([n, h, d, ...p]) => `<tr><th scope="row">${pick(n)}</th><td>${h}</td><td>${d}</td>${p.map(v => `<td>${cop(v)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+    $("[data-tours]").innerHTML = `<thead><tr><th scope="col">Tour</th>${[1, 2, 3, 4, 5, 6, 7].map(n => `<th scope="col">${n} pax</th>`).join("")}</tr></thead><tbody>${T.veneciaTours.map(([n, d, p, i]) => `<tr><th scope="row">${pick(n)}<small>${pick(d)}. ${pick(i)}</small></th>${p.map(v => `<td>${cop(v * 1000)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+    $("[data-nido]").innerHTML = T.nidoExp.map(x => `<article class="card rv"><div class="card-media"><img src="${src(x.img)}" alt="" loading="lazy"></div><div class="card-body"><h3>${pick(x.name)}</h3><p style="margin:0;color:var(--muted);font-size:.95rem">${pick(x.text)}</p>
+      <div class="card-foot"><div class="price"><small>${en() ? "Adult" : "Adulto"}</small><b>${cop(x.price)}</b></div><div class="price" style="text-align:right"><small>${en() ? "Child 3–6" : "Niño 3 a 6"}</small><b>${x.child ? cop(x.child) : (en() ? "Free" : "Gratis")}</b></div></div></div></article>`).join("");
+  }
+  let first = true;
+  document.addEventListener("maya:render", () => { render(); if (first && location.hash) { first = false; setTimeout(() => $(location.hash)?.scrollIntoView(), 60); } });
+  document.addEventListener("maya:cur", () => { render(); Maya.observe(); });
+})();
+</script>
+</body>
+</html>

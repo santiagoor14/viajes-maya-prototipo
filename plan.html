@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plan | Viajes Maya</title>
 <link rel="icon" href="assets/logo/viajes-maya-isotipo.svg">
-<link rel="stylesheet" href="assets/css/maya.css?v=10">
+<link rel="stylesheet" href="assets/css/maya.css?v=21">
 </head>
 <body data-page="world">
 <div data-header></div>
@@ -22,17 +22,19 @@
           <div class="facts" data-facts></div>
           <div class="block" data-map-wrap><h2 data-i18n="x.route">Tu ruta</h2><div data-map></div></div>
           <div class="block"><h2 data-i18n="x.hl">Lo que vas a vivir</h2><ul class="hl" data-hl></ul></div>
-          <div class="block"><div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px"><h2 style="margin:0" data-i18n="x.it">Itinerario día a día</h2><button class="chip" type="button" data-expand data-i18n="x.exp">Expandir todo</button></div>
+          <div class="block"><div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px"><h2 style="margin:0" data-it-h></h2><button class="chip" type="button" data-expand data-i18n="x.exp">Expandir todo</button></div>
             <ol class="timeline" data-itin></ol></div>
           <div class="block"><div class="inc" data-inc></div></div>
-          <div class="block"><h2 data-i18n="x.docs">Documentos</h2><ul class="hl" data-docs></ul></div>
+          <div class="block" data-hot-wrap><h2 data-i18n="x.hot">Hoteles previstos o similares</h2><ul class="hl" data-hot></ul></div>
+          <div class="block"><h2 data-i18n="x.cond">Condiciones</h2><ul class="hl" data-cond></ul></div>
+          <div class="block"><h2 data-i18n="x.docs">Documentos</h2><ul class="hl" data-docs></ul><p style="margin:16px 0 0"><a class="link-arrow" href="recomendaciones.html" data-i18n="x.rec">Ver recomendaciones antes de viajar</a></p></div>
         </article>
 
         <aside class="book" id="cotizar" aria-label="Cotizar este plan">
-          <div class="book-head"><small data-i18n="from">Desde</small>
+          <div class="book-head"><small data-from></small>
             <div class="total" data-price></div><div class="sub" data-pricesub></div></div>
           <div class="book-body">
-            <div data-seats></div>
+            <ul class="plist" data-prices></ul>
             <form data-quote-form novalidate>
               <div class="steps-bar" aria-hidden="true"><i class="on"></i><i></i></div>
               <div class="step on" data-step="1">
@@ -41,24 +43,20 @@
                   <div class="field"><label for="q-ad" data-i18n="q.ad">Adultos</label><input id="q-ad" type="number" min="1" max="40" value="2" inputmode="numeric"></div>
                   <div class="field"><label for="q-ch" data-i18n="q.ch">Niños (2-11)</label><input id="q-ch" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
                 </div>
-                <div class="field"><label for="q-room" data-i18n="q.room">Habitación</label><select id="q-room"><option data-i18n="q.dbl">Doble</option><option data-i18n="q.sgl">Sencilla</option><option data-i18n="q.tpl">Triple</option></select></div>
+                <div class="field" data-room><label for="q-room" data-i18n="q.room">Habitación</label><select id="q-room"><option data-i18n="q.dbl">Doble</option><option data-i18n="q.sgl">Sencilla</option><option data-i18n="q.tpl">Triple</option></select></div>
                 <button class="btn btn--block" type="button" data-next><span data-i18n="q.next">Continuar</span></button>
               </div>
               <div class="step" data-step="2">
                 <div class="field"><label for="q-name" data-i18n="q.name">Nombre completo *</label><input id="q-name" autocomplete="name" required><span class="err" data-i18n="q.ername">Escribe tu nombre para saber cómo llamarte.</span></div>
                 <div class="field"><label for="q-mail" data-i18n="q.mail">Correo *</label><input id="q-mail" type="email" autocomplete="email" required><span class="err" data-i18n="q.ermail">Revisa el correo: debe tener la forma nombre@dominio.com.</span></div>
                 <div class="field"><label for="q-tel" data-i18n="q.tel">WhatsApp *</label><input id="q-tel" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+57 300 000 0000"><span class="err" data-i18n="q.ertel">Incluye un número donde te podamos escribir.</span></div>
-                <label class="consent"><input type="checkbox" required id="q-ok"><span data-i18n="q.ok">Autorizo a Viajes Maya a tratar mis datos para esta cotización (Ley 1581 de 2012).</span></label>
+                <label class="consent"><input type="checkbox" required id="q-ok"><span><span data-i18n="q.ok">Autorizo a Viajes Maya a tratar mis datos para esta cotización (Ley 1581 de 2012).</span> <a href="privacidad.html" target="_blank" data-i18n="foot.privacy">Política de privacidad</a></span></label>
                 <div class="step-nav"><button class="btn btn--ghost" type="button" data-prev data-i18n="q.back">Atrás</button><button class="btn" type="submit" data-i18n="q.send">Pedir cotización</button></div>
               </div>
-              <div class="success" data-success role="status">
-                <div class="tick">${'✓'}</div>
-                <h3 data-i18n="q.sh">¡Solicitud enviada!</h3>
-                <p style="color:var(--muted)" data-i18n="q.sp">Un asesor te escribe hoy mismo. Si prefieres, continúa ya por WhatsApp.</p>
-                <a class="btn btn--wa btn--block" target="_blank" rel="noopener" data-success-wa>WhatsApp</a>
-              </div>
             </form>
+            <div class="success" data-success role="status"></div>
             <a class="btn btn--wa btn--block" target="_blank" rel="noopener" data-plan-wa></a>
+            <button class="btn btn--ghost btn--block" type="button" data-pay-open></button>
             <a class="btn btn--ghost btn--block" target="_blank" data-pdf></a>
             <span class="secure" data-secure></span>
           </div>
@@ -69,74 +67,99 @@
 </main>
 <div data-footer></div>
 
-<script src="assets/js/data.js?v=9"></script>
-<script src="assets/js/routemap.js?v=9"></script>
-<script src="assets/js/maya.js?v=9"></script>
+<script src="assets/js/data.js?v=21"></script>
+<script src="assets/js/routemap.js?v=21"></script>
+<script src="assets/js/vendor/qrcode.js"></script>
+<script src="assets/js/maya.js?v=21"></script>
 <script>
-window.PAGE_EN = { "x.route": "Your route", "x.hl": "What you'll experience", "x.it": "Day-by-day itinerary", "x.exp": "Expand all", "x.docs": "Documents", "q.date": "Departure date", "q.ad": "Adults", "q.ch": "Children (2-11)", "q.room": "Room", "q.dbl": "Double", "q.sgl": "Single", "q.tpl": "Triple", "q.next": "Continue", "q.name": "Full name *", "q.mail": "Email *", "q.tel": "WhatsApp *", "q.ok": "I authorise Viajes Maya to process my data for this quote (Colombian Law 1581 of 2012).", "q.back": "Back", "q.send": "Request quote", "q.sh": "Request sent!", "q.sp": "An advisor will write to you today. Or continue on WhatsApp right now.", "q.ername": "Enter your name so we know what to call you.", "q.ermail": "Check the email: it should look like name@domain.com.", "q.ertel": "Add a number where we can message you." };
+window.PAGE_EN = { "x.route": "Your route", "x.hl": "What you'll experience", "x.hot": "Planned hotels or similar", "x.cond": "Conditions", "x.rec": "See our advice before you travel", "x.exp": "Expand all", "x.docs": "Documents", "q.date": "Departure date", "q.ad": "Adults", "q.ch": "Children (2-11)", "q.room": "Room", "q.dbl": "Double", "q.sgl": "Single", "q.tpl": "Triple", "q.next": "Continue", "q.name": "Full name *", "q.mail": "Email *", "q.tel": "WhatsApp *", "q.ok": "I authorise Viajes Maya to process my data for this quote (Colombian Law 1581 of 2012).", "q.back": "Back", "q.send": "Request quote", "q.ername": "Enter your name so we know what to call you.", "q.ermail": "Check the email: it should look like name@domain.com.", "q.ertel": "Add a number where we can message you." };
 (() => {
-  const { $, $$, pick, money, wa, observe, t, ICON } = Maya;
+  const { $, $$, pick, money, wa, observe, t, ICON, place } = Maya;
   const M = MAYA;
-  const id = new URLSearchParams(location.search).get("id") || "corea-japon";
+  const id = new URLSearchParams(location.search).get("id") || "";
   const p = M.plans.find(x => x.id === id) || M.plans[0];
   const en = () => Maya.lang === "en";
   const fmtDate = (iso) => new Intl.DateTimeFormat(en() ? "en" : "es-CO", { day: "numeric", month: "long", year: "numeric" }).format(new Date(iso + "T12:00"));
-  $(".success .tick").innerHTML = ICON.check;
+  let sel = p.next?.[0] || null;                                   // salida elegida
+  const li = (x) => `<li>${ICON.check}<span>${x}</span></li>`;
+  const range = ([a, b]) => `${fmtDate(a)}${b ? (en() ? " to " : " al ") + fmtDate(b) : (en() ? " (return to be confirmed)" : " (regreso por confirmar)")}`;
+
+  function itinerary() {
+    $("[data-itin]").innerHTML = p.itinerary.map(([h, d, hours], i) => {
+      let date = "";
+      if (sel) { const dd = new Date(sel[0] + "T12:00"); dd.setDate(dd.getDate() + i); date = new Intl.DateTimeFormat(en() ? "en" : "es-CO", { day: "numeric", month: "short" }).format(dd); }
+      return `<li class="rv" style="--i:${i % 5}"><span class="dot">${hours || `${en() ? "DAY" : "DÍA"}<br>${i + 1}`}</span><details ${i === 0 ? "open" : ""}><summary><span>${place(h)}${date ? ` <small class="mono" style="color:var(--muted);font-weight:500">· ${date}</small>` : ""}</span></summary><p>${pick(d)}</p></details></li>`;
+    }).join("");
+    observe();
+  }
+  const askText = () => en() ? `Hi Viajes Maya! I'm interested in "${pick(p.name)}"${sel ? " departing " + fmtDate(sel[0]) : ""}. Could you send me more information?` : `¡Hola Viajes Maya! Me interesa "${pick(p.name)}"${sel ? " con salida el " + fmtDate(sel[0]) : ""}. ¿Me envían más información?`;
 
   function render() {
     document.title = `${pick(p.name)} | Viajes Maya`;
     $("[data-crumb]").textContent = pick(p.name);
     const g = p.gallery || [p.img];
-    $("[data-gallery]").className = "gallery" + (g.length < 3 ? " one" : "");
-    $("[data-gallery]").innerHTML = g.slice(0, 3).map((n, i) => `<img src="assets/img/${n}.jpg" alt="" ${i ? 'loading="lazy"' : ""}>`).join("");
-    $("[data-chips]").innerHTML = `<span class="chip" aria-pressed="true">${t("type." + p.type, p.type === "grupal" ? "Salida grupal" : "Plan especial")}</span><span class="chip">${p.days} ${t("days", "días")} · ${p.nights} ${t("nights", "noches")}</span>${p.from ? `<span class="chip">${en() ? "From" : "Sale de"} ${p.from}</span>` : ""}`;
+    $("[data-gallery]").className = "gallery" + (g.length === 1 ? " one" : g.length === 2 ? " two" : "");
+    $("[data-gallery]").innerHTML = g.slice(0, 3).map((n, i) => `<img src="assets/img/${n}.jpg" alt="${i ? "" : p.alt}" ${i ? 'loading="lazy"' : ""}>`).join("");
+    const len = p.days ? `${p.days} ${t("days", "días")} · ${p.nights} ${t("nights", "noches")}` : (en() ? "3 to 8 hours" : "3 a 8 horas");
+    $("[data-chips]").innerHTML = `<span class="chip" aria-pressed="true">${t("type." + p.type, p.type === "grupal" ? "Salida grupal" : "Plan especial")}</span><span class="chip">${len}</span>`;
     $("[data-title]").textContent = pick(p.name);
-    $("[data-route]").textContent = p.cities.join(" → ");
-    const facts = [[en() ? "Countries" : "Países", p.countries.join(", ")], [en() ? "Departure" : "Salida", p.depart ? fmtDate(p.depart) + (p.sampleDate ? " *" : "") : (en() ? "Flexible" : "Flexible")]];
-    if (p.airline) facts.push([en() ? "Airline" : "Aerolínea", p.airline]);
-    if (p.facts) facts.push([en() ? "Meals" : "Comidas", p.facts.meals]);
+    $("[data-route]").textContent = p.cities.map(place).join(p.nomap ? " · " : " → ");
+    const facts = [[en() ? "Countries" : "Países", pick(p.countries).join(", ")],
+      [en() ? "Dates" : "Fechas", p.season ? (en() ? "Season " : "Temporada ") + p.season : sel ? (p.next.length > 1 ? `${p.next.length} ${en() ? "departures" : "salidas"}` : fmtDate(sel[0])) : p.departures ? (en() ? "New dates soon" : "Nuevas fechas por confirmar") : (en() ? "Flexible" : "Flexibles")]];
+    if (p.meals) facts.push([en() ? "Meals" : "Comidas", pick(p.meals)]);
+    if (p.guide) facts.push([en() ? "Guide" : "Guía", pick(p.guide)]);
     $("[data-facts]").innerHTML = facts.map(([k, v]) => `<div class="fact"><small>${k}</small><b>${v}</b></div>`).join("");
-    const map = window.routeMap ? routeMap({ names: p.cities, geo: MAYA.geo, mode: "route", width: 760, height: 330, pad: 50 }) : "";
+    const map = p.nomap ? "" : routeMap({ names: p.cities, geo: M.geo, label: place, mode: "route", ...(innerWidth < 620 ? { width: 360, height: 380, pad: 48 } : { width: 760, height: 330, pad: 50 }) });
     $("[data-map-wrap]").hidden = !map; $("[data-map]").innerHTML = map;
-    $("[data-hl]").innerHTML = p.highlights.map(h => `<li>${ICON.check}<span>${h}</span></li>`).join("");
-    $("[data-itin]").innerHTML = p.itinerary.map(([h, d], i) => {
-      let date = "";
-      if (p.depart) { const dd = new Date(p.depart + "T12:00"); dd.setDate(dd.getDate() + i); date = new Intl.DateTimeFormat(en() ? "en" : "es-CO", { day: "numeric", month: "short" }).format(dd); }
-      return `<li class="rv" style="--i:${i % 5}"><span class="dot">${en() ? "DAY" : "DÍA"}<br>${i + 1}</span><details ${i === 0 ? "open" : ""}><summary><span>${h}${date ? ` <small class="mono" style="color:var(--muted);font-weight:500">· ${date}</small>` : ""}</span></summary><p>${d}</p></details></li>`;
-    }).join("");
-    $("[data-inc]").innerHTML = `<div><h3>${en() ? "Included" : "Incluye"}</h3><ul>${p.includes.map(i => `<li>${i}</li>`).join("")}</ul></div><div class="no"><h3>${en() ? "Not included" : "No incluye"}</h3><ul>${p.excludes.map(i => `<li>${i}</li>`).join("")}</ul></div>`;
-    $("[data-docs]").innerHTML = (p.docs || []).map(d => `<li>${ICON.check}<span>${d}</span></li>`).join("");
+    $("[data-hl]").innerHTML = pick(p.highlights).map(li).join("");
+    $("[data-it-h]").textContent = p.excursions ? (en() ? "Shore excursions" : "Excursiones por puerto") : (en() ? "Day-by-day itinerary" : "Itinerario día a día");
+    itinerary();
+    $("[data-inc]").innerHTML = `<div><h3>${en() ? "Included" : "Incluye"}</h3><ul>${pick(p.includes).map(i => `<li>${i}</li>`).join("")}</ul></div><div class="no"><h3>${en() ? "Not included" : "No incluye"}</h3><ul>${pick(p.excludes).map(i => `<li>${i}</li>`).join("")}</ul></div>`;
+    $("[data-hot-wrap]").hidden = !p.hotels; $("[data-hot]").innerHTML = (p.hotels || []).map(place).map(li).join("");
+    const dep = Math.round(M.payment.deposit * 100);
+    $("[data-cond]").innerHTML = [
+      ...(p.options ? pick({ es: p.options.map(o => o.es), en: p.options.map(o => o.en) }) : []),
+      en() ? `Book with a ${dep}% deposit.` : `Reservas con un anticipo del ${dep} %.`,
+      (en() ? "Balance: " : "Saldo: ") + (pick(p.balance) || (en() ? "your advisor confirms the date in your quote" : "tu asesor te confirma la fecha límite en la cotización")) + ".",
+      (en() ? "Cancellation: " : "Cancelación: ") + (pick(p.cancel) || (en() ? "according to the program's and airline's policy, which we send you before you pay" : "según las políticas del programa y de la aerolínea, que te enviamos antes de pagar")) + ".",
+      ...(pick(p.notes) || [])
+    ].map(li).join("");
+    $("[data-docs]").innerHTML = (pick(p.docs) || []).map(li).join("");
 
-    // booking card
-    $("[data-price]").innerHTML = `<span data-usd="${p.price}">${money(p.price)}</span>`;
-    $("[data-pricesub]").innerHTML = `${t("pp", "por persona")}${en() ? ", double room" : " en acomodación doble"}${p.sample ? ` <span class="sample">${t("sample", "ejemplo")}</span>` : ""}`;
-    $("[data-seats]").innerHTML = p.seats ? `<div style="display:flex;justify-content:space-between;font-weight:700;font-size:.9rem;margin-bottom:8px"><span>${p.seats <= 5 ? (en() ? "Last seats!" : "¡Últimos cupos!") : (en() ? "Seats available" : "Cupos disponibles")}</span><span class="mono">${p.seats} ${en() ? "left" : "libres"}${p.sampleSeats ? " *" : ""}</span></div><div class="seats-meter"><i data-meter></i></div>` : "";
-    requestAnimationFrame(() => { const m = $("[data-meter]"); if (m) m.style.width = Math.max(8, 100 - p.seats * 3) + "%"; });
-    $("[data-dates]").innerHTML = p.depart ? `<option>${fmtDate(p.depart)}</option>` : `<option>${en() ? "Flexible dates" : "Fechas flexibles"}</option>`;
-    $("[data-plan-wa]").innerHTML = `${ICON.wa}${en() ? "Ask on WhatsApp" : "Preguntar por WhatsApp"}`;
-    $("[data-plan-wa]").href = wa(en() ? `Hi Viajes Maya! I'm interested in "${pick(p.name)}"${p.depart ? " departing " + fmtDate(p.depart) : ""}. Could you send me more information?` : `¡Hola Viajes Maya! Me interesa "${pick(p.name)}"${p.depart ? " con salida el " + fmtDate(p.depart) : ""}. ¿Me envían más información?`);
+    // tarjeta de cotización
+    $("[data-from]").textContent = p.price ? t("from", "Desde") : (en() ? "Price" : "Precio");
+    $("[data-price]").innerHTML = p.price ? `<span data-usd="${p.price}">${money(p.price)}</span>` : t("quote", "A cotizar");
+    $("[data-pricesub]").textContent = p.price ? `${t("pp", "por persona")} ${pick(p.priceNote) || ""}` : (en() ? "We send you the price for your date and group" : "Te enviamos el valor según tu fecha y tu grupo");
+    $("[data-prices]").innerHTML = p.prices?.length > 1 ? p.prices.map(x => `<li><span>${pick(x.label)}</span><b data-usd="${x.usd}">${money(x.usd)}</b></li>`).join("") : "";
+    $("[data-dates]").innerHTML = p.next?.length ? p.next.map((x, i) => `<option value="${i}" ${x === sel ? "selected" : ""}>${range(x)}</option>`).join("") : `<option>${en() ? "Flexible dates" : "Fechas flexibles"}</option>`;
+    $("[data-room]").hidden = !!p.excursions;
+    $("[data-plan-wa]").innerHTML = `${ICON.wa}${en() ? "Ask on WhatsApp" : "Preguntar por WhatsApp"}`; $("[data-plan-wa]").href = wa(askText());
+    $("[data-pay-open]").innerHTML = `${ICON.card}${en() ? "How to pay" : "Cómo pagar"}`;
     $("[data-pdf]").innerHTML = `${ICON.download}${en() ? "Download program (PDF)" : "Descargar programa (PDF)"}`;
     $("[data-pdf]").href = `brochure.html?id=${p.id}`;
-    $("[data-secure]").innerHTML = `${ICON.shield}RNT 10788 · Wompi · PSE`;
+    $("[data-secure]").innerHTML = `${ICON.shield}Viajes Maya SAS · RNT ${M.rnt}`;
     observe(); Maya.applyCur();
   }
+  $("[data-dates]").onchange = (e) => { if (!p.next?.length) return; sel = p.next[+e.target.value]; itinerary(); $("[data-plan-wa]").href = wa(askText()); };
+  $("[data-pay-open]").onclick = () => {
+    const dep = Math.round(M.payment.deposit * 100);
+    Maya.pay({ title: pick(p.name), detail: en() ? `You book with ${dep}% of the total.` : `Reservas con el ${dep} % del valor total.`,
+      message: en() ? `Hi Viajes Maya! I'd like to book "${pick(p.name)}"${sel ? ", departing " + fmtDate(sel[0]) : ""}. Could you confirm availability and send me the payment details?` : `¡Hola Viajes Maya! Quiero reservar "${pick(p.name)}"${sel ? ", salida " + fmtDate(sel[0]) : ""}. ¿Me confirman disponibilidad y me envían los datos de pago?` });
+  };
 
-  // quote form: 2 steps, inline validation on blur
+  // formulario en dos pasos
   const form = $("[data-quote-form]");
   const go = (n) => { $$(".step", form).forEach(s => s.classList.toggle("on", s.dataset.step == n)); $$(".steps-bar i", form).forEach((b, i) => b.classList.toggle("on", i < n)); };
   $("[data-next]").onclick = () => { go(2); $("#q-name").focus(); };
   $("[data-prev]").onclick = () => go(1);
-  const check = (inp) => { const ok = inp.checkValidity() && inp.value.trim() !== ""; inp.closest(".field")?.classList.toggle("invalid", !ok); return ok; };
-  ["#q-name", "#q-mail", "#q-tel"].forEach(s => $(s).addEventListener("blur", e => check(e.target)));
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const bad = ["#q-name", "#q-mail", "#q-tel"].map(s => $(s)).filter(i => !check(i));
-    if (bad.length) { bad[0].focus(); return; }
-    if (!$("#q-ok").checked) { $("#q-ok").focus(); return; }
-    $$(".step, .steps-bar", form).forEach(s => s.style.display = "none");
-    $("[data-success]").classList.add("on");
-    $("[data-success-wa]").href = wa(`${en() ? "Hi! I just requested a quote for" : "¡Hola! Acabo de pedir cotización para"} "${pick(p.name)}": ${$("#q-ad").value} ${en() ? "adults" : "adultos"}, ${$("#q-ch").value} ${en() ? "children" : "niños"}, ${$("#q-room").value}. ${$("#q-name").value}`);
-    $("[data-success-wa]").innerHTML = `${ICON.wa}${en() ? "Continue on WhatsApp" : "Seguir por WhatsApp"}`;
+    if (!Maya.valid(form)) return;
+    form.style.display = "none"; $("[data-plan-wa]").style.display = "none";
+    const v = (s) => $(s).value, opt = (s) => $(s).selectedOptions[0].textContent;
+    Maya.deliver($("[data-success]"), { subject: `${en() ? "Quote request" : "Solicitud de cotización"}: ${pick(p.name)}`, rows: en()
+      ? [["Date", opt("#q-date")], ["Adults", v("#q-ad")], ["Children", v("#q-ch")], ["Room", p.excursions ? "" : opt("#q-room")], ["Name", v("#q-name")], ["Email", v("#q-mail")], ["WhatsApp", v("#q-tel")]]
+      : [["Fecha", opt("#q-date")], ["Adultos", v("#q-ad")], ["Niños", v("#q-ch")], ["Habitación", p.excursions ? "" : opt("#q-room")], ["Nombre", v("#q-name")], ["Correo", v("#q-mail")], ["WhatsApp", v("#q-tel")]] });
   });
 
   $("[data-expand]").onclick = () => { const all = $$("[data-itin] details"); const open = all.some(d => !d.open); all.forEach(d => d.open = open); };

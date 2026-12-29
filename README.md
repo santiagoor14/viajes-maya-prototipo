@@ -1,31 +1,37 @@
-# Viajes Maya — Prototipo web v2
+# Viajes Maya · sitio web
 
-Prototipo navegable del rediseño de [viajesmaya.com.co](https://viajesmaya.com.co): agencia de viajes y tour operador receptivo en Colombia (RNT 10788).
+Sitio estático en HTML, CSS y JavaScript. No necesita instalación, compilación ni base de datos: se copia la carpeta completa a cualquier hosting (GitHub Pages, Netlify, Vercel, cPanel) y funciona. Todas las rutas son relativas.
+
+Para verlo en un computador: `python3 -m http.server` en esta carpeta y abrir `http://localhost:8000`.
 
 ## Páginas
 
-| Página | Archivo |
+| Archivo | Contenido |
 |---|---|
-| Inicio | `index.html` |
-| Descubre Colombia (receptivo) | `colombia.html` |
-| Tour con calculadora por persona | `tour.html?id=city-tour` |
-| Catálogo de viajes | `planes.html` |
-| Plan mayorista con cotizador | `plan.html?id=corea-japon` |
-| Para agencias (B2B) | `agencias.html` |
-| Folleto PDF automático | `brochure.html?id=corea-japon` · `brochure.html?catalogo=colombia` |
+| `index.html` | Inicio |
+| `planes.html` · `plan.html?id=…` | Catálogo y ficha de cada programa |
+| `colombia.html` · `tour.html?id=…` | Colombia y ficha de cada tour |
+| `transporte.html` | Flota, tarifas 2027 y solicitud |
+| `hoteles.html` | Hoteles, fincas y experiencias |
+| `nosotros.html` | Quiénes somos |
+| `agencias.html` | Página para agencias |
+| `recomendaciones.html` | Antes de viajar |
+| `terminos.html` · `privacidad.html` · `creditos.html` | Textos legales y créditos de fotos |
+| `brochure.html?id=…` | Folleto PDF de un programa; `?catalogo=colombia` para el catálogo de tours |
 
-Idioma ES / EN y moneda USD / COP / EUR desde el encabezado.
+## Dónde se cambia cada cosa
 
-## Ver en local
+- `assets/js/data.js`: contacto, tours, programas, fechas, precios en dólares y tasas de cambio.
+- `assets/js/tarifas.js`: transporte, hoteles y experiencias, en pesos.
+- Cada dato se edita una sola vez y se actualiza en tarjetas, fichas y folletos PDF.
+- Las salidas que ya pasaron se ocultan solas. `price: null` muestra «A cotizar».
+- Los textos en español están en el HTML; los textos en inglés, en `PAGE_EN` al final de cada página.
+- Al cambiar un archivo de `assets`, subir el número `?v=21` en los HTML para que los navegadores carguen la versión nueva.
 
-Abrir `index.html` en Chrome, o servir la carpeta:
+## Configuración pendiente (en `data.js`)
 
-```bash
-python3 -m http.server 5191
-```
-
-## Notas
-
-- Prototipo estático (HTML, CSS y JS sin dependencias). La versión de producción se implementa en WordPress.
-- Precios, fechas y cupos marcados **EJEMPLO** son provisionales hasta que el cliente los confirme.
-- Fotos: Unsplash License (ver `assets/img/CREDITOS.md`). Generador de QR: qrcode-generator (MIT).
+- `payment.wompiLink`: link de pago de Wompi. Vacío, el código QR abre WhatsApp para pedir los datos de pago. Al llenarlo, el QR y el botón abren Wompi.
+- `formEndpoint`: URL de un servicio de formularios que reciba JSON por POST. Vacío, cada formulario deja el mensaje escrito y el visitante lo envía por WhatsApp o por su correo a gerencia@viajesmaya.com.co.
+- `social.googleReviews`: enlace para dejar reseñas en Google. Vacío, el bloque no aparece.
+- `rates`: tasas de referencia para pesos y euros. Actualizarlas periódicamente.
+- `terminos.html` y `privacidad.html` llevan la nota «Versión preliminar». Quitarla cuando se validen los textos.

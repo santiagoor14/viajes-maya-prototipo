@@ -54,7 +54,6 @@ h2 { font-size: 21pt; margin-bottom: 6mm; }
 .sec { margin-bottom: 12mm; }
 .keep { break-inside: avoid; }
 .newpage { break-before: page; }
-.sample { font: 700 6.5pt var(--fl); letter-spacing: .06em; text-transform: uppercase; border: .3mm solid currentColor; padding: .3mm 1.4mm; border-radius: 1mm; opacity: .7; vertical-align: middle; white-space: nowrap; }
 .num { font-family: var(--fl); font-variant-numeric: tabular-nums; }
 .checks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm 8mm; }
 .checks li { display: grid; grid-template-columns: 4.6mm 1fr; gap: 2mm; line-height: 1.45; }
@@ -170,8 +169,8 @@ h2 { font-size: 21pt; margin-bottom: 6mm; }
 <div class="toolbar"><span data-note>Folleto generado automáticamente desde la ficha del plan.</span><button onclick="print()">Descargar PDF / Imprimir</button><a class="alt" href="javascript:history.back()">Volver</a></div>
 <div id="doc"></div>
 
-<script src="assets/js/data.js?v=9"></script>
-<script src="assets/js/routemap.js?v=9"></script>
+<script src="assets/js/data.js?v=21"></script>
+<script src="assets/js/routemap.js?v=21"></script>
 <script src="assets/js/vendor/qrcode.js"></script>
 <script>
 (() => {
@@ -180,12 +179,13 @@ h2 { font-size: 21pt; margin-bottom: 6mm; }
   if (q.get("lang")) lang = q.get("lang"); if (q.get("cur")) cur = q.get("cur");
   const en = lang === "en", pick = (o) => (o && typeof o === "object") ? (o[lang] || o.es) : o;
   const nf = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 0 });
-  const money = (usd) => { let v = usd * M.rates[cur]; if (cur === "COP") v = Math.round(v / 1000) * 1000; return `${cur} ${nf.format(Math.round(v))}`; };
+  const money = (usd) => { if (usd == null) return en ? "On request" : "A cotizar"; let v = usd * M.rates[cur]; if (cur === "COP") v = Math.round(v / 1000) * 1000; return `${cur} ${nf.format(Math.round(v))}`; };
   const waUrl = (t) => `https://wa.me/${M.whatsapp}?text=${encodeURIComponent(t)}`;
   const qr = (text) => { const c = qrcode(0, "M"); c.addData(text); c.make(); return c.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); };
   const img = (n) => `assets/img/${n}.jpg`;
   const fmt = (iso, o = { day: "numeric", month: "long", year: "numeric" }) => new Intl.DateTimeFormat(en ? "en" : "es-CO", o).format(new Date(iso + "T12:00"));
-  const SAMPLE = `<span class="sample">${en ? "sample" : "ejemplo"}</span>`;
+  const place = (s) => en ? Object.entries(M.placesEn).reduce((a, [k, v]) => a.replaceAll(k, v), s) : s;
+  const DEP = Math.round(M.payment.deposit * 100);
   const label = (t) => `<div class="label">${t}</div>`;
 
   // Brand orbit for the cover: open, tilted ellipse across the photo (never over the title)
@@ -198,26 +198,25 @@ h2 { font-size: 21pt; margin-bottom: 6mm; }
       <circle cx="${e[0].toFixed(2)}" cy="${e[1].toFixed(2)}" r="2" fill="#fff" stroke="#1E9A27" stroke-width="1"/></svg>`;
   };
 
-  const legal = `<div class="legal"><b>${en ? "Liability clause." : "Cláusula de responsabilidad."}</b> Viajes Maya SAS, RNT ${M.rnt}, ${en ? "is responsible for the services described in this program under Colombian Law 300 of 1996, Decree 1075 of 2015 and related rules. Air carriers are liable for air transport under their own conditions. We comply with Law 679 of 2001 and Resolution 3860 of 2015 against the sexual exploitation of minors, and with Law 1581 of 2012 on personal data. Prices subject to availability and exchange rate at the time of booking." : "es responsable de los servicios descritos en este programa conforme a la Ley 300 de 1996, el Decreto 1075 de 2015 y las normas que los modifiquen. Las aerolíneas responden por el transporte aéreo según sus propias condiciones. Cumplimos la Ley 679 de 2001 y la Resolución 3860 de 2015 contra la explotación sexual de niños, niñas y adolescentes, y la Ley 1581 de 2012 de protección de datos personales. Precios sujetos a disponibilidad y a la tasa de cambio del día de la reserva."} <i>(${en ? "Legal text to be validated by Viajes Maya." : "Texto legal pendiente de validación por Viajes Maya."})</i></div>`;
+  const legal = `<div class="legal"><b>${en ? "Liability clause." : "Cláusula de responsabilidad."}</b> Viajes Maya SAS, RNT ${M.rnt}, ${en ? "is responsible for the services described in this program under Colombian Law 300 of 1996, Law 1558 of 2012, Decree 2438 of 2010, Law 1480 of 2011 and related rules. Air carriers are liable for air transport under their own conditions. We comply with Law 679 of 2001 and Resolution 3860 of 2015 against the sexual exploitation of minors, and with Law 1581 of 2012 on personal data. Prices subject to availability. Rates in US dollars; the value in Colombian pesos depends on the official exchange rate (TRM) on the date of confirmation or payment." : "es responsable de los servicios descritos en este programa conforme a la Ley 300 de 1996, la Ley 1558 de 2012, el Decreto 2438 de 2010, la Ley 1480 de 2011 y las normas que las modifiquen. Las aerolíneas responden por el transporte aéreo según sus propias condiciones. Cumplimos la Ley 679 de 2001 y la Resolución 3860 de 2015 contra la explotación sexual de niños, niñas y adolescentes, y la Ley 1581 de 2012 de protección de datos personales. Precios sujetos a disponibilidad. Tarifas en dólares; el valor en pesos colombianos depende de la TRM vigente en la fecha de confirmación o de pago."}</div>`;
 
-  const terms = (kind) => {
-    const T = kind === "tour"
-      ? (en ? [["Deposit", "30% to book your date", "We hold the date and the vehicle."], ["Balance", "Up to 24 hours before the tour", "In USD or COP."], ["Payment methods", "Card, PSE, Wompi or transfer", "Secure online payment."], ["Cancellation", "Free up to 48 hours before", "After that, the deposit is not refunded."]]
-            : [["Anticipo", "30 % para reservar la fecha", "Separamos la fecha y el vehículo."], ["Saldo", "Hasta 24 horas antes del tour", "En dólares o en pesos."], ["Formas de pago", "Tarjeta, PSE, Wompi o transferencia", "Pago en línea seguro."], ["Cancelación", "Sin costo hasta 48 horas antes", "Después, el anticipo no es reembolsable."]])
-      : (en ? [["Deposit", "30% to secure your seat", "Seats are confirmed in order of payment."], ["Balance", "Up to 45 days before departure", "We remind you in advance."], ["Payment methods", "Card, PSE, Wompi or transfer", "In COP or USD."], ["Cancellation", "Per operator and airline policy", "We tell you the penalties before you pay."]]
-            : [["Anticipo", "30 % para separar tu cupo", "Los cupos se confirman por orden de pago."], ["Saldo", "Hasta 45 días antes de la salida", "Te lo recordamos con tiempo."], ["Formas de pago", "Tarjeta, PSE, Wompi o transferencia", "En pesos o en dólares."], ["Cancelación", "Según políticas del operador y la aerolínea", "Te informamos las penalidades antes de pagar."]]);
-    return `<div class="terms">${T.map(([k, b, s]) => `<div class="term"><small>${k}</small><b>${b}</b><span>${s}</span></div>`).join("")}</div>
-      <p class="note">${en ? "Reference conditions, to be confirmed by Viajes Maya." : "Condiciones de referencia, pendientes de confirmar con Viajes Maya."}</p>`;
+  const terms = (kind, p = {}) => {
+    const T = [
+      en ? ["Deposit", `${DEP}% to book`, "Once we confirm availability."] : ["Anticipo", `${DEP} % para reservar`, "Después de confirmar la disponibilidad."],
+      en ? ["Balance", pick(p.balance) || "Date set in your quote", "Your advisor reminds you in advance."] : ["Saldo", pick(p.balance) || "Fecha indicada en tu cotización", "Tu asesor te lo recuerda con tiempo."],
+      en ? ["Payment methods", "Bank transfer or payment link", "In COP or USD."] : ["Formas de pago", "Transferencia o link de pago", "En pesos o en dólares."],
+      en ? ["Cancellation", kind === "plan" && pick(p.cancel) || "According to each service's policy", "We send it to you before you pay."] : ["Cancelación", kind === "plan" && pick(p.cancel) || "Según las políticas de cada servicio", "Te las enviamos antes de pagar."]];
+    return `<div class="terms">${T.map(([k, b, s]) => `<div class="term"><small>${k}</small><b>${b}</b><span>${s}</span></div>`).join("")}</div>`;
   };
 
-  const back = (title, waText) => `
+  const back = (title, waText, payText) => `
     <section class="sheet back">
       ${label(en ? "Book with your advisor" : "Reserva con tu asesor")}
       <h2>${en ? "Ready to <i>go</i>?" : "¿Listo para <i>viajar</i>?"}</h2>
       <p class="intro">${en ? `Scan the code to talk to us on WhatsApp about <b>${title}</b>. The message is already written; we reply the same day.` : `Escanea el código para hablar con nosotros por WhatsApp sobre <b>${title}</b>. El mensaje ya está escrito; te respondemos el mismo día.`}</p>
       <div class="qrs">
         <div class="qr">${qr(waUrl(waText))}<div><b>WhatsApp</b><span class="num">+57 310 201 8820</span><span>${en ? "Message ready with this trip" : "Mensaje listo con este viaje"}</span></div></div>
-        <div class="qr"><img src="https://viajesmaya.com.co/wp-content/uploads/2026/04/qr-wompi.jpeg" alt="QR Wompi"><div><b>${en ? "Pay online" : "Paga en línea"}</b><span class="num">Wompi · PSE</span><span>${en ? "Secure your seat with a deposit" : "Separa tu cupo con un anticipo"}</span></div></div>
+        <div class="qr">${qr(M.payment.wompiLink || waUrl(payText))}<div><b>${en ? "Book and pay" : "Reserva y paga"}</b><span class="num">${en ? `${DEP}% deposit` : `Anticipo del ${DEP} %`}</span><span>${en ? "We confirm availability and send you the bank details or the payment link" : "Confirmamos disponibilidad y te enviamos los datos de la cuenta o el link de pago"}</span></div></div>
       </div>
       <div class="socials"><span>instagram.com/viajesmaya</span><span>facebook.com/ViajesMayaSAS</span><span>viajesmaya.com.co</span></div>
       <div class="agent"><div class="av">SC</div><div><b>Santiago Castellanos</b><small>${en ? "Travel advisor" : "Asesor de viajes"} · ${M.email}</small><small>Viajes Maya SAS · RNT ${M.rnt}</small></div>
@@ -230,86 +229,93 @@ h2 { font-size: 21pt; margin-bottom: 6mm; }
     document.title = `${pick(p.name)} · Viajes Maya`;
     const parts = pick(p.name).split(",");
     const title = parts.length > 1 ? `${parts[0]},<br><i>${parts.slice(1).join(",").trim()}</i>` : pick(p.name);
-    const year = p.depart ? new Date(p.depart + "T12:00").getFullYear() : "";
+    const year = p.season || (p.depart ? new Date(p.depart + "T12:00").getFullYear() : "");
+    const len = p.days ? `${p.days} ${en ? "days" : "días"} · ${p.nights} ${en ? "nights" : "noches"}` : (en ? "3 to 8 hours" : "3 a 8 horas"), many = (p.next || []).length > 1, C = pick(p.countries);
     const cover = `
       <section class="sheet cover">
         <img src="${img(p.img)}" alt="">${coverOrbit()}
         <div class="cover-logo"><img src="assets/logo/viajes-maya-logo-completo.svg" alt="Viajes Maya"></div>
         <span class="cover-tag">${p.type === "grupal" ? (en ? "Group departure" : "Salida grupal") : (en ? "Special plan" : "Plan especial")} ${year}</span>
         <div class="cover-body">
-          <span class="kick">${p.countries.join("  ·  ")}</span>
+          <span class="kick">${C.join("  ·  ")}</span>
           <h1>${title}</h1>
           <div class="cover-row">
-            <div class="pill"><b>${p.days} ${en ? "days" : "días"} · ${p.nights} ${en ? "nights" : "noches"}</b>${en ? "Duration" : "Duración"}</div>
-            ${p.depart ? `<div class="pill"><b>${fmt(p.depart, { day: "numeric", month: "short" })}${p.ret ? " – " + fmt(p.ret, { day: "numeric", month: "short", year: "numeric" }) : ""}</b>${en ? "Departure" : "Salida"}${p.from ? (en ? " from " : " desde ") + p.from : ""}</div>` : ""}
-            ${p.airline ? `<div class="pill"><b>${p.airline}</b>${en ? "Airline" : "Aerolínea"}</div>` : ""}
-            <div class="pill pill--price"><b>${money(p.price)}</b>${en ? "From, per person" : "Desde, por persona"} ${p.sample ? SAMPLE : ""}</div>
+            <div class="pill"><b>${len}</b>${en ? "Duration" : "Duración"}</div>
+            ${p.depart ? `<div class="pill"><b>${fmt(p.depart, { day: "numeric", month: "short" })}${p.ret ? " – " + fmt(p.ret, { day: "numeric", month: "short", year: "numeric" }) : ""}</b>${many ? (en ? `First of ${p.next.length} departures` : `Primera de ${p.next.length} salidas`) : (en ? "Departure" : "Salida")}</div>` : ""}
+            <div class="pill pill--price"><b>${money(p.price)}</b>${p.price ? (en ? "From, per person" : "Desde, por persona") : (en ? "For your date and group" : "Según fecha y grupo")}</div>
           </div>
         </div>
         <div class="flag"></div>
       </section>`;
 
-    const facts = [[en ? "Countries" : "Países", p.countries.join(", ")], [en ? "Length" : "Duración", `${p.days} ${en ? "days" : "días"} · ${p.nights} ${en ? "nights" : "noches"}`]];
-    if (p.depart) facts.push([en ? "Departure" : "Salida", fmt(p.depart) + (p.from ? (en ? ", from " : ", desde ") + p.from : "")]);
-    if (p.airline) facts.push([en ? "Airline" : "Aerolínea", p.airline]);
-    if (p.facts) { const L = { meals: en ? "Meals" : "Comidas", guide: en ? "Guide" : "Guía", insurance: en ? "Insurance" : "Seguro", trains: en ? "Trains" : "Trenes" }; Object.entries(p.facts).forEach(([k, v]) => facts.push([L[k], v])); }
-    const map = routeMap({ names: p.cities, geo: M.geo, mode: "route", width: 700, height: 285, pad: 46 });
+    const facts = [[en ? "Countries" : "Países", C.join(", ")], [en ? "Length" : "Duración", len]];
+    facts.push([en ? "Dates" : "Fechas", p.season ? (en ? "Season " : "Temporada ") + p.season : p.depart ? (many ? `${p.next.length} ${en ? "departures" : "salidas"}` : fmt(p.depart)) : (en ? "Flexible" : "Flexibles")]);
+    if (p.meals) facts.push([en ? "Meals" : "Comidas", pick(p.meals)]);
+    if (p.guide) facts.push([en ? "Guide" : "Guía", pick(p.guide)]);
+    if (p.options) p.options.forEach((o, i) => facts.push([(en ? "Option " : "Opción ") + (i + 1), o[lang]]));
+    const dm = (d) => fmt(d, { day: "numeric", month: "short" });
+    const dates = many ? `<div class="sec keep">${label(en ? "Departures" : "Salidas")}<ul class="checks">${p.next.map(([a, b]) => `<li>${b ? `${dm(a)} – ${dm(b)} ${b.slice(0, 4)}` : `${dm(a)} ${a.slice(0, 4)} ${en ? "(return to be confirmed)" : "(regreso por confirmar)"}`}</li>`).join("")}</ul></div>` : "";
+    const map = p.nomap ? "" : routeMap({ names: p.cities, geo: M.geo, label: place, mode: "route", width: 700, height: 285, pad: 46 });
     const g = (p.gallery || [p.img]).concat([p.img]).slice(0, 3);
 
     const flow = `
       <section class="flow">
         <div class="sec">
           ${label(en ? "At a glance" : "El viaje en un vistazo")}
-          <h2>${en ? "Your route" : "Tu ruta"}</h2>
+          <h2>${p.nomap ? (en ? "Your ports" : "Tus puertos") : (en ? "Your route" : "Tu ruta")}</h2>
           <div class="glance keep">
             <div class="facts">${facts.map(([k, v]) => `<div><small>${k}</small><b>${v}</b></div>`).join("")}</div>
-            <div class="map">${map ? map + `<p class="map-cap">${p.cities.join("  →  ")}</p>` : `<p class="map-cap">${p.cities.join("  →  ")}</p>`}</div>
+            <div class="map">${map ? map + `<p class="map-cap">${p.cities.map(place).join("  →  ")}</p>` : `<p class="map-cap">${p.cities.map(place).join("  ·  ")}</p>`}</div>
           </div>
         </div>
         <div class="sec keep">
           ${label(en ? "Highlights" : "Lo imperdible")}
-          <ul class="checks">${p.highlights.map(h => `<li>${h}</li>`).join("")}</ul>
+          <ul class="checks">${pick(p.highlights).map(h => `<li>${h}</li>`).join("")}</ul>
         </div>
+        ${dates}
         ${new Set(g).size > 1 ? `<div class="photos keep">${g.map(n => `<img src="${img(n)}" alt="">`).join("")}</div>` : ""}
 
         <div class="sec newpage">
-          ${label(en ? "Day by day" : "Día a día")}
-          <h2>${en ? "Itinerary" : "Itinerario"}</h2>
-          <div class="days">${p.itinerary.map(([h, d], i) => {
-            let dt = ""; if (p.depart) { const x = new Date(p.depart + "T12:00"); x.setDate(x.getDate() + i); dt = fmt(x.toISOString().slice(0, 10), { weekday: "short", day: "numeric", month: "short" }); }
-            return `<div class="day"><span class="n">${en ? "DAY" : "DÍA"}<b>${i + 1}</b></span><div><h3>${h}${dt ? `<span class="date">${dt}</span>` : ""}</h3><p>${d}</p></div></div>`; }).join("")}</div>
+          ${p.excursions ? label(en ? "Port by port" : "Puerto a puerto") : label(en ? "Day by day" : "Día a día")}
+          <h2>${p.excursions ? (en ? "Excursions" : "Excursiones") : (en ? "Itinerary" : "Itinerario")}</h2>
+          <div class="days">${p.itinerary.map(([h, d, hours], i) => {
+            let dt = ""; if (p.depart && !many) { const x = new Date(p.depart + "T12:00"); x.setDate(x.getDate() + i); dt = fmt(x.toISOString().slice(0, 10), { weekday: "short", day: "numeric", month: "short" }); }
+            return `<div class="day"><span class="n">${hours ? hours : `${en ? "DAY" : "DÍA"}<b>${i + 1}</b>`}</span><div><h3>${place(h)}${dt ? `<span class="date">${dt}</span>` : ""}</h3><p>${pick(d)}</p></div></div>`; }).join("")}</div>
         </div>
 
         <div class="sec keep">
           ${label(en ? "What's included" : "Qué incluye")}
           <h2>${en ? "Included and not included" : "Incluye y no incluye"}</h2>
-          <div class="inc"><div><h3>${en ? "Included" : "Incluye"}</h3><ul class="checks one">${p.includes.map(i => `<li>${i}</li>`).join("")}</ul></div>
-            <div><h3>${en ? "Not included" : "No incluye"}</h3><ul class="checks one no">${p.excludes.map(i => `<li>${i}</li>`).join("")}</ul></div></div>
+          <div class="inc"><div><h3>${en ? "Included" : "Incluye"}</h3><ul class="checks one">${pick(p.includes).map(i => `<li>${i}</li>`).join("")}</ul></div>
+            <div><h3>${en ? "Not included" : "No incluye"}</h3><ul class="checks one no">${pick(p.excludes).map(i => `<li>${i}</li>`).join("")}</ul></div></div>
         </div>
 
         <div class="sec keep">
           ${label(en ? "Price and payment" : "Precio y forma de pago")}
           <h2>${en ? "How to book" : "Cómo reservar"}</h2>
           <div class="price-wrap">
-            <div class="price-card"><small>${en ? "From, per person in double room" : "Desde, por persona en acomodación doble"}</small>
-              <div class="big">${money(p.price)}</div>${p.sample ? `<span style="color:#C9C7E6">${SAMPLE}</span>` : ""}
-              <p>${en ? "Single and triple rooms on request. Price in" : "Habitación sencilla y triple a solicitud. Precio en"} ${cur}${cur !== "USD" ? (en ? ", reference exchange rate." : ", tasa de cambio de referencia.") : "."}</p></div>
-            ${terms("plan")}
+            <div class="price-card"><small>${p.price ? (en ? "From, per person" : "Desde, por persona") : (en ? "Price" : "Precio")}</small>
+              <div class="big">${money(p.price)}</div>${(p.prices || []).length > 1 ? `<div style="display:grid;gap:1.5mm;font-size:9pt">${p.prices.map(x => `<div style="display:flex;justify-content:space-between"><span>${pick(x.label)}</span><b class="num">${money(x.usd)}</b></div>`).join("")}</div>` : ""}
+              <p>${p.price ? `${en ? "Per person, " : "Por persona, "}${pick(p.priceNote)}.${cur !== "USD" ? (en ? " Reference exchange rate; the base price is in USD." : " Tasa de referencia; el precio base está en USD.") : ""}` : (en ? "We send you the price for your date and group size." : "Te enviamos el valor según tu fecha y tu grupo.")}</p></div>
+            ${terms("plan", p)}
           </div>
         </div>
 
-        ${(p.docs || []).length ? `<div class="sec keep">${label(en ? "Travel documents" : "Documentos de viaje")}<ul class="checks">${p.docs.map(d => `<li>${d}</li>`).join("")}</ul></div>` : ""}
+        ${(p.hotels || []).length ? `<div class="sec keep">${label(en ? "Planned hotels or similar" : "Hoteles previstos o similares")}<ul class="checks">${p.hotels.map(h => `<li>${place(h)}</li>`).join("")}</ul></div>` : ""}
+        ${pick(p.notes) ? `<div class="sec keep">${label(en ? "Good to know" : "Ten en cuenta")}<ul class="checks one">${pick(p.notes).map(h => `<li>${h}</li>`).join("")}</ul></div>` : ""}
+        ${p.docs ? `<div class="sec keep">${label(en ? "Travel documents" : "Documentos de viaje")}<ul class="checks">${pick(p.docs).map(d => `<li>${d}</li>`).join("")}</ul></div>` : ""}
         ${legal}
       </section>`;
     const wa = en ? `Hi Viajes Maya! I saw the program "${pick(p.name)}" and I'd like to book.` : `¡Hola Viajes Maya! Vi el programa "${pick(p.name)}" y quiero reservar.`;
-    return cover + flow + back(pick(p.name), wa);
+    const payT = en ? `Hi Viajes Maya! I'd like to book "${pick(p.name)}". Could you confirm availability and send me the payment details?` : `¡Hola Viajes Maya! Quiero reservar "${pick(p.name)}". ¿Me confirman disponibilidad y me envían los datos de pago?`;
+    return cover + flow + back(pick(p.name), wa, payT);
   }
 
   /* ================= CATÁLOGO COLOMBIA ================= */
   function catalogDoc() {
     document.title = (en ? "Bogotá & surroundings · Tours catalogue" : "Bogotá y alrededores · Catálogo de tours") + " · Viajes Maya";
     const cover = `
-      <section class="sheet cover"><img src="${img("monserrate")}" alt="">${coverOrbit()}
+      <section class="sheet cover"><img src="${img("bogota-cerros")}" alt="">${coverOrbit()}
         <div class="cover-logo"><img src="assets/logo/viajes-maya-logo-completo.svg" alt="Viajes Maya"></div>
         <span class="cover-tag">${en ? "Catalogue" : "Catálogo"} ${new Date().getFullYear() + 1}</span>
         <div class="cover-body"><span class="kick">${en ? "Inbound tour operator  ·  Colombia" : "Tour operador receptivo  ·  Colombia"}</span>
@@ -328,7 +334,7 @@ h2 { font-size: 21pt; margin-bottom: 6mm; }
             <ol class="steps">
               <li><span><b>${en ? "Choose the tour and group size." : "Elige el tour y cuántos viajan."}</b> ${en ? "Prices below are per person." : "Las tarifas de abajo son por persona."}</span></li>
               <li><span><b>${en ? "Confirm on WhatsApp." : "Confirma por WhatsApp."}</b> ${en ? "We reply with availability and pick-up time." : "Te respondemos con disponibilidad y hora de recogida."}</span></li>
-              <li><span><b>${en ? "Pay online." : "Paga en línea."}</b> ${en ? "Card, PSE or Wompi, in USD or COP." : "Tarjeta, PSE o Wompi, en dólares o pesos."}</span></li>
+              <li><span><b>${en ? "Book with 30%." : "Reserva con el 30 %."}</b> ${en ? "By bank transfer or payment link." : "Por transferencia o link de pago."}</span></li>
             </ol></div>
           <div>${map}<p class="map-cap">${en ? "All tours depart from your hotel in Bogotá." : "Todos los tours salen desde tu hotel en Bogotá."}</p></div>
         </div>
@@ -336,22 +342,22 @@ h2 { font-size: 21pt; margin-bottom: 6mm; }
       <div class="sec keep">${label(en ? "Payment" : "Forma de pago")}${terms("tour")}</div>`;
 
     const tours = M.tours.map(t => {
-      const hrs = t.hours >= 24 ? `${t.hours / 24} ${en ? "days" : "días"}` : `${t.hours} ${en ? "hours" : "horas"}`;
+      const hrs = t.noHours ? (en ? "Evening" : "Noche") : t.hours >= 24 ? `${t.hours / 24} ${en ? "days" : "días"}` : `${t.hours} ${en ? "hours" : "horas"}`;
       return `
       <div class="tour"><img src="${img(t.img)}" alt="${t.alt}">
         <div><h3>${t.name.es}</h3><div class="en">${t.name.en}</div>
           <p>${t.short.es}</p><p>${t.short.en}</p>
           <div class="meta"><span>${hrs}</span><span>${en ? "Hotel pick-up" : "Recogida en hotel"}</span>${t.modes.some(m => m.key === "bilingue") ? `<span>${en ? "Bilingual guide" : "Guía bilingüe"}</span>` : ""}</div>
           ${t.modes.length ? `<table class="rates"><thead><tr><th>${en ? "Per person" : "Por persona"}</th><th>1 pax</th><th>2 pax</th><th>3 pax</th><th>4 pax</th><th>5+ pax</th></tr></thead>
-            <tbody>${t.modes.map(m => `<tr><td>${pick(m.label)}</td>${m.prices.map(v => `<td>${money(v)}</td>`).join("")}<td class="ask">${en ? "Ask" : "Consultar"}</td></tr>`).join("")}</tbody></table>`
-            : `<p class="ondemand">${en ? "Tailor-made · price on request" : "A la medida · precio a solicitud"}</p>`}
+            <tbody>${t.modes.map(m => `<tr><td>${pick(m.label)}</td>${m.prices.map(v => `<td>${money(v)}</td>`).join("")}<td class="ask">${en ? "Special rate" : "Especial"}</td></tr>`).join("")}</tbody></table>`
+            : `<p class="ondemand">${en ? "Transfers from" : "Traslados desde"} COP ${nf.format(t.fromCop)}</p>`}
         </div></div>`; }).join("");
     const flow = `<section class="flow">${intro}
       <div>${label(en ? "Tours and rates" : "Tours y tarifas")}<h2>${en ? "Our tours" : "Nuestros tours"}</h2>
-        <p style="color:var(--muted);margin:-2mm 0 4mm">${en ? "Public prices per person in a private van. Travel agencies: ask for our confidential net-rate sheet." : "Precios públicos por persona en Van privada. Agencias: soliciten nuestro tarifario neto confidencial."}</p>
+        <p style="color:var(--muted);margin:-2mm 0 4mm">${en ? "Public prices per person in a private van. Groups of 5 or more get a special rate." : "Precios públicos por persona en Van privada. Desde 5 viajeros aplica tarifa especial."}</p>
         ${tours}</div>
       <div style="margin-top:8mm">${legal}</div></section>`;
-    return cover + flow + back(en ? "our Bogotá tours" : "nuestros tours en Bogotá", en ? "Hi Viajes Maya! I have your Bogotá tours catalogue and I'd like a quote." : "¡Hola Viajes Maya! Tengo su catálogo de tours en Bogotá y quiero cotizar.");
+    return cover + flow + back(en ? "our Bogotá tours" : "nuestros tours en Bogotá", en ? "Hi Viajes Maya! I have your Bogotá tours catalogue and I'd like a quote." : "¡Hola Viajes Maya! Tengo su catálogo de tours en Bogotá y quiero cotizar.", en ? "Hi Viajes Maya! I'd like to book a tour in Bogotá. Could you confirm availability and send me the payment details?" : "¡Hola Viajes Maya! Quiero reservar un tour en Bogotá. ¿Me confirman disponibilidad y me envían los datos de pago?");
   }
 
   const doc = document.getElementById("doc");

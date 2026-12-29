@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Viajes por el mundo · Salidas grupales y planes | Viajes Maya</title>
+<meta name="description" content="Salidas grupales 2027 a Turquía, Japón, Tailandia, Países Bálticos, Polonia, Perú y Bolivia con Viajes Maya. RNT 10788.">
 <link rel="icon" href="assets/logo/viajes-maya-isotipo.svg">
-<link rel="stylesheet" href="assets/css/maya.css?v=10">
+<link rel="stylesheet" href="assets/css/maya.css?v=21">
 </head>
 <body data-page="world">
 <div data-header></div>
@@ -14,7 +15,7 @@
     <div class="wrap">
       <nav class="crumbs" aria-label="Ruta"><a href="index.html" data-i18n="nav.home">Inicio</a> / <span data-i18n="nav.world">Viajes por el mundo</span></nav>
       <h1 data-i18n="p.h">El mundo, <em class="o" style="color:var(--globe)">con fecha de salida</em>.</h1>
-      <p class="lead" data-i18n="p.p">Salidas grupales, circuitos y planes especiales de los principales mayoristas, con la atención personal de Viajes Maya.</p>
+      <p class="lead" data-i18n="p.p">Salidas grupales, circuitos y planes especiales, con la atención personal de Viajes Maya.</p>
     </div>
   </section>
   <section class="section" style="padding-top:40px">
@@ -24,7 +25,7 @@
         <div class="chips" data-region role="group" aria-label="Región"></div>
       </div>
       <div class="filters" style="margin-top:-12px">
-        <span class="mono" style="color:var(--muted);font-size:.85rem" data-n></span>
+        <span style="display:flex;gap:12px;align-items:center"><span class="mono" style="color:var(--muted);font-size:.85rem" data-n></span><span data-month></span></span>
         <label class="field" style="grid-auto-flow:column;align-items:center;gap:10px"><span data-i18n="p.sort">Ordenar</span>
           <select data-sort style="min-height:44px"><option value="date" data-i18n="p.s1">Próxima salida</option><option value="low" data-i18n="p.s2">Menor precio</option><option value="high" data-i18n="p.s3">Mayor precio</option></select></label>
       </div>
@@ -33,14 +34,14 @@
   </section>
 </main>
 <div data-footer></div>
-<script src="assets/js/data.js?v=9"></script>
-<script src="assets/js/maya.js?v=9"></script>
+<script src="assets/js/data.js?v=21"></script>
+<script src="assets/js/maya.js?v=21"></script>
 <script>
-window.PAGE_EN = { "p.h": "The world, <em class='o' style='color:var(--globe)'>with a departure date</em>.", "p.p": "Group departures, tours and special plans from leading wholesalers, with Viajes Maya's personal service.", "p.sort": "Sort", "p.s1": "Next departure", "p.s2": "Lowest price", "p.s3": "Highest price" };
+window.PAGE_EN = { "p.h": "The world, <em class='o' style='color:var(--globe)'>with a departure date</em>.", "p.p": "Group departures, tours and special plans, with Viajes Maya's personal service.", "p.sort": "Sort", "p.s1": "Next departure", "p.s2": "Lowest price", "p.s3": "Highest price" };
 (() => {
   const { $, $$, pick, money, observe, t, ICON } = Maya;
   const M = MAYA, q = new URLSearchParams(location.search);
-  let type = q.get("tipo") || "", region = q.get("region") || "", sort = "date";
+  let type = q.get("tipo") || "", region = q.get("region") || "", month = q.get("mes") || "", sort = "date";
   const en = () => Maya.lang === "en";
   const TYPES = [["", "Todos", "All"], ["grupal", "Salidas grupales", "Group departures"], ["especial", "Planes especiales", "Special plans"]];
   const chips = (sel, list, val, set) => {
@@ -49,16 +50,18 @@ window.PAGE_EN = { "p.h": "The world, <em class='o' style='color:var(--globe)'>w
   };
   function render() {
     chips("[data-type]", TYPES, type, v => type = v);
-    chips("[data-region]", [["", "Todo el mundo", "Worldwide"], ...M.regions.filter(r => r.id !== "colombia").map(r => [r.id, r.es, r.en])], region, v => region = v);
-    let list = M.plans.filter(p => (!type || p.type === type) && (!region || p.region === region));
-    list.sort((a, b) => sort === "low" ? a.price - b.price : sort === "high" ? b.price - a.price : (a.depart || "9").localeCompare(b.depart || "9"));
-    $("[data-n]").textContent = `${list.length} ${en() ? "trips" : "programas"}`;
+    chips("[data-region]", [["", "Todo el mundo", "Worldwide"], ...M.regions.map(r => [r.id, r.es, r.en])], region, v => region = v);
+    let list = M.plans.filter(p => (!type || p.type === type) && (!region || p.region === region) && (!month || (p.next || []).some(x => x[0].startsWith(month))));
+    list.sort((a, b) => sort === "low" ? (a.price ?? 1e9) - (b.price ?? 1e9) : sort === "high" ? (b.price ?? 0) - (a.price ?? 0) : (a.depart || "9").localeCompare(b.depart || "9"));
+    $("[data-n]").textContent = `${list.length} ${en() ? (list.length === 1 ? "trip" : "trips") : (list.length === 1 ? "programa" : "programas")}`;
+    $("[data-month]").innerHTML = month ? `<button class="chip" aria-pressed="true">${new Intl.DateTimeFormat(en() ? "en" : "es", { month: "long", year: "numeric" }).format(new Date(month + "-02T12:00"))} ×</button>` : "";
+    if (month) $("[data-month] button").onclick = () => { month = ""; render(); };
     $("[data-grid]").innerHTML = list.length ? list.map((p, i) => `<a class="card rv" style="--i:${i % 6}" href="plan.html?id=${p.id}">
       <div class="card-media"><img src="assets/img/${p.img}.jpg" alt="" loading="lazy">
-        <span class="badge ${p.seats && p.seats <= 5 ? "badge--hot" : ""}">${p.seats && p.seats <= 5 ? (en() ? "Last seats" : "Últimos cupos") : t("type." + p.type, p.type === "grupal" ? "Salida grupal" : "Plan especial")}</span></div>
+        <span class="badge">${t("type." + p.type, p.type === "grupal" ? "Salida grupal" : "Plan especial")}</span></div>
       <div class="card-body"><h3>${pick(p.name)}</h3>
-        <div class="card-meta"><span>${ICON.clock}${p.days} ${t("days", "días")}</span>${p.depart ? `<span>${ICON.cal}${Maya.dshort(p.depart)}</span>` : ""}<span>${ICON.pin}${p.countries.slice(0, 2).join(", ")}</span></div>
-        <div class="card-foot"><div class="price"><small>${t("from", "Desde")} ${p.sample ? `<span class="sample">${t("sample", "ejemplo")}</span>` : ""}</small><b data-usd="${p.price}">${money(p.price)}</b></div><span class="go-dot">→</span></div></div></a>`).join("")
+        <div class="card-meta"><span>${ICON.clock}${p.days ? `${p.days} ${t("days", "días")}` : (en() ? "3 to 8 h" : "3 a 8 h")}</span>${p.depart ? `<span>${ICON.cal}${Maya.dshort(p.depart)}${p.next.length > 1 ? ` (+${p.next.length - 1})` : ""}</span>` : ""}<span>${ICON.pin}${pick(p.countries).length > 2 ? `${pick(p.countries).length} ${en() ? "countries" : "países"}` : pick(p.countries).join(", ")}</span></div>
+        <div class="card-foot"><div class="price">${p.price ? `<small>${t("from", "Desde")}</small><b data-usd="${p.price}">${money(p.price)}</b>` : `<b>${t("quote", "A cotizar")}</b>`}</div><span class="go-dot">→</span></div></div></a>`).join("")
       : `<div class="empty">${en() ? "No trips match these filters. Clear a filter or ask us for a tailor-made one." : "No hay programas con estos filtros. Quita un filtro o pídenos uno a medida."}</div>`;
     observe(); Maya.applyCur();
   }

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transporte en Bogotá y Colombia · Flota y tarifas 2027 | Viajes Maya</title>
+<meta name="description" content="Traslados al aeropuerto, transporte por horas y rutas por Colombia en camionetas, vans y buses. Tarifas 2027 de Viajes Maya, RNT 10788.">
+<link rel="icon" href="assets/logo/viajes-maya-isotipo.svg">
+<link rel="stylesheet" href="assets/css/maya.css?v=21">
+</head>
+<body data-page="trans">
+<div data-header></div>
+<main id="main">
+<section class="phero"><img src="assets/img/transporte/sprinter.jpg" alt="">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Ruta"><a href="index.html" data-i18n="nav.home">Inicio</a> / <span data-i18n="nav.trans">Transporte</span></nav>
+      <h1 data-i18n="t.h">Transporte con <em class="o" style="color:var(--globe)">conductor</em>, a la medida de tu grupo.</h1>
+      <p class="lead" data-i18n="t.p">Aeropuerto, eventos, tours y rutas por Colombia. Elige el vehículo y mira la tarifa 2027.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head rv"><div><span class="eyebrow" data-i18n="t.f1e">Nuestra flota</span><h2 data-i18n="t.f1">Vehículos convencionales</h2></div><a class="link-arrow" href="#tarifas" data-i18n="t.see">Ir a las tarifas</a></div>
+      <div class="fleet" data-fleet="0"></div>
+    </div>
+  </section>
+  <section class="section section--ink">
+    <div class="wrap">
+      <div class="sec-head rv"><div><span class="eyebrow">Luxury Black</span><h2 data-i18n="t.f2">Línea de lujo y vehículos blindados</h2><p class="lead" data-i18n="t.f2p">Para ejecutivos, delegaciones y ocasiones especiales. El valor se cotiza según el vehículo y el recorrido.</p></div></div>
+      <div class="fleet" data-fleet="1"></div>
+    </div>
+  </section>
+  <section class="section" id="tarifas" style="scroll-margin-top:60px">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow" data-i18n="t.r.e">Tarifas 2027</span><h2 data-i18n="t.r.h">Precio por vehículo, no por persona.</h2></div></div>
+      <div class="chips" data-tabs role="group" aria-label="Tipo de servicio" style="margin-bottom:20px"></div>
+      <p class="swipe" data-i18n="t.swipe">Desliza la tabla para ver todos los vehículos →</p>
+      <div class="tt-wrap" tabindex="0"><table class="tt tt--wide" data-table></table></div>
+      <ul class="tnotes">
+        <li data-i18n="t.n1">Valores en pesos colombianos (COP) por servicio y por vehículo.</li>
+        <li data-i18n="t.n2">Con conductor bilingüe, el valor aumenta 30 %.</li>
+        <li data-i18n="t.n3">La tarifa nocturna aplica de 9:00 p. m. a 5:59 a. m.</li>
+        <li data-i18n="t.n4">La línea Luxury Black y los vehículos blindados se cotizan aparte.</li>
+      </ul>
+    </div>
+  </section>
+  <section class="section section--paper" id="cotizar">
+    <div class="wrap split">
+      <div class="rv"><span class="eyebrow" data-i18n="t.c.e">Reserva tu transporte</span><h2 style="margin-top:14px" data-i18n="t.c.h">Dinos el recorrido y te confirmamos.</h2>
+        <p class="lead" data-i18n="t.c.p">Primero confirmamos la disponibilidad del vehículo. Reservas con el 30 % y pagas por transferencia o link de pago.</p>
+        <img src="assets/img/transporte/sprinter-interior.jpg" alt="Interior de una van Sprinter" loading="lazy" style="border-radius:var(--r-lg);margin-top:28px;aspect-ratio:3/2;object-fit:cover;width:100%"></div>
+      <form class="formcard rv" data-form novalidate>
+        <div class="field"><label for="t-s" data-i18n="t.l1">Servicio</label><select id="t-s"></select></div>
+        <div class="two">
+          <div class="field"><label for="t-v" data-i18n="t.l2">Vehículo</label><select id="t-v"></select></div>
+          <div class="field"><label for="t-p" data-i18n="t.l3">Pasajeros *</label><input id="t-p" type="number" min="1" inputmode="numeric" required><span class="err" data-i18n="t.e1">Escribe cuántos viajan.</span></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="t-d" data-i18n="t.l4">Fecha *</label><input id="t-d" type="date" required><span class="err" data-i18n="t.e2">Elige la fecha del servicio.</span></div>
+          <div class="field"><label for="t-h" data-i18n="t.l5">Hora</label><input id="t-h" type="time"></div>
+        </div>
+        <div class="field"><label for="t-n" data-i18n="t.l6">Nombre *</label><input id="t-n" autocomplete="name" required><span class="err" data-i18n="t.e3">Escribe tu nombre.</span></div>
+        <div class="field"><label for="t-m" data-i18n="t.l7">Detalles</label><textarea id="t-m" data-i18n-ph="t.ph" placeholder="Dirección de recogida, número de vuelo, equipaje…"></textarea></div>
+        <div class="breakdown" data-est></div>
+        <label class="consent"><input type="checkbox" required><span><span data-i18n="t.ok">Autorizo a Viajes Maya a tratar mis datos para esta solicitud (Ley 1581 de 2012).</span> <a href="privacidad.html" target="_blank" data-i18n="foot.privacy">Política de privacidad</a></span></label>
+        <button class="btn btn--block" type="submit" data-i18n="t.send">Pedir confirmación</button>
+        <div class="success" data-ok role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+<div data-footer></div>
+<script src="assets/js/data.js?v=21"></script>
+<script src="assets/js/tarifas.js?v=21"></script>
+<script src="assets/js/maya.js?v=21"></script>
+<script>
+window.PAGE_EN = {
+  "t.h": "Transport with a <em class='o' style='color:var(--globe)'>driver</em>, sized to your group.", "t.p": "Airport, events, tours and routes across Colombia. Choose the vehicle and see the 2027 rate.",
+  "t.f1e": "Our fleet", "t.f1": "Standard vehicles", "t.see": "Go to rates", "t.f2": "Luxury line and armoured vehicles", "t.f2p": "For executives, delegations and special occasions. Quoted by vehicle and route.",
+  "t.r.e": "2027 rates", "t.r.h": "Price per vehicle, not per person.", "t.swipe": "Swipe the table to see every vehicle →",
+  "t.n1": "Rates in Colombian pesos (COP) per service and per vehicle.", "t.n2": "A bilingual driver adds 30%.", "t.n3": "Night rates apply from 9:00 p.m. to 5:59 a.m.", "t.n4": "The Luxury Black line and armoured vehicles are quoted separately.",
+  "t.c.e": "Book your transport", "t.c.h": "Tell us the route and we'll confirm.", "t.c.p": "First we confirm the vehicle is available. You book with 30% and pay by bank transfer or payment link.",
+  "t.l1": "Service", "t.l2": "Vehicle", "t.l3": "Passengers *", "t.l4": "Date *", "t.l5": "Time", "t.l6": "Name *", "t.l7": "Details", "t.ph": "Pick-up address, flight number, luggage…", "t.e1": "Enter how many are travelling.", "t.e2": "Choose the service date.", "t.e3": "Enter your name.",
+  "t.ok": "I authorise Viajes Maya to process my data for this request (Colombian Law 1581 of 2012).", "t.send": "Request confirmation"
+};
+(() => {
+  const { $, $$, pick, cop, deliver, valid } = Maya, T = MAYA_TARIFAS;
+  const en = () => Maya.lang === "en";
+  let tab = T.routes[0].id;
+  const value = (v) => v == null ? null : v * 1000;
+
+  function table() {
+    $("[data-tabs]").innerHTML = T.routes.map(r => `<button class="chip" type="button" aria-pressed="${r.id === tab}" data-tab="${r.id}">${pick(r.name)}</button>`).join("");
+    $$("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; table(); });
+    const g = T.routes.find(r => r.id === tab);
+    $("[data-table]").innerHTML = `<thead><tr><th scope="col">${en() ? "Service" : "Servicio"}</th>${T.vehicles.map(v => `<th scope="col">${pick(v)}</th>`).join("")}</tr></thead>
+      <tbody>${g.rows.map(([n, p]) => `<tr><th scope="row">${pick(n)}</th>${p.map(v => `<td>${cop(value(v))}</td>`).join("")}</tr>`).join("")}</tbody>`;
+  }
+  function estimate() {
+    const s = $("#t-s").value, v = $("#t-v").value, box = $("[data-est]");
+    if (s === "x" || v === "lux") { box.innerHTML = `<div><span>${en() ? "Rate" : "Tarifa"}</span><b>${en() ? "On request" : "A cotizar"}</b></div>`; return; }
+    const [g, i] = s.split("-"), p = value(T.routes.find(r => r.id === g).rows[i][1][v]);
+    box.innerHTML = `<div><span>${en() ? "Rate per vehicle" : "Tarifa por vehículo"}</span><b>${cop(p)}</b></div><div><span>${en() ? "30% deposit" : "Anticipo del 30 %"}</span><b>${cop(p * MAYA.payment.deposit)}</b></div>`;
+  }
+  function render() {
+    [0, 1].forEach(l => $(`[data-fleet="${l}"]`).innerHTML = T.fleet.filter(f => +f.lux === l).map((f, i) => `<figure class="rv" style="--i:${i % 4}"><img src="assets/img/transporte/${f.id}.jpg" alt="${pick(f.name)}" loading="lazy" width="1200" height="800"><figcaption>${pick(f.name)}</figcaption></figure>`).join(""));
+    const s = $("#t-s").value, v = $("#t-v").value;
+    $("#t-s").innerHTML = T.routes.map(g => `<optgroup label="${pick(g.name)}">${g.rows.map(([n], i) => `<option value="${g.id}-${i}">${pick(n)}</option>`).join("")}</optgroup>`).join("") + `<option value="x">${en() ? "Another route" : "Otro recorrido"}</option>`;
+    $("#t-v").innerHTML = T.vehicles.map((x, i) => `<option value="${i}">${pick(x)}</option>`).join("") + `<option value="lux">Luxury Black</option>`;
+    if (s) $("#t-s").value = s; if (v) $("#t-v").value = v;
+    table(); estimate();
+  }
+  const f = $("[data-form]"), d = new Date();
+  $("#t-d").min = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  $("#t-s").onchange = $("#t-v").onchange = estimate;
+  f.addEventListener("submit", (e) => {
+    e.preventDefault(); if (!valid(f)) return;
+    const v = (s) => $(s).value, o = (s) => $(s).selectedOptions[0].textContent;
+    const est = $("[data-est] b .cop"), service = `${$("#t-s").selectedOptions[0].parentElement.label ? $("#t-s").selectedOptions[0].parentElement.label + " · " : ""}${o("#t-s")}`;
+    [...f.children].forEach(c => { if (!c.matches("[data-ok]")) c.style.display = "none"; });
+    deliver($("[data-ok]"), { subject: en() ? "Transport request" : "Solicitud de transporte", rows: [[en() ? "Service" : "Servicio", service], [en() ? "Vehicle" : "Vehículo", o("#t-v")], [en() ? "Passengers" : "Pasajeros", v("#t-p")], [en() ? "Date" : "Fecha", `${v("#t-d")} ${v("#t-h")}`.trim()], [en() ? "Published rate" : "Tarifa publicada", est ? "COP " + est.textContent.replace(/\s/g, " ") : (en() ? "on request" : "a cotizar")], [en() ? "Name" : "Nombre", v("#t-n")], [en() ? "Details" : "Detalles", v("#t-m")]] });
+  });
+  document.addEventListener("maya:render", render);
+  document.addEventListener("maya:cur", () => { table(); estimate(); });
+})();
+</script>
+</body>
+</html>
