@@ -104,7 +104,7 @@ em.o { font-style: italic; font-weight: 700; color: var(--maya); letter-spacing:
 .brand { display: flex; align-items: center; flex: none; }
 .brand img { height: calc(var(--header-h) - 18px); width: auto; transition: height .3s var(--ease); }
 .nav { display: flex; gap: 4px; margin-left: auto; }
-.nav a { text-decoration: none; white-space: nowrap; font-weight: 600; font-size: .92rem; padding: 10px 11px; border-radius: 999px; position: relative; }
+.nav a { text-decoration: none; font-weight: 600; font-size: .95rem; padding: 10px 14px; border-radius: 999px; position: relative; }
 .nav a:hover { background: var(--globe-200); }
 .nav a[aria-current="page"] { color: var(--maya); }
 .nav a[aria-current="page"]::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 2px; background: var(--orbit); border-radius: 2px; }
@@ -116,7 +116,7 @@ em.o { font-style: italic; font-weight: 700; color: var(--maya); letter-spacing:
 .menu-btn { display: none; border: 0; background: var(--paper); width: 44px; height: 44px; border-radius: 12px; }
 .menu-btn svg { width: 22px; height: 22px; }
 
-@media (max-width: 1320px) {
+@media (max-width: 1080px) {
   .nav { position: fixed; inset: var(--header-h) 0 auto 0; flex-direction: column; background: #fff; padding: 12px 20px 24px; border-bottom: 1px solid var(--line); transform: translateY(calc(-100% - var(--header-h))); visibility: hidden; transition: transform .35s var(--ease), visibility 0s .35s; margin: 0; }
   .nav.open { transform: none; visibility: visible; transition: transform .35s var(--ease), visibility 0s; }
   .nav a { padding: 14px; font-size: 1.05rem; }

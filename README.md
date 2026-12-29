@@ -26,7 +26,7 @@ Para verlo en un computador: `python3 -m http.server` en esta carpeta y abrir `h
 - Cada dato se edita una sola vez y se actualiza en tarjetas, fichas y folletos PDF.
 - Las salidas que ya pasaron se ocultan solas. `price: null` muestra «A cotizar».
 - Los textos en español están en el HTML; los textos en inglés, en `PAGE_EN` al final de cada página.
-- Al cambiar un archivo de `assets`, subir el número `?v=21` en los HTML para que los navegadores carguen la versión nueva.
+- Al cambiar un archivo de `assets`, subir el número `?v=22` en los HTML para que los navegadores carguen la versión nueva.
 
 ## Configuración pendiente (en `data.js`)
 

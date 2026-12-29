@@ -42,7 +42,7 @@
 
   /* ---------- i18n (ES base en HTML, EN diccionario) ---------- */
   const EN = {
-    "nav.home": "Home", "nav.world": "World trips", "nav.co": "Discover Colombia", "nav.groups": "Group departures", "nav.b2b": "Agencies", "nav.contact": "Contact", "nav.trans": "Transport", "nav.hot": "Hotels", "nav.us": "About us",
+    "nav.home": "Home", "nav.world": "World trips", "nav.co": "Discover Colombia", "nav.groups": "Group departures", "nav.b2b": "For agencies", "nav.contact": "Contact", "nav.trans": "Transport", "nav.hot": "Hotels", "nav.us": "About us",
     "cta.wa": "WhatsApp", "cta.quote": "Get a quote", "cta.call": "Call", "cta.advisor": "Talk to an advisor",
     "wa.bubble": "Hi! Need help planning your trip?",
     "foot.about": "Travel agency and Colombia inbound tour operator. 22 years designing trips from Bogotá to the world, and showing Colombia to the world.",
@@ -156,16 +156,13 @@
         <a class="brand" href="index.html" aria-label="Viajes Maya — inicio"><img src="assets/logo/viajes-maya-isotipo.svg" alt="Viajes Maya" width="128" height="104"></a>
         <nav class="nav" id="nav" aria-label="Principal">
           ${a("world", "planes.html", "nav.world", "Viajes por el mundo")}
+          ${a("groups", "planes.html?tipo=grupal", "nav.groups", "Salidas grupales")}
           ${a("co", "colombia.html", "nav.co", "Descubre Colombia", "nav-co")}
-          ${a("trans", "transporte.html", "nav.trans", "Transporte")}
-          ${a("hot", "hoteles.html", "nav.hot", "Hoteles")}
-          ${a("b2b", "agencias.html", "nav.b2b", "Agencias")}
-          ${a("us", "nosotros.html", "nav.us", "Quiénes somos")}
+          ${a("b2b", "agencias.html", "nav.b2b", "Para agencias")}
         </nav>
         <div class="tools">
           <div class="seg seg-lang" role="group" aria-label="Idioma / Language"><button data-v="es" aria-pressed="true">ES</button><button data-v="en" aria-pressed="false">EN</button></div>
           <div class="seg seg-cur" role="group" aria-label="Moneda"><button data-v="USD">USD</button><button data-v="COP">COP</button><button data-v="EUR">EUR</button></div>
-          <a class="btn btn--wa" href="${wa()}" target="_blank" rel="noopener" data-wa>${ICON.wa}<span data-i18n="cta.wa">WhatsApp</span></a>
           <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">${ICON.menu}</button>
         </div>
       </div>
@@ -195,7 +192,7 @@
           <div><h4 data-i18n="foot.company">Empresa</h4><ul>
             <li><a href="nosotros.html" data-i18n="nav.us">Quiénes somos</a></li>
             <li><a href="index.html#servicios" data-i18n="foot.services">Servicios</a></li>
-            <li><a href="agencias.html" data-i18n="nav.b2b">Agencias</a></li>
+            <li><a href="agencias.html" data-i18n="nav.b2b">Para agencias</a></li>
             <li><a href="recomendaciones.html" data-i18n="foot.guide">Antes de viajar</a></li></ul></div>
           <div><h4 data-i18n="foot.contact">Contacto</h4><ul>
             <li><a href="tel:+573102018820">${M.phone}</a></li>
